@@ -921,3 +921,42 @@ body {
         transform: none !important;
     }
 }
+
+/* =========================================
+   NBMC — REMOVE SECTION NUMBER MARKERS
+========================================= */
+
+/* Hero progress counter */
+.hero-meta span:last-child {
+    display: none !important;
+}
+
+/* Section kicker numbers */
+.section-kicker > span:first-child {
+    display: none !important;
+}
+
+/* Capabilities numbering */
+.capability-num {
+    display: none !important;
+}
+
+/* Principles / values card numbering */
+.value-card-top > span {
+    display: none !important;
+}
+
+/* Ballotix node numbers */
+.ballotix-story-node .ballotix-node-number {
+    display: none !important;
+}
+
+/* Ballotix story counter */
+.ballotix-story-count {
+    display: none !important;
+}
+
+/* Ballotix section index */
+.ballotix-story-index {
+    display: none !important;
+}

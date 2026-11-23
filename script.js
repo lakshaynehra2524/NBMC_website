@@ -160,79 +160,84 @@ window.addEventListener("beforeunload", () => {
     ----------------------------------------------------- */
 
     function setStage(index) {
-        if (index === currentStage || contentTransitioning) return;
+    if (index === currentStage) return;
 
-        currentStage = index;
-        const data = stageData[index];
+    currentStage = index;
 
-        nodes.forEach((node, nodeIndex) => {
-            const active = nodeIndex === index;
+    const data = stageData[index];
 
-            node.classList.toggle("is-active", active);
-            node.setAttribute("aria-pressed", String(active));
-        });
+    nodes.forEach((node, nodeIndex) => {
+        const active = nodeIndex === index;
 
-        stages.forEach((stage, stageIndex) => {
-            stage.classList.toggle("is-active", stageIndex === index);
-        });
+        node.classList.toggle("is-active", active);
+        node.setAttribute("aria-pressed", String(active));
+    });
 
-        if (currentNumber) {
-            currentNumber.textContent = data.index;
+    stages.forEach((stage, stageIndex) => {
+        stage.classList.toggle("is-active", stageIndex === index);
+    });
+
+    if (currentNumber) {
+        currentNumber.textContent = data.index;
+    }
+
+    if (systemStatus) {
+        systemStatus.textContent =
+            index === 3 ? "SYSTEM CONNECTED" : "SYSTEM ACTIVE";
+    }
+
+    if (progressFill) {
+        progressFill.style.width =
+            `${((index + 1) / 4) * 100}%`;
+    }
+
+    const contentElements = [
+        storyIndex,
+        storyTitle,
+        storyDescription,
+        storyNext
+    ];
+
+    contentElements.forEach(element => {
+        if (!element) return;
+
+        element.style.opacity = "0";
+        element.style.transform = "translateY(12px)";
+    });
+
+    const transitionDelay = reducedMotion ? 0 : 220;
+
+    window.setTimeout(() => {
+
+        // Prevent an older transition from overwriting newer content
+        if (currentStage !== index) return;
+
+        if (storyIndex) {
+            storyIndex.textContent =
+                `${data.index} — ${data.label}`;
         }
 
-        if (systemStatus) {
-            systemStatus.textContent =
-                index === 3 ? "SYSTEM CONNECTED" : "SYSTEM ACTIVE";
+        if (storyTitle) {
+            storyTitle.textContent = data.title;
         }
 
-        if (progressFill) {
-            progressFill.style.width = `${((index + 1) / 4) * 100}%`;
+        if (storyDescription) {
+            storyDescription.textContent = data.description;
         }
 
-        // Text transition
-        const contentElements = [
-            storyIndex,
-            storyTitle,
-            storyDescription,
-            storyNext
-        ];
+        if (storyNext) {
+            storyNext.textContent = data.next;
+        }
 
         contentElements.forEach(element => {
-            if (element) {
-                element.style.opacity = "0";
-                element.style.transform = "translateY(12px)";
-            }
+            if (!element) return;
+
+            element.style.opacity = "1";
+            element.style.transform = "translateY(0)";
         });
 
-        contentTransitioning = true;
-
-        window.setTimeout(() => {
-            if (storyIndex) {
-                storyIndex.textContent = `${data.index} — ${data.label}`;
-            }
-
-            if (storyTitle) {
-                storyTitle.textContent = data.title;
-            }
-
-            if (storyDescription) {
-                storyDescription.textContent = data.description;
-            }
-
-            if (storyNext) {
-                storyNext.textContent = data.next;
-            }
-
-            contentElements.forEach(element => {
-                if (element) {
-                    element.style.opacity = "1";
-                    element.style.transform = "translateY(0)";
-                }
-            });
-
-            contentTransitioning = false;
-        }, reducedMotion ? 0 : 250);
-    }
+    }, transitionDelay);
+}
 
     /* -----------------------------------------------------
        Scroll progress

@@ -848,3 +848,76 @@ body {
         transform: none !important;
     }
 }
+
+/* =========================================
+   BALLOTIX — ACTIVE SYSTEM REACTION
+========================================= */
+
+.ballotix-story-node {
+    transition:
+        opacity 0.5s ease,
+        background 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease,
+        transform 0.6s cubic-bezier(.2,.8,.2,1);
+
+    will-change: transform, opacity;
+}
+
+.ballotix-story-node:not(.is-active) {
+    opacity: 0.58;
+}
+
+.ballotix-story-node.is-active {
+    opacity: 1;
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.11),
+        0 0 0 1px rgba(0, 0, 0, 0.025);
+}
+
+/* Active node typography */
+
+.ballotix-story-node.is-active .ballotix-node-number {
+    color: #ff6860;
+}
+
+.ballotix-story-node.is-active .ballotix-node-name {
+    letter-spacing: -0.04em;
+}
+
+/* Connected system */
+
+.ballotix-system-shell {
+    transition:
+        transform 0.8s cubic-bezier(.2,.8,.2,1),
+        opacity 0.5s ease;
+}
+
+.ballotix-story-center {
+    transition:
+        transform 0.6s cubic-bezier(.2,.8,.2,1),
+        opacity 0.5s ease;
+}
+
+/* Connection indicator */
+
+.ballotix-connection-point {
+    filter: drop-shadow(0 0 8px rgba(255, 104, 96, 0.45));
+}
+
+/* Node hover */
+
+.ballotix-story-node:hover {
+    opacity: 1;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .ballotix-story-node,
+    .ballotix-system-shell,
+    .ballotix-story-center {
+        transition: none !important;
+        transform: none !important;
+    }
+}

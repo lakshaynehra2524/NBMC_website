@@ -313,3 +313,230 @@ window.addEventListener("beforeunload", () => {
 
 })();
 
+/* =========================================
+   NBMC — ADAPTIVE HEADER CONTROLLER
+========================================= */
+
+(() => {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+
+    const DARK_THRESHOLD = 0.42;
+
+    function getLuminance(color) {
+        const match = color.match(/\d+/g);
+        if (!match || match.length < 3) return 1;
+
+        const rgb = match.slice(0, 3).map(Number);
+
+        const linear = rgb.map(value => {
+            value /= 255;
+            return value <= 0.03928
+                ? value / 12.92
+                : Math.pow((value + 0.055) / 1.055, 2.4);
+        });
+
+        return (
+            0.2126 * linear[0] +
+            0.7152 * linear[1] +
+            0.0722 * linear[2]
+        );
+    }
+
+    function detectSectionTheme() {
+        const headerHeight = header.offsetHeight;
+        const x = window.innerWidth / 2;
+        const y = headerHeight + 8;
+
+        const elements = document.elementsFromPoint(x, y);
+
+        const target = elements.find(element =>
+            !header.contains(element) &&
+            element !== header &&
+            element !== document.body &&
+            element !== document.documentElement
+        );
+
+        if (!target) return;
+
+        let current = target;
+        let background = "rgba(0, 0, 0, 0)";
+
+        while (current && current !== document.body) {
+            const bg = getComputedStyle(current).backgroundColor;
+
+            if (bg && bg !== "rgba(0, 0, 0, 0)" &&
+                bg !== "transparent") {
+                background = bg;
+                break;
+            }
+
+            current = current.parentElement;
+        }
+
+        const luminance = getLuminance(background);
+        const isDark = luminance < DARK_THRESHOLD;
+
+        header.classList.toggle("header-dark", isDark);
+    }
+
+    function updateHeader() {
+        header.classList.toggle(
+            "is-scrolled",
+            window.scrollY > 30
+        );
+
+        detectSectionTheme();
+    }
+
+    let ticking = false;
+
+    window.addEventListener("scroll", () => {
+        if (ticking) return;
+
+        ticking = true;
+
+        requestAnimationFrame(() => {
+            updateHeader();
+            ticking = false;
+        });
+    }, { passive: true });
+
+    window.addEventListener("resize", updateHeader);
+
+    updateHeader();
+})();
+
+/* =========================================
+   NBMC — CUSTOM CURSOR ENGINE V2
+========================================= */
+
+(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        return;
+    }
+
+    // Prevent duplicate cursor initialization
+    if (document.querySelector(".nbmc-cursor-dot")) {
+        return;
+    }
+
+    const dot = document.createElement("div");
+    dot.className = "nbmc-cursor-dot";
+
+    const ring = document.createElement("div");
+    ring.className = "nbmc-cursor-ring";
+
+    document.body.appendChild(ring);
+    document.body.appendChild(dot);
+
+    let mouseX = 0;
+    let mouseY = 0;
+
+    let ringX = 0;
+    let ringY = 0;
+
+    let hasMouseMoved = false;
+
+    const hoverSelector = [
+        "a",
+        "button",
+        "[role='button']",
+        ".capability-row",
+        ".value-card",
+        ".ballotix-story-node",
+        ".contact-option"
+    ].join(",");
+
+    /* =========================================
+       MOUSE MOVEMENT
+    ========================================= */
+
+    document.addEventListener("mousemove", (event) => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+
+        if (!hasMouseMoved) {
+            ringX = mouseX;
+            ringY = mouseY;
+
+            hasMouseMoved = true;
+
+            document.body.classList.add("cursor-visible");
+        }
+
+        document.body.classList.remove("cursor-out");
+    }, { passive: true });
+
+
+    /* =========================================
+       VIEWPORT VISIBILITY
+    ========================================= */
+
+    document.addEventListener("mouseleave", () => {
+        document.body.classList.add("cursor-out");
+    });
+
+    document.addEventListener("mouseenter", () => {
+        document.body.classList.remove("cursor-out");
+    });
+
+
+    /* =========================================
+       CLICK EFFECT
+    ========================================= */
+
+    document.addEventListener("mousedown", () => {
+        document.body.classList.add("cursor-click");
+    });
+
+    document.addEventListener("mouseup", () => {
+        document.body.classList.remove("cursor-click");
+    });
+
+
+    /* =========================================
+       INTERACTIVE ELEMENT DETECTION
+    ========================================= */
+
+    document.addEventListener("mouseover", (event) => {
+        const target = event.target.closest(hoverSelector);
+
+        if (target) {
+            document.body.classList.add("cursor-hover");
+        }
+    });
+
+    document.addEventListener("mouseout", (event) => {
+        const current = event.target.closest(hoverSelector);
+        const next = event.relatedTarget?.closest?.(hoverSelector);
+
+        if (current && !next) {
+            document.body.classList.remove("cursor-hover");
+        }
+    });
+
+
+    /* =========================================
+       CURSOR POSITIONING
+    ========================================= */
+
+    function animateCursor() {
+
+        // Dot follows mouse directly
+        dot.style.left = `${mouseX}px`;
+        dot.style.top = `${mouseY}px`;
+
+        // Ring follows with smooth lag
+        ringX += (mouseX - ringX) * 0.16;
+        ringY += (mouseY - ringY) * 0.16;
+
+        ring.style.left = `${ringX}px`;
+        ring.style.top = `${ringY}px`;
+
+        requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+
+})();

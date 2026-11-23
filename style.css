@@ -1180,3 +1180,101 @@ header {
         transition: none;
     }
 }
+
+/* =========================================
+   NBMC — CUSTOM EDITORIAL CURSOR
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    /* Hide native cursor on desktop */
+    body,
+    a,
+    button,
+    [role="button"] {
+        cursor: none !important;
+    }
+
+    /* Cursor elements */
+    .nbmc-cursor-dot,
+    .nbmc-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        border-radius: 50%;
+        opacity: 1;
+        z-index: 2147483647;
+        will-change: transform;
+    }
+
+    /* Center dot */
+    .nbmc-cursor-dot {
+        width: 7px;
+        height: 7px;
+        background: #e83b3b;
+        transform: translate(-50%, -50%);
+    }
+
+    /* Outer ring */
+    .nbmc-cursor-ring {
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(232, 59, 59, 0.8);
+        transform: translate(-50%, -50%);
+        transition:
+            width 0.3s ease,
+            height 0.3s ease,
+            background 0.3s ease,
+            border-color 0.3s ease;
+    }
+
+    /* Hover interaction */
+    body.cursor-hover .nbmc-cursor-ring {
+        width: 54px;
+        height: 54px;
+        background: rgba(232, 59, 59, 0.07);
+        border-color: #e83b3b;
+    }
+
+    /* Click interaction */
+    body.cursor-click .nbmc-cursor-ring {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Hide cursor outside viewport */
+    body.cursor-out .nbmc-cursor-dot,
+    body.cursor-out .nbmc-cursor-ring {
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   TOUCHSCREEN FALLBACK
+========================================= */
+
+@media (hover: none), (pointer: coarse) {
+
+    .nbmc-cursor-dot,
+    .nbmc-cursor-ring {
+        display: none !important;
+    }
+
+    body,
+    a,
+    button {
+        cursor: auto !important;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nbmc-cursor-ring {
+        transition: none !important;
+    }
+}

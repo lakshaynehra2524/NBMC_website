@@ -91,4 +91,760 @@
   .page-contact h2 { font-size: clamp(42px,11vw,60px); }
   .social-links { gap: 7px; }
   .social-links a { padding: 10px 11px; }
+  /* =========================================
+   NBMC GLOBAL TYPOGRAPHY — NEW SYSTEM
+========================================= */
+
+/* Default body font */
+body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+}
+
+/* Main headlines */
+h1,
+h2,
+h3,
+.hero h1,
+.careers-page-hero h1,
+.contact-page-hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Section headlines */
+h2 {
+    font-weight: 500;
+    letter-spacing: -0.055em;
+}
+
+/* Large hero headlines */
+.hero h1 {
+    font-weight: 600;
+    letter-spacing: -0.075em;
+}
+
+/* Smaller headings */
+h3 {
+    font-weight: 500;
+    letter-spacing: -0.035em;
+}
+
+/* Navigation */
+.nav-link,
+.nav-cta,
+.button,
+.text-link {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Labels and technical metadata */
+.eyebrow,
+.section-kicker,
+.hero-meta,
+.hero-side-label,
+.contact-note,
+.pill,
+.careers-bottom,
+.contact-bottom,
+.footer > span,
+.capability-num,
+.value-card-top,
+.ballotix-active-number,
+.ballotix-progress,
+.ballotix-hint {
+    font-family: 'DM Mono', monospace;
+}
+
+/* Editorial text */
+.large-copy,
+.hero-copy,
+.intro-copy,
+.ballotix-copy,
+.careers-right,
+.contact-intro {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+}
+
+/* Interactive typography */
+.nav-link,
+.nav-cta,
+.button,
+.text-link,
+.value-card,
+.capability-row,
+.contact-option {
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.4s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Cleaner text rendering */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+}
+
+
+/* =========================================================
+   BALLOTIX — CONNECTED SYSTEM / SCROLL STORY
+========================================================= */
+
+.ballotix-story {
+    position: relative;
+    background: var(--cream, #f4f1e9);
+    color: var(--black, #252525);
+    overflow: clip;
+}
+
+.ballotix-story-track {
+    position: relative;
+    min-height: 400vh;
+}
+
+/* Sticky visual */
+
+.ballotix-story-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 680px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 8vw 65px;
+    overflow: hidden;
+}
+
+/* Top bar */
+
+.ballotix-story-header {
+    position: absolute;
+    top: 32px;
+    left: 8vw;
+    right: 8vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.ballotix-story-header .section-kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .14em;
+    margin: 0;
+}
+
+.ballotix-story-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #777;
+}
+
+/* Main layout */
+
+.ballotix-story-layout {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: center;
+    gap: 6vw;
+}
+
+/* Text side */
+
+.ballotix-story-content {
+    position: relative;
+    z-index: 5;
+    max-width: 470px;
+}
+
+.ballotix-story-content-inner {
+    transition:
+        opacity .45s ease,
+        transform .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.ballotix-story-index {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: #e2463f;
+    margin-bottom: 30px;
+}
+
+.ballotix-story-content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(54px, 7vw, 100px);
+    font-weight: 500;
+    line-height: .98;
+    letter-spacing: -.075em;
+    margin: 0;
+}
+
+.ballotix-story-content p {
+    max-width: 400px;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(17px, 1.5vw, 21px);
+    line-height: 1.7;
+    letter-spacing: -.03em;
+    color: #77736c;
+    margin-top: 24px;
+}
+
+.ballotix-story-line {
+    margin-top: 65px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(0,0,0,.16);
+    max-width: 250px;
+}
+
+.ballotix-story-line span {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .1em;
+    color: #777;
+}
+
+/* Visual side */
+
+.ballotix-story-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.ballotix-system-shell {
+    width: min(680px, 48vw);
+    aspect-ratio: 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+/* SVG orbit */
+
+.ballotix-connection-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    z-index: 0;
+}
+
+.ballotix-connection-ring {
+    fill: none;
+    stroke: rgba(37, 37, 37, .10);
+    stroke-width: 1;
+    transition: stroke .8s ease;
+}
+
+.ring-inner {
+    stroke: rgba(37, 37, 37, .075);
+}
+
+.ballotix-connection-path {
+    fill: none;
+    stroke: rgba(37, 37, 37, .10);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 7;
+}
+
+.ballotix-connection-point {
+    fill: #e2463f;
+    filter: drop-shadow(0 0 5px rgba(226, 70, 63, .35));
+    transition:
+        cx .9s cubic-bezier(.2,.8,.2,1),
+        cy .9s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Center product */
+
+.ballotix-story-center {
+    width: 220px;
+    min-height: 155px;
+    padding: 26px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.045);
+    box-shadow: 0 20px 70px rgba(0,0,0,.055);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    z-index: 2;
+    transition:
+        transform .8s cubic-bezier(.2,.8,.2,1),
+        box-shadow .8s ease;
+}
+
+.ballotix-story-center:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 75px rgba(0,0,0,.085);
+}
+
+.ballotix-story-logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.ballotix-story-logo img {
+    display: block;
+    max-width: 185px;
+    max-height: 75px;
+    width: 100%;
+    object-fit: contain;
+}
+
+.ballotix-center-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: .12em;
+    color: #999;
+}
+
+/* Nodes */
+
+.ballotix-story-node {
+    position: absolute;
+    z-index: 4;
+    width: 175px;
+    min-height: 105px;
+    padding: 18px;
+    background: #f4eed5;
+    border: 1px solid rgba(37,37,37,.32);
+    color: #252525;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+
+    transition:
+        background .7s ease,
+        color .7s ease,
+        border-color .7s ease,
+        transform .8s cubic-bezier(.2,.8,.2,1),
+        box-shadow .8s ease;
+}
+
+.ballotix-story-node:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 45px rgba(0,0,0,.08);
+}
+
+.ballotix-node-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #e2463f;
+    margin-bottom: 10px;
+}
+
+.ballotix-node-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.035em;
+}
+
+.ballotix-node-caption {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #777;
+    margin-top: 5px;
+    transition: color .7s ease;
+}
+
+/* Active node */
+
+.ballotix-story-node.is-active {
+    background: #222;
+    color: #fff;
+    border-color: #222;
+    box-shadow: 0 22px 55px rgba(0,0,0,.14);
+}
+
+.ballotix-story-node.is-active .ballotix-node-caption {
+    color: #c5c5c5;
+}
+
+/* Node locations */
+
+.node-elections {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.node-elections:hover {
+    transform: translateX(-50%) translateY(-5px);
+}
+
+.node-governance {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+}
+
+.node-governance:hover {
+    transform: translateY(-55%);
+}
+
+.node-outreach {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.node-outreach:hover {
+    transform: translateX(-50%) translateY(5px);
+}
+
+.node-sentiment {
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+}
+
+.node-sentiment:hover {
+    transform: translateY(-55%);
+}
+
+/* Active system status */
+
+.ballotix-system-indicator {
+    position: absolute;
+    bottom: 8%;
+    right: 8%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 5;
+}
+
+.ballotix-system-indicator-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e2463f;
+    box-shadow: 0 0 0 4px rgba(226,70,63,.08);
+}
+
+.ballotix-system-indicator span:last-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: .1em;
+    color: #888;
+}
+
+/* Progress */
+
+.ballotix-story-progress {
+    position: absolute;
+    bottom: 45px;
+    left: 8vw;
+    width: 160px;
+    height: 2px;
+    background: rgba(0,0,0,.12);
+}
+
+.ballotix-story-progress-fill {
+    height: 100%;
+    width: 25%;
+    background: #e2463f;
+    transform-origin: left;
+    transition: width .8s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Footer */
+
+.ballotix-story-footer {
+    position: absolute;
+    bottom: 28px;
+    left: 8vw;
+    right: 8vw;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: .1em;
+    color: #999;
+}
+
+/* Scroll stages */
+
+.ballotix-story-stages {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ballotix-story-stage {
+    height: 100vh;
+    min-height: 680px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+
+    .ballotix-story-sticky {
+        padding-left: 6vw;
+        padding-right: 6vw;
+    }
+
+    .ballotix-story-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .ballotix-story-content {
+        max-width: 600px;
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    .ballotix-story-content h2 {
+        font-size: clamp(48px, 8vw, 72px);
+    }
+
+    .ballotix-story-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ballotix-story-line {
+        margin: 30px auto 0;
+    }
+
+    .ballotix-system-shell {
+        width: min(580px, 70vw);
+    }
+
+    .ballotix-story-progress {
+        left: 6vw;
+    }
+
+    .ballotix-story-footer {
+        left: 6vw;
+        right: 6vw;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .ballotix-story-track {
+        min-height: 400vh;
+    }
+
+    .ballotix-story-sticky {
+        min-height: 650px;
+        padding: 105px 5vw 65px;
+    }
+
+    .ballotix-story-header {
+        left: 5vw;
+        right: 5vw;
+        top: 25px;
+    }
+
+    .ballotix-story-layout {
+        gap: 25px;
+    }
+
+    .ballotix-story-index {
+        margin-bottom: 16px;
+        font-size: 8px;
+    }
+
+    .ballotix-story-content h2 {
+        font-size: clamp(43px, 13vw, 65px);
+    }
+
+    .ballotix-story-content p {
+        margin-top: 13px;
+        font-size: 14px;
+    }
+
+    .ballotix-story-line {
+        margin-top: 20px;
+        max-width: 170px;
+    }
+
+    .ballotix-system-shell {
+        width: min(92vw, 410px);
+    }
+
+    .ballotix-story-node {
+        width: 125px;
+        min-height: 76px;
+        padding: 11px;
+    }
+
+    .ballotix-node-number {
+        font-size: 8px;
+        margin-bottom: 5px;
+    }
+
+    .ballotix-node-name {
+        font-size: 12px;
+    }
+
+    .ballotix-node-caption {
+        font-size: 9px;
+    }
+
+    .ballotix-story-center {
+        width: 135px;
+        min-height: 95px;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .ballotix-story-logo img {
+        max-width: 120px;
+    }
+
+    .ballotix-center-label {
+        font-size: 6px;
+    }
+
+    .ballotix-system-indicator {
+        bottom: 4%;
+        right: 4%;
+    }
+
+    .ballotix-story-progress {
+        bottom: 43px;
+        width: 110px;
+    }
+
+    .ballotix-story-footer {
+        bottom: 25px;
+        font-size: 7px;
+    }
+}
+
+/* Motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ballotix-story-node,
+    .ballotix-story-content-inner,
+    .ballotix-story-progress-fill,
+    .ballotix-story-center {
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   BALLOTIX — CONTENT TRANSITION POLISH
+========================================= */
+
+/* Smooth transitions for the changing content */
+#ballotixStoryIndex,
+#ballotixStoryTitle,
+#ballotixStoryDescription,
+#ballotixStoryNext {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 0.45s ease,
+        transform 0.55s cubic-bezier(.22,.61,.36,1);
+    will-change: opacity, transform;
+}
+
+/* Headline transition */
+#ballotixStoryTitle {
+    transition:
+        opacity 0.4s ease,
+        transform 0.55s cubic-bezier(.22,.61,.36,1);
+}
+
+/* Description transition */
+#ballotixStoryDescription {
+    transition:
+        opacity 0.45s ease,
+        transform 0.65s cubic-bezier(.22,.61,.36,1);
+}
+
+/* Small metadata */
+#ballotixStoryIndex,
+#ballotixStoryNext {
+    transition:
+        opacity 0.35s ease,
+        transform 0.5s ease;
+}
+
+/* Nodes react more naturally */
+.ballotix-story-node {
+    transform-origin: center;
+    will-change: transform, background-color;
+}
+
+/* Active node emphasis */
+.ballotix-story-node.is-active {
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.11),
+        0 0 0 1px rgba(0, 0, 0, 0.025);
+}
+
+/* Active red indicator on current stage */
+.ballotix-story-node.is-active .ballotix-node-number {
+    color: #ff6860;
+}
+
+/* Connection line emphasis */
+.ballotix-connection-path {
+    transition:
+        stroke 0.7s ease,
+        stroke-dasharray 0.7s ease;
+}
+
+/* Center product stays visually stable */
+.ballotix-story-center {
+    will-change: transform;
+}
+
+/* Avoid transitions being overly dramatic on mobile */
+@media (max-width: 650px) {
+    #ballotixStoryTitle {
+        transition-duration: 0.35s;
+    }
+
+    #ballotixStoryDescription {
+        transition-duration: 0.4s;
+    }
+
+    .ballotix-story-node {
+        transition-duration: 0.45s;
+    }
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    #ballotixStoryIndex,
+    #ballotixStoryTitle,
+    #ballotixStoryDescription,
+    #ballotixStoryNext,
+    .ballotix-story-node {
+        transition: none !important;
+        transform: none !important;
+    }
 }

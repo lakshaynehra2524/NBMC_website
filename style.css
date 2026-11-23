@@ -960,3 +960,223 @@ body {
 .ballotix-story-index {
     display: none !important;
 }
+
+/* =========================================
+   WHAT WE DO — GRID REBALANCING
+========================================= */
+
+.capability-row {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 24px !important;
+    gap: 32px;
+}
+
+.capability-num {
+    display: none !important;
+}
+
+.capability-row h3 {
+    min-width: 0;
+    width: 100%;
+    font-size: clamp(18px, 1.5vw, 24px);
+    line-height: 1.35;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.capability-row p {
+    width: 100%;
+    max-width: 420px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+
+    .capability-row {
+        grid-template-columns: minmax(0, 1fr) 22px !important;
+        gap: 12px;
+        padding: 24px 0;
+    }
+
+    .capability-row h3 {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 17px;
+    }
+
+    .capability-row p {
+        grid-column: 1;
+        grid-row: 2;
+        max-width: 100%;
+        font-size: 12px;
+    }
+
+    .capability-arrow {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+/* =========================================
+   NBMC — ADAPTIVE HEADER
+========================================= */
+
+.navbar,
+header,
+.site-header {
+    transition:
+        background-color 0.45s ease,
+        backdrop-filter 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+}
+
+/* Header glass effect */
+
+.navbar,
+.site-header {
+    background: rgba(255, 252, 246, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Header while scrolling */
+
+.navbar.scrolled,
+.site-header.scrolled {
+    background: rgba(255, 252, 246, 0.82);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+/* Remove rigid white background */
+
+.navbar {
+    background-color: transparent;
+}
+
+/* Smooth navigation */
+
+.nav-link,
+.nav-cta {
+    transition:
+        opacity 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nav-link:hover {
+    opacity: 0.65;
+}
+
+.nav-cta:hover {
+    transform: translateY(-2px);
+}
+
+/* Keep header above page sections */
+
+.navbar,
+.site-header,
+header {
+    z-index: 1000;
+}
+
+/* =========================================
+   NBMC — HEADER GLASS SYSTEM
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 82px;
+    background: rgba(248, 246, 238, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    transition:
+        background 0.4s ease,
+        backdrop-filter 0.4s ease,
+        border-color 0.4s ease,
+        color 0.4s ease;
+    z-index: 1000;
+}
+
+/* Scrolled state */
+
+.site-header.is-scrolled {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: rgba(248, 246, 238, 0.86);
+}
+
+/* Dark-section state */
+
+.site-header.header-dark {
+    background: rgba(12, 12, 12, 0.70);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.site-header.header-dark.is-scrolled {
+    background: rgba(12, 12, 12, 0.86);
+}
+
+/* Logo */
+
+.site-header.header-dark .brand img {
+    filter: brightness(0) invert(1);
+}
+
+/* Navigation */
+
+.site-header.header-dark .nav-link {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.site-header.header-dark .nav-link:hover,
+.site-header.header-dark .nav-link-active {
+    color: #ffffff;
+}
+
+/* CTA adapts to dark background */
+
+.site-header.header-dark .nav-cta {
+    background: #f7f5ee;
+    color: #111111;
+}
+
+.site-header.header-dark .nav-cta:hover {
+    background: #e83b3b;
+    color: #ffffff;
+}
+
+/* Mobile menu */
+
+@media (max-width: 650px) {
+    .site-header {
+        height: 70px;
+    }
+
+    .site-header.header-dark .nav {
+        background: rgba(12, 12, 12, 0.96);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+    }
+
+    .site-header.header-dark .menu-toggle span {
+        background: #ffffff;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header {
+        transition: none;
+    }
+}

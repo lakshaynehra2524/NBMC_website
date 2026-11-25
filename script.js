@@ -34,45 +34,78 @@ if ("IntersectionObserver" in window) {
 // Current copyright year.
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-// Vanta Globe: replaces the old decorative circles in the hero.
+/* =========================================================
+   NBMC — TRANSPARENT VANTA GLOBE
+========================================================= */
+
 let vantaEffect = null;
 const globeElement = document.querySelector("#vanta-globe");
 
 function initVantaGlobe() {
-  if (!globeElement || !window.VANTA || !window.VANTA.GLOBE || vantaEffect) return;
+    if (
+        !globeElement ||
+        !window.VANTA ||
+        !window.VANTA.GLOBE ||
+        vantaEffect
+    ) {
+        return;
+    }
 
-  vantaEffect = window.VANTA.GLOBE({
-    el: globeElement,
-    mouseControls: true,
-    touchControls: true,
-    gyroControls: false,
-    minHeight: 200.00,
-    minWidth: 200.00,
-    scale: 1.00,
-    scaleMobile: 0.85,
-    color: 0xe43636,
-    color2: 0xff5100,
-    // Match the hero's cream background so the canvas blends in.
-    backgroundColor: 0xf6efd2,
-    size: 0.85
-  });
+    vantaEffect = window.VANTA.GLOBE({
+        el: globeElement,
+
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+
+        minHeight: 200,
+        minWidth: 200,
+
+        scale: 1,
+        scaleMobile: 0.85,
+
+        /* Network colours */
+        color: 0xe43636,
+        color2: 0xff5100,
+
+        /* IMPORTANT: Remove the opaque background */
+        backgroundColor: 0xf6efd2,
+        backgroundAlpha: 0,
+
+        size: 0.85
+    });
+
+    /* Keep the canvas transparent */
+    const canvas = globeElement.querySelector("canvas");
+
+    if (canvas) {
+        canvas.style.background = "transparent";
+    }
 }
 
-// CDN scripts are loaded before this file; guard against load failures.
+/* Initialize */
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initVantaGlobe);
+    document.addEventListener("DOMContentLoaded", initVantaGlobe);
 } else {
-  initVantaGlobe();
+    initVantaGlobe();
 }
 
-// Keep the WebGL effect from consuming resources when the page is hidden.
+/* Pause when tab is hidden */
 document.addEventListener("visibilitychange", () => {
-  if (!vantaEffect) return;
-  if (document.hidden && typeof vantaEffect.pause === "function") vantaEffect.pause();
-  else if (!document.hidden && typeof vantaEffect.play === "function") vantaEffect.play();
+    if (!vantaEffect) return;
+
+    if (document.hidden && typeof vantaEffect.pause === "function") {
+        vantaEffect.pause();
+    } else if (!document.hidden && typeof vantaEffect.play === "function") {
+        vantaEffect.play();
+    }
 });
+
+/* Clean up */
 window.addEventListener("beforeunload", () => {
-  if (vantaEffect && typeof vantaEffect.destroy === "function") vantaEffect.destroy();
+    if (vantaEffect && typeof vantaEffect.destroy === "function") {
+        vantaEffect.destroy();
+    }
 });
 
 
@@ -539,4 +572,104 @@ window.addEventListener("beforeunload", () => {
 
     animateCursor();
 
+})();
+
+/* =========================================================
+   NBMC — SCROLL-LINKED CAPABILITY CONNECTION
+   Step 3: Draw the pathway as the section enters view
+========================================================= */
+
+(() => {
+    const list = document.querySelector(".capability-list");
+    const svg = list?.querySelector(".capability-connection");
+    const progressPath = list?.querySelector(
+        ".capability-connection-progress"
+    );
+    const nodes = [
+        ...list?.querySelectorAll(".capability-connection-node") || []
+    ];
+    const rows = [
+        ...list?.querySelectorAll(".capability-row") || []
+    ];
+
+    if (!list || !svg || !progressPath || !rows.length) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const pathLength = progressPath.getTotalLength();
+
+    progressPath.style.strokeDasharray = pathLength;
+    progressPath.style.strokeDashoffset = pathLength;
+    progressPath.style.opacity = "1";
+
+    let ticking = false;
+
+    function updateCapabilityPath() {
+        const rect = list.getBoundingClientRect();
+
+        const startPoint = window.innerHeight * 0.78;
+        const endPoint = window.innerHeight * 0.25;
+
+        const totalDistance = rect.height + startPoint - endPoint;
+
+        const travelled = startPoint - rect.top;
+
+        const progress = Math.max(
+            0,
+            Math.min(1, travelled / totalDistance)
+        );
+
+        const drawLength = pathLength * progress;
+
+        progressPath.style.strokeDashoffset =
+            pathLength - drawLength;
+
+        rows.forEach((row, index) => {
+            const rowRect = row.getBoundingClientRect();
+
+            const rowCenter =
+                rowRect.top + rowRect.height / 2;
+
+            const active = rowCenter <= window.innerHeight * 0.65;
+
+            if (nodes[index]) {
+                nodes[index].classList.toggle(
+                    "is-active",
+                    active
+                );
+            }
+
+            row.classList.toggle(
+                "is-connected",
+                active
+            );
+        });
+
+        ticking = false;
+    }
+
+    function requestUpdate() {
+        if (ticking) return;
+
+        ticking = true;
+
+        window.requestAnimationFrame(updateCapabilityPath);
+    }
+
+    if (reducedMotion) {
+        progressPath.style.strokeDashoffset = 0;
+        nodes.forEach(node => node.classList.add("is-active"));
+        rows.forEach(row => row.classList.add("is-connected"));
+        return;
+    }
+
+    window.addEventListener("scroll", requestUpdate, {
+        passive: true
+    });
+
+    window.addEventListener("resize", requestUpdate);
+
+    updateCapabilityPath();
 })();

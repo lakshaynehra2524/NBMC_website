@@ -1443,3 +1443,234 @@ header {
     opacity: 1 !important;
     mix-blend-mode: multiply;
 }
+
+/* =========================================================
+   NBMC — HERO COMPOSITION REFINEMENT
+   Better balance between typography and globe
+========================================================= */
+
+@media (min-width: 951px) {
+
+    /* Give the headline visual priority */
+    .hero-inner {
+        position: relative;
+        z-index: 5;
+    }
+
+    .hero h1 {
+        position: relative;
+        z-index: 5;
+    }
+
+    /* Push the globe further into the right side */
+    .globe-wrap {
+        width: min(58vw, 850px);
+        right: -7%;
+        top: 4%;
+        height: 92%;
+        opacity: 0.88;
+        z-index: 1;
+    }
+
+    /* Gradually fade the network before it reaches the text */
+    .globe-wrap canvas {
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            rgba(0, 0, 0, 0.08) 12%,
+            rgba(0, 0, 0, 0.35) 28%,
+            rgba(0, 0, 0, 0.85) 48%,
+            black 65%
+        );
+
+        mask-image: linear-gradient(
+            to right,
+            transparent 0%,
+            rgba(0, 0, 0, 0.08) 12%,
+            rgba(0, 0, 0, 0.35) 28%,
+            rgba(0, 0, 0, 0.85) 48%,
+            black 65%
+        );
+    }
+
+    /* Keep text readable and visually dominant */
+    .hero-inner,
+    .hero-bottom,
+    .hero-meta {
+        position: relative;
+        z-index: 5;
+    }
+
+    /* Reduce unnecessary visual competition */
+    .hero-grid {
+        opacity: 0.42;
+    }
+}
+
+/* =========================================================
+   NBMC — HERO TO INTRO SEAMLESS TRANSITION
+========================================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Softly blend the cream hero into the white next section */
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 140px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(246, 239, 210, 0) 0%,
+        rgba(246, 239, 210, 0.35) 20%,
+        rgba(250, 246, 232, 0.75) 55%,
+        #fffdf9 100%
+    );
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Keep the hero content above the transition */
+.hero-inner {
+    position: relative;
+    z-index: 3;
+}
+
+/* Prevent a hard edge at the start of the intro */
+.intro {
+    position: relative;
+    background: #fffdf9;
+    margin-top: -1px;
+}
+
+/* =========================================================
+   NBMC — CAPABILITY CONNECTION PATHWAY
+   Step 2: SVG visual styling
+========================================================= */
+
+.capabilities .capability-list {
+    position: relative;
+    isolation: isolate;
+}
+
+/* SVG pathway sits behind the capability rows */
+.capability-connection {
+    position: absolute;
+    top: 0;
+    left: -12px;
+    width: 90px;
+    height: 100%;
+    overflow: visible;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Base pathway */
+.capability-connection-track {
+    fill: none;
+    stroke: rgba(228, 54, 54, 0.24);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Animated pathway — animation comes in the next step */
+.capability-connection-progress {
+    fill: none;
+    stroke: #E43636;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+}
+
+/* Connection nodes */
+.capability-connection-node {
+    fill: #090909;
+    stroke: #E43636;
+    stroke-width: 1.8;
+    opacity: 0.9;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: fill 0.3s ease, r 0.3s ease;
+}
+
+/* Keep capability content above the pathway */
+.capability-row {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
+/* Remove the old numeric labels from this section */
+.capabilities .capability-num {
+    visibility: hidden;
+}
+
+/* Give the titles a little more room */
+.capability-row h3 {
+    transition: color 0.3s ease, transform 0.4s ease;
+}
+
+.capability-row:hover h3 {
+    color: #E43636;
+    transform: translateX(5px);
+}
+
+/* Mobile adjustment */
+@media (max-width: 650px) {
+    .capability-connection {
+        left: -9px;
+        width: 48px;
+    }
+
+    .capabilities .capability-num {
+        display: none;
+    }
+
+    .capability-row {
+        padding-left: 20px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .capability-row h3,
+    .capability-connection-node {
+        transition: none;
+    }
+}
+/* =========================================================
+   NBMC — CAPABILITY NODE ACTIVATION
+========================================================= */
+
+.capability-connection-node {
+    opacity: 0.35;
+    transition:
+        opacity 0.4s ease,
+        fill 0.4s ease,
+        stroke-width 0.4s ease;
+}
+
+.capability-connection-node.is-active {
+    opacity: 1;
+    fill: #E43636;
+    stroke-width: 2.5;
+}
+
+.capability-row.is-connected h3 {
+    color: #E43636;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .capability-connection-node {
+        transition: none;
+    }
+}

@@ -418,6 +418,10 @@ window.addEventListener("beforeunload", () => {
             "is-scrolled",
             window.scrollY > 30
         );
+        header.classList.toggle(
+    "is-compact",
+    window.scrollY > 100
+);
 
         detectSectionTheme();
     }

@@ -3,32 +3,32 @@ const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 
 menuButton?.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("nav-open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    const isOpen = nav.classList.toggle("nav-open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 });
 
 nav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("nav-open");
-    menuButton?.setAttribute("aria-expanded", "false");
-  });
+    link.addEventListener("click", () => {
+        nav.classList.remove("nav-open");
+        menuButton?.setAttribute("aria-expanded", "false");
+    });
 });
 
 // Reveal elements as they enter the viewport.
 const revealElements = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        currentObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  revealElements.forEach((element) => observer.observe(element));
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                currentObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    revealElements.forEach((element) => observer.observe(element));
 } else {
-  revealElements.forEach((element) => element.classList.add("is-visible"));
+    revealElements.forEach((element) => element.classList.add("is-visible"));
 }
 
 // Current copyright year.
@@ -193,84 +193,84 @@ window.addEventListener("beforeunload", () => {
     ----------------------------------------------------- */
 
     function setStage(index) {
-    if (index === currentStage) return;
+        if (index === currentStage) return;
 
-    currentStage = index;
+        currentStage = index;
 
-    const data = stageData[index];
+        const data = stageData[index];
 
-    nodes.forEach((node, nodeIndex) => {
-        const active = nodeIndex === index;
+        nodes.forEach((node, nodeIndex) => {
+            const active = nodeIndex === index;
 
-        node.classList.toggle("is-active", active);
-        node.setAttribute("aria-pressed", String(active));
-    });
+            node.classList.toggle("is-active", active);
+            node.setAttribute("aria-pressed", String(active));
+        });
 
-    stages.forEach((stage, stageIndex) => {
-        stage.classList.toggle("is-active", stageIndex === index);
-    });
+        stages.forEach((stage, stageIndex) => {
+            stage.classList.toggle("is-active", stageIndex === index);
+        });
 
-    if (currentNumber) {
-        currentNumber.textContent = data.index;
-    }
-
-    if (systemStatus) {
-        systemStatus.textContent =
-            index === 3 ? "SYSTEM CONNECTED" : "SYSTEM ACTIVE";
-    }
-
-    if (progressFill) {
-        progressFill.style.width =
-            `${((index + 1) / 4) * 100}%`;
-    }
-
-    const contentElements = [
-        storyIndex,
-        storyTitle,
-        storyDescription,
-        storyNext
-    ];
-
-    contentElements.forEach(element => {
-        if (!element) return;
-
-        element.style.opacity = "0";
-        element.style.transform = "translateY(12px)";
-    });
-
-    const transitionDelay = reducedMotion ? 0 : 220;
-
-    window.setTimeout(() => {
-
-        // Prevent an older transition from overwriting newer content
-        if (currentStage !== index) return;
-
-        if (storyIndex) {
-            storyIndex.textContent =
-                `${data.index} — ${data.label}`;
+        if (currentNumber) {
+            currentNumber.textContent = data.index;
         }
 
-        if (storyTitle) {
-            storyTitle.textContent = data.title;
+        if (systemStatus) {
+            systemStatus.textContent =
+                index === 3 ? "SYSTEM CONNECTED" : "SYSTEM ACTIVE";
         }
 
-        if (storyDescription) {
-            storyDescription.textContent = data.description;
+        if (progressFill) {
+            progressFill.style.width =
+                `${((index + 1) / 4) * 100}%`;
         }
 
-        if (storyNext) {
-            storyNext.textContent = data.next;
-        }
+        const contentElements = [
+            storyIndex,
+            storyTitle,
+            storyDescription,
+            storyNext
+        ];
 
         contentElements.forEach(element => {
             if (!element) return;
 
-            element.style.opacity = "1";
-            element.style.transform = "translateY(0)";
+            element.style.opacity = "0";
+            element.style.transform = "translateY(12px)";
         });
 
-    }, transitionDelay);
-}
+        const transitionDelay = reducedMotion ? 0 : 220;
+
+        window.setTimeout(() => {
+
+            // Prevent an older transition from overwriting newer content
+            if (currentStage !== index) return;
+
+            if (storyIndex) {
+                storyIndex.textContent =
+                    `${data.index} — ${data.label}`;
+            }
+
+            if (storyTitle) {
+                storyTitle.textContent = data.title;
+            }
+
+            if (storyDescription) {
+                storyDescription.textContent = data.description;
+            }
+
+            if (storyNext) {
+                storyNext.textContent = data.next;
+            }
+
+            contentElements.forEach(element => {
+                if (!element) return;
+
+                element.style.opacity = "1";
+                element.style.transform = "translateY(0)";
+            });
+
+        }, transitionDelay);
+    }
 
     /* -----------------------------------------------------
        Scroll progress
@@ -419,9 +419,9 @@ window.addEventListener("beforeunload", () => {
             window.scrollY > 30
         );
         header.classList.toggle(
-    "is-compact",
-    window.scrollY > 100
-);
+            "is-compact",
+            window.scrollY > 100
+        );
 
         detectSectionTheme();
     }
@@ -589,6 +589,9 @@ window.addEventListener("beforeunload", () => {
     const progressPath = list?.querySelector(
         ".capability-connection-progress"
     );
+    const signal = list?.querySelector(
+        ".capability-connection-signal"
+    );
     const nodes = [
         ...list?.querySelectorAll(".capability-connection-node") || []
     ];
@@ -629,6 +632,16 @@ window.addEventListener("beforeunload", () => {
 
         progressPath.style.strokeDashoffset =
             pathLength - drawLength;
+
+        // Move the red signal along the actual SVG curve
+        if (signal) {
+            const point = progressPath.getPointAtLength(
+                Math.max(0, Math.min(pathLength, drawLength))
+            );
+
+            signal.setAttribute("cx", point.x);
+            signal.setAttribute("cy", point.y);
+        }
 
         rows.forEach((row, index) => {
             const rowRect = row.getBoundingClientRect();

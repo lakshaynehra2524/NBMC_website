@@ -690,3 +690,300 @@ window.addEventListener("beforeunload", () => {
 
     updateCapabilityPath();
 })();
+
+/* =========================================================
+   NBMC — CONTACT PARTICLE FIELD
+   Floating geometric particles with cursor interaction
+========================================================= */
+
+(() => {
+    const section = document.querySelector(".page-contact");
+    const canvas = section?.querySelector(".contact-particle-canvas");
+
+    if (!section || !canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const isDesktop = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    const colors = [
+        "#E43636",
+        "#171717",
+        "#A5A5A5",
+        "#D9D9D9",
+        "#F08A8A"
+    ];
+
+    const shapes = ["circle", "square", "triangle", "diamond"];
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let animationId = null;
+    let isVisible = false;
+
+    const pointer = {
+        x: -1000,
+        y: -1000,
+        active: false
+    };
+
+    /* -----------------------------------------------------
+       CREATE PARTICLES
+    ----------------------------------------------------- */
+
+    function createParticles() {
+        particles = [];
+
+        const area = width * height;
+        const count = Math.min(
+            170,
+            Math.max(65, Math.floor(area / 8500))
+        );
+
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+
+                size: Math.random() * 3 + 1.5,
+                rotation: Math.random() * Math.PI * 2,
+                rotationSpeed: (Math.random() - 0.5) * 0.012,
+
+                shape: shapes[
+                    Math.floor(Math.random() * shapes.length)
+                ],
+
+                color: colors[
+                    Math.floor(Math.random() * colors.length)
+                ],
+
+                opacity: Math.random() * 0.4 + 0.15
+            });
+        }
+    }
+
+    /* -----------------------------------------------------
+       CANVAS RESIZE
+    ----------------------------------------------------- */
+
+    function resizeCanvas() {
+        const rect = section.getBoundingClientRect();
+
+        width = rect.width;
+        height = rect.height;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        createParticles();
+        drawParticles();
+    }
+
+    /* -----------------------------------------------------
+       DRAW GEOMETRIC SHAPES
+    ----------------------------------------------------- */
+
+    function drawShape(particle) {
+        const {
+            x, y, size, rotation, shape, color, opacity
+        } = particle;
+
+        ctx.save();
+
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+
+        ctx.globalAlpha = opacity;
+        ctx.fillStyle = color;
+
+        ctx.beginPath();
+
+        if (shape === "circle") {
+            ctx.arc(0, 0, size, 0, Math.PI * 2);
+        }
+
+        else if (shape === "square") {
+            ctx.rect(-size, -size, size * 2, size * 2);
+        }
+
+        else if (shape === "triangle") {
+            ctx.moveTo(0, -size * 1.5);
+            ctx.lineTo(size * 1.3, size);
+            ctx.lineTo(-size * 1.3, size);
+            ctx.closePath();
+        }
+
+        else if (shape === "diamond") {
+            ctx.moveTo(0, -size * 1.5);
+            ctx.lineTo(size, 0);
+            ctx.lineTo(0, size * 1.5);
+            ctx.lineTo(-size, 0);
+            ctx.closePath();
+        }
+
+        ctx.fill();
+        ctx.restore();
+    }
+
+    /* -----------------------------------------------------
+       PARTICLE MOVEMENT
+    ----------------------------------------------------- */
+
+    function updateParticles() {
+        particles.forEach(particle => {
+
+            // Natural floating movement
+            particle.vx += (Math.random() - 0.5) * 0.012;
+            particle.vy += (Math.random() - 0.5) * 0.012;
+
+            // Cursor repulsion
+            if (pointer.active && isDesktop) {
+                const dx = particle.x - pointer.x;
+                const dy = particle.y - pointer.y;
+
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                const radius = 125;
+
+                if (distance < radius && distance > 0) {
+                    const force = (radius - distance) / radius;
+
+                    particle.vx += (dx / distance) * force * 0.12;
+                    particle.vy += (dy / distance) * force * 0.12;
+                }
+            }
+
+            // Limit movement speed
+            particle.vx *= 0.985;
+            particle.vy *= 0.985;
+
+            particle.vx = Math.max(-1.1, Math.min(1.1, particle.vx));
+            particle.vy = Math.max(-1.1, Math.min(1.1, particle.vy));
+
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+
+            particle.rotation += particle.rotationSpeed;
+
+            // Wrap particles around section boundaries
+            if (particle.x < -10) particle.x = width + 10;
+            if (particle.x > width + 10) particle.x = -10;
+
+            if (particle.y < -10) particle.y = height + 10;
+            if (particle.y > height + 10) particle.y = -10;
+        });
+    }
+
+    /* -----------------------------------------------------
+       RENDER
+    ----------------------------------------------------- */
+
+    function drawParticles() {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach(drawShape);
+    }
+
+    function animate() {
+        if (!isVisible || document.hidden) {
+            animationId = null;
+            return;
+        }
+
+        updateParticles();
+        drawParticles();
+
+        animationId = requestAnimationFrame(animate);
+    }
+
+    function startAnimation() {
+        if (reducedMotion || !isVisible || animationId !== null) {
+            return;
+        }
+
+        animationId = requestAnimationFrame(animate);
+    }
+
+    /* -----------------------------------------------------
+       CURSOR INTERACTION
+    ----------------------------------------------------- */
+
+    if (isDesktop && !reducedMotion) {
+
+        section.addEventListener("pointermove", event => {
+            const rect = canvas.getBoundingClientRect();
+
+            pointer.x = event.clientX - rect.left;
+            pointer.y = event.clientY - rect.top;
+            pointer.active = true;
+        });
+
+        section.addEventListener("pointerleave", () => {
+            pointer.active = false;
+        });
+    }
+
+    /* -----------------------------------------------------
+       PERFORMANCE — VIEWPORT VISIBILITY
+    ----------------------------------------------------- */
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                isVisible = entry.isIntersecting;
+
+                if (isVisible) {
+                    startAnimation();
+                } else if (animationId !== null) {
+                    cancelAnimationFrame(animationId);
+                    animationId = null;
+                }
+            });
+        }, {
+            threshold: 0
+        });
+
+        observer.observe(section);
+
+    } else {
+        isVisible = true;
+        startAnimation();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && animationId !== null) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+        } else {
+            startAnimation();
+        }
+    });
+
+    /* -----------------------------------------------------
+       INITIALIZE
+    ----------------------------------------------------- */
+
+    resizeCanvas();
+
+    if (reducedMotion) {
+        drawParticles();
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+})();

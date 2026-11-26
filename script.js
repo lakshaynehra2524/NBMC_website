@@ -1375,3 +1375,82 @@ window.addEventListener("beforeunload", () => {
 
     initialize();
 })();
+
+
+/* =========================================
+   CAREERS — WORK WITH US SCROLL REVEAL
+========================================= */
+
+(() => {
+    const label = document.querySelector(
+        ".careers-detail .section-kicker"
+    );
+
+    const intro = document.querySelector(
+        ".work-with-us-intro"
+    );
+
+    if (!label && !intro) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.target === label) {
+                    label.classList.toggle(
+                        "is-visible",
+                        entry.isIntersecting
+                    );
+                }
+
+                if (entry.target === intro) {
+                    intro.classList.toggle(
+                        "is-visible",
+                        entry.isIntersecting
+                    );
+                }
+            });
+        },
+        {
+            threshold: 0.2
+        }
+    );
+
+    if (label) observer.observe(label);
+    if (intro) observer.observe(intro);
+})();
+
+/* =========================================
+   CAREERS — COPY CARD CURSOR BORDER
+   Cursor-responsive red border highlight
+========================================= */
+
+(() => {
+    const card = document.querySelector(".careers-copy-card");
+
+    if (!card) return;
+
+    const isDesktop = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!isDesktop || reducedMotion) return;
+
+    card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        card.style.setProperty("--pointer-x", `${x}px`);
+        card.style.setProperty("--pointer-y", `${y}px`);
+    }, { passive: true });
+
+    card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--pointer-x", "50%");
+        card.style.setProperty("--pointer-y", "50%");
+    });
+})();

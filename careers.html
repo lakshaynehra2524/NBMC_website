@@ -402,7 +402,243 @@
       color: #090909 !important;
       border-color: #E2DDB4 !important;
     }
+
+    /* Careers Detail — Background */
+    .careers-detail {
+      background-color: #F6EFD2 !important;
+    }
   </style>
+  <style>
+    /* WORK WITH US — Scroll Reveal */
+    .careers-detail .section-kicker {
+      opacity: 0;
+      transform: translateY(18px);
+      clip-path: inset(0 100% 0 0);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(.22, 1, .36, 1),
+        clip-path 0.9s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .careers-detail .section-kicker.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* WORK WITH US — Compact word entrance */
+
+    .careers-detail {
+      position: relative;
+    }
+
+    .work-with-us-intro {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(16px, 1.45vw, 19px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: #090909;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .work-with-us-intro span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(9px);
+    }
+
+    .work-with-us-intro.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .work-with-us-intro.is-visible span {
+      animation: workWordEntrance 1.15s ease forwards;
+    }
+
+    .work-with-us-intro.is-visible span:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .work-with-us-intro.is-visible span:nth-child(2) {
+      animation-delay: 0.16s;
+      color: #E43636;
+    }
+
+    .work-with-us-intro.is-visible span:nth-child(3) {
+      animation-delay: 0.32s;
+    }
+
+    @keyframes workWordEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(9px);
+      }
+
+      25%,
+      72% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work-with-us-intro.is-visible span {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+      .careers-detail .section-kicker {
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+        transition: none;
+      }
+    }
+  </style>
+
+  <style>
+    /* =========================================
+     NBMC — WORK WITH US TRANSITION
+     Warm editorial scroll environment
+  ========================================= */
+
+
+    .work-transition {
+      position: relative;
+      min-height: 120vh;
+      overflow: clip;
+      background-color: #F6EFD2;
+    }
+
+
+    .work-transition-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 550px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Horizontal divider lines */
+
+    .work-transition-line {
+      position: absolute;
+      left: 4%;
+      width: 92%;
+      height: 1px;
+      background: linear-gradient(90deg,
+          transparent,
+          #E2DDB4 12%,
+          #E43636 50%,
+          #E2DDB4 88%,
+          transparent);
+      opacity: 0.8;
+    }
+
+    .work-transition-line:first-child {
+      top: 25%;
+    }
+
+    .work-transition-line-bottom {
+      bottom: 25%;
+      opacity: 0.35;
+    }
+
+    /* Main animated typography */
+
+    .work-transition-title {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(36px, 7vw, 96px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.085em;
+      color: #090909;
+
+      white-space: nowrap;
+
+      opacity: var(--work-opacity, 0);
+      transform:
+        translateY(var(--work-y, 35px)) scale(var(--work-scale, 0.82));
+
+      filter: blur(var(--work-blur, 8px));
+
+      will-change: transform, opacity, filter;
+      pointer-events: none;
+    }
+
+    /* Mobile adjustments */
+
+    @media (max-width: 650px) {
+      .work-transition {
+        min-height: 110vh;
+      }
+
+      .work-transition-stage {
+        min-height: 480px;
+      }
+
+      .work-transition-title {
+        font-size: clamp(34px, 10vw, 64px);
+        letter-spacing: -0.07em;
+        white-space: normal;
+      }
+
+      .work-transition-line {
+        left: 6%;
+        width: 88%;
+      }
+    }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+      .work-transition {
+        min-height: 100vh;
+      }
+
+      .work-transition-stage {
+        position: relative;
+      }
+
+      .work-transition-title {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        will-change: auto;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -528,15 +764,31 @@
     </script>
 
 
+    <!-- WORK WITH US — MAIN CONTENT -->
     <section class="careers-detail section-pad">
-      <div class="section-kicker"><span>YOUR NEXT CHAPTER</span> / WORK WITH US</div>
+      <div class="work-with-us-intro" aria-hidden="true">
+        <span>Work</span>
+        <span>With</span>
+        <span>Us</span>
+      </div>
+      <div class="section-kicker">
+        <span>YOUR NEXT CHAPTER</span>
+      </div>
       <div class="careers-detail-layout">
         <h2>Bring your<br><span>curiosity.</span></h2>
-        <div>
+
+        <div class="careers-copy-card">
           <p class="large-copy">Good work starts with good questions.</p>
-          <p>We welcome conversations with researchers, analysts, technologists and thoughtful problem-solvers who want
+
+          <p>
+            We welcome conversations with researchers, analysts, technologists and thoughtful problem-solvers who want
             to contribute to meaningful work. Tell us about your background, the problems you enjoy solving, and how you
-            would like to contribute.</p><a class="text-link" href="contact.html">Introduce yourself <span>→</span></a>
+            would like to contribute.
+          </p>
+
+          <a class="text-link" href="contact.html">
+            Introduce yourself <span>→</span>
+          </a>
         </div>
       </div>
       <div class="careers-callout"><span>NO ROLE LISTED THAT FITS?</span>
@@ -545,7 +797,6 @@
       </div>
     </section>
     <section class="page-contact section-pad">
-      <div class="section-kicker"><span>LET&apos;S CONNECT</span> / CONTACT</div>
       <div class="page-contact-layout">
         <div>
           <h2>Have a question?<br><em>Let&apos;s talk.</em></h2>
@@ -789,91 +1040,162 @@
     }
 
 
-  /* =====================================================
+    /* =====================================================
   NBMC — VACANCY CARD INTERACTION
   Inspired by the capability-row animation
   ===================================================== */
 
-  .nbmc-openings .job-card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  transition:
-  background-color 0.35s ease,
-  border-color 0.35s ease;
-  }
+    .nbmc-openings .job-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease;
+    }
 
-  /* Red accent along the left edge */
-  .nbmc-openings .job-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 3px;
-  height: 0;
-  background: #E43636;
-  transition: height 0.4s ease;
-  z-index: 1;
-  pointer-events: none;
-  }
+    /* Red accent along the left edge */
+    .nbmc-openings .job-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: #E43636;
+      transition: height 0.4s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
 
-  /* Animated red line along the bottom */
-  .nbmc-openings .job-card::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
-  height: 2px;
-  background: #E43636;
-  transition: width 0.65s cubic-bezier(.2, .7, .2, 1);
-  z-index: 1;
-  pointer-events: none;
-  }
+    /* Animated red line along the bottom */
+    .nbmc-openings .job-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #E43636;
+      transition: width 0.65s cubic-bezier(.2, .7, .2, 1);
+      z-index: 1;
+      pointer-events: none;
+    }
 
-  /* Hover state */
-  .nbmc-openings .job-card:hover {
-  background: #fffdf7 !important;
-  border-color: rgba(228, 54, 54, 0.3) !important;
-}
+    /* Hover state */
+    .nbmc-openings .job-card:hover {
+      background: #fffdf7 !important;
+      border-color: rgba(228, 54, 54, 0.3) !important;
+    }
 
-  .nbmc-openings .job-card:hover::before {
-  height: 100%;
-  }
+    .nbmc-openings .job-card:hover::before {
+      height: 100%;
+    }
 
-  .nbmc-openings .job-card:hover::after {
-  width: 100%;
-  }
+    .nbmc-openings .job-card:hover::after {
+      width: 100%;
+    }
 
-  /* Title interaction */
-  .nbmc-openings .job-card h3 {
-  transition: color 0.3s ease;
-  }
+    /* Title interaction */
+    .nbmc-openings .job-card h3 {
+      transition: color 0.3s ease;
+    }
 
-  .nbmc-openings .job-card:hover h3 {
-  color: #E43636 !important;
-  }
+    .nbmc-openings .job-card:hover h3 {
+      color: #E43636 !important;
+    }
 
-  /* Apply arrow interaction */
-  .nbmc-openings .job-card .job-apply span {
-  display: inline-block;
-  transition: transform 0.3s ease;
-  }
+    /* Apply arrow interaction */
+    .nbmc-openings .job-card .job-apply span {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
 
-  .nbmc-openings .job-card:hover .job-apply span {
-  transform: translate(3px, -3px);
-  }
+    .nbmc-openings .job-card:hover .job-apply span {
+      transform: translate(3px, -3px);
+    }
 
-  /* Accessibility */
-  @media (prefers-reduced-motion: reduce) {
-  .nbmc-openings .job-card,
-  .nbmc-openings .job-card::before,
-  .nbmc-openings .job-card::after,
-  .nbmc-openings .job-card h3,
-  .nbmc-openings .job-card .job-apply span {
-  transition: none !important;
-  }
-  } </style>
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+
+      .nbmc-openings .job-card,
+      .nbmc-openings .job-card::before,
+      .nbmc-openings .job-card::after,
+      .nbmc-openings .job-card h3,
+      .nbmc-openings .job-card .job-apply span {
+        transition: none !important;
+      }
+    }
+
+    /* CAREERS — RIGHT CONTENT CARD */
+
+    .careers-copy-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      box-sizing: border-box;
+      padding: clamp(28px, 3.2vw, 44px);
+      border: 1px solid rgba(9, 9, 9, 0.12);
+      border-radius: 26px;
+      background: rgba(255, 253, 247, 0.28);
+      transition:
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+    }
+
+    /* Tighten spacing below the Work With Us label */
+
+    .careers-detail .careers-detail-layout {
+      margin-top: -20px;
+    }
+
+    /* Cursor-following animated border */
+
+    .careers-copy-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: 1;
+      padding: 1.5px;
+      border-radius: inherit;
+      background: radial-gradient(260px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+          rgba(228, 54, 54, 0.9),
+          rgba(228, 54, 54, 0.18) 45%,
+          transparent 75%);
+
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .careers-copy-card:hover::before {
+      opacity: 1;
+    }
+
+    .careers-copy-card:hover {
+      background: rgba(255, 253, 247, 0.72);
+      border-color: rgba(228, 54, 54, 0.35);
+      box-shadow: 0 18px 45px rgba(9, 9, 9, 0.06);
+    }
+
+    .careers-copy-card .large-copy,
+    .careers-copy-card p,
+    .careers-copy-card .text-link {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
 
 
   <script>

@@ -1128,8 +1128,8 @@ window.addEventListener("beforeunload", () => {
     let currentTarget = null;
     let sequenceIndex = 0;
 
-    const TRAVEL_DURATION = 1700;
-    const PAUSE_DURATION = 1000;
+    const TRAVEL_DURATION = 1300;
+    const PAUSE_DURATION = 500;
     const ZOOM_SCALE = 1.18;
 
     function buildLensText() {

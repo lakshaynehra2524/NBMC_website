@@ -451,7 +451,7 @@
             <span class="fit-word" data-word="YOUR">YOUR</span>
             <span class="fit-word" data-word="FIT">FIT</span>
           </h2>
-          
+
 
           <div class="find-fit-lens" aria-hidden="true">
             <span class="find-fit-lens-text">
@@ -787,7 +787,95 @@
         grid-column: auto;
       }
     }
-  </style>
+
+
+  /* =====================================================
+  NBMC — VACANCY CARD INTERACTION
+  Inspired by the capability-row animation
+  ===================================================== */
+
+  .nbmc-openings .job-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+  background-color 0.35s ease,
+  border-color 0.35s ease;
+  }
+
+  /* Red accent along the left edge */
+  .nbmc-openings .job-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 0;
+  background: #E43636;
+  transition: height 0.4s ease;
+  z-index: 1;
+  pointer-events: none;
+  }
+
+  /* Animated red line along the bottom */
+  .nbmc-openings .job-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #E43636;
+  transition: width 0.65s cubic-bezier(.2, .7, .2, 1);
+  z-index: 1;
+  pointer-events: none;
+  }
+
+  /* Hover state */
+  .nbmc-openings .job-card:hover {
+  background: #fffdf7 !important;
+  border-color: rgba(228, 54, 54, 0.3) !important;
+}
+
+  .nbmc-openings .job-card:hover::before {
+  height: 100%;
+  }
+
+  .nbmc-openings .job-card:hover::after {
+  width: 100%;
+  }
+
+  /* Title interaction */
+  .nbmc-openings .job-card h3 {
+  transition: color 0.3s ease;
+  }
+
+  .nbmc-openings .job-card:hover h3 {
+  color: #E43636 !important;
+  }
+
+  /* Apply arrow interaction */
+  .nbmc-openings .job-card .job-apply span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  }
+
+  .nbmc-openings .job-card:hover .job-apply span {
+  transform: translate(3px, -3px);
+  }
+
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+  .nbmc-openings .job-card,
+  .nbmc-openings .job-card::before,
+  .nbmc-openings .job-card::after,
+  .nbmc-openings .job-card h3,
+  .nbmc-openings .job-card .job-apply span {
+  transition: none !important;
+  }
+  } </style>
+
+
   <script>
     (() => {
       const modal = document.getElementById('nbmc-apply-modal');

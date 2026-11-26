@@ -1395,10 +1395,122 @@ h2 span {
     min-height: 65vh;
 }
 
+
+/* =========================================
+   NBMC — ANIMATED CAREERS HERO
+   Hybrid ambient light + diagonal sweep
+========================================= */
+
 .careers-page-hero {
+    position: relative;
+    isolation: isolate;
+
     background: var(--red);
     color: var(--white);
 }
+
+/* Ambient flowing light */
+.careers-page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 20%,
+            rgba(255, 105, 85, 0.38),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 80% 75%,
+            rgba(135, 12, 25, 0.32),
+            transparent 50%
+        ),
+        linear-gradient(
+            125deg,
+            #D92730,
+            #E43636,
+            #C92330,
+            #E43636
+        );
+
+    background-size: 150% 150%, 150% 150%, 300% 300%;
+
+    animation: careersAmbientFlow 18s ease-in-out infinite alternate;
+}
+
+/* Subtle diagonal light sweep + texture */
+.careers-page-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 35%,
+            rgba(255, 255, 255, 0.075) 48%,
+            transparent 60%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.012) 0px,
+            rgba(255, 255, 255, 0.012) 1px,
+            transparent 1px,
+            transparent 3px
+        );
+
+    background-size: 220% 100%, auto;
+    background-position: -120% 0, 0 0;
+
+    animation: careersLightSweep 14s ease-in-out infinite;
+}
+
+/* Keep all existing hero content above the animation */
+.careers-page-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ambient gradient movement */
+@keyframes careersAmbientFlow {
+    0% {
+        background-position:
+            0% 0%,
+            100% 100%,
+            0% 50%;
+    }
+
+    50% {
+        background-position:
+            70% 30%,
+            30% 70%,
+            100% 50%;
+    }
+
+    100% {
+        background-position:
+            100% 100%,
+            0% 0%,
+            0% 50%;
+    }
+}
+
+/* Diagonal light movement */
+@keyframes careersLightSweep {
+    0% {
+        background-position: -120% 0, 0 0;
+    }
+
+    100% {
+        background-position: 120% 0, 0 0;
+    }
+}
+
 
 .careers-page-hero .section-kicker {
     color: rgba(255, 255, 255, .76);
@@ -5401,3 +5513,849 @@ html body .hero h1 em {
     transition: cx 0.08s linear, cy 0.08s linear;
     pointer-events: none;
 }
+
+
+
+/* =========================================
+   NBMC — CAREERS CURSOR INTERACTION
+========================================= */
+
+/* Spotlight layer */
+.careers-page-hero {
+    --pointer-x: 50%;
+    --pointer-y: 50%;
+}
+
+/* Cursor contrast on red background */
+@media (hover: hover) and (pointer: fine) {
+
+    body:has(.careers-page-hero:hover) .nbmc-cursor-dot {
+        background: #fff5df;
+        box-shadow: 0 0 12px rgba(255, 245, 223, 0.65);
+    }
+
+    body:has(.careers-page-hero:hover) .nbmc-cursor-ring {
+        border-color: rgba(255, 245, 223, 0.95);
+        background: rgba(255, 245, 223, 0.12);
+    }
+}
+
+/* Spotlight element */
+.careers-cursor-glow {
+    position: absolute;
+    width: 560px;
+    height: 560px;
+    left: 0;
+    top: 0;
+
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 225, 190, 0.16) 0%,
+        rgba(255, 210, 180, 0.08) 35%,
+        transparent 70%
+    );
+
+    transform: translate(-50%, -50%);
+    opacity: 0;
+
+    transition: opacity 0.5s ease;
+    will-change: transform;
+}
+
+.careers-page-hero:hover .careers-cursor-glow {
+    opacity: 1;
+}
+
+
+/* Careers spotlight — layering and visibility refinement */
+
+.careers-page-hero > .careers-cursor-glow {
+    z-index: 0;
+    width: 620px;
+    height: 620px;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 230, 205, 0.23) 0%,
+        rgba(255, 220, 190, 0.12) 28%,
+        rgba(255, 210, 180, 0.045) 52%,
+        transparent 72%
+    );
+}
+
+/* Keep hero content above the spotlight */
+.careers-page-hero > *:not(.careers-cursor-glow) {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================
+   NBMC — CAREERS SECTION TYPOGRAPHY
+========================================= */
+
+/* Hero footer labels */
+.careers-page-hero .careers-bottom {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1.5;
+
+    color: rgba(255, 255, 255, 0.95);
+
+    margin-top: 95px;
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.careers-page-hero .careers-bottom i {
+    width: 5px;
+    height: 5px;
+    flex: 0 0 5px;
+
+    background: var(--cream);
+    border-radius: 50%;
+}
+
+/* Open Positions section labels */
+.nbmc-openings .nbmc-eyebrow {
+    display: block;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    letter-spacing: 0.12em;
+    color: var(--red) !important;
+
+    margin-bottom: 12px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+    .careers-page-hero .careers-bottom {
+        gap: 12px;
+        font-size: 10px;
+        letter-spacing: 0.09em;
+        margin-top: 60px;
+    }
+
+    .nbmc-openings .nbmc-eyebrow {
+        font-size: 11px;
+    }
+}
+
+
+
+/* =========================================
+   NBMC — CAREERS SMOOTH SECTION TRANSITION
+   Corrected stacking and curved edge
+========================================= */
+
+.careers-page-hero {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+}
+
+.nbmc-openings {
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+
+    border-top: none !important;
+}
+
+/* Cream curve overlapping the red hero */
+.nbmc-openings::before {
+    content: "";
+    position: absolute;
+
+    top: -28px;
+    left: 0;
+
+    width: 100%;
+    height: 29px;
+
+    background: #F6EFD2;
+
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep Open Positions content above the curve */
+.nbmc-openings-wrap {
+    position: relative;
+    z-index: 1;
+}
+
+/* Careers hero — refined top spacing */
+
+.careers-page-hero {
+    padding-top: 72px;
+}
+
+/* Mobile spacing */
+@media (max-width: 650px) {
+    .careers-page-hero {
+        padding-top: 54px;
+    }
+}
+
+
+/* =========================================
+   NBMC — CAREERS HERO TYPOGRAPHY REFINEMENT
+========================================= */
+
+/* Main headline */
+.careers-page-hero .careers-layout h1 {
+    font-size: clamp(52px, 7.3vw, 102px);
+    line-height: 0.98;
+    letter-spacing: -0.075em;
+}
+
+/* Bottom editorial labels */
+.careers-page-hero .careers-bottom {
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    gap: 18px;
+}
+
+/* Responsive typography */
+@media (max-width: 650px) {
+    .careers-page-hero .careers-layout h1 {
+        font-size: clamp(44px, 11vw, 66px);
+    }
+
+    .careers-page-hero .careers-bottom {
+        font-size: 10px;
+        gap: 12px;
+    }
+}
+
+/* =========================================
+   NBMC — CAREERS HERO CTA ANIMATION
+========================================= */
+
+.careers-page-hero .careers-right .button.button-dark {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: linear-gradient(#ffffff, #ffffff) left / 0% 100% no-repeat,
+                #111111;
+
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    transition:
+        background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Text and arrow stay above the animated fill */
+.careers-page-hero .careers-right .button.button-dark > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Hover animation */
+.careers-page-hero .careers-right .button.button-dark:hover {
+    background-size: 100% 100%;
+    color: #111111;
+    border-color: #ffffff;
+}
+
+/* Arrow movement */
+.careers-page-hero .careers-right .button.button-dark span {
+    display: inline-block;
+    transition: transform 0.35s ease;
+}
+
+.careers-page-hero .careers-right .button.button-dark:hover span {
+    transform: translate(4px, -3px);
+}
+
+/* Keyboard accessibility */
+.careers-page-hero .careers-right .button.button-dark:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 5px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .careers-page-hero .careers-right .button.button-dark,
+    .careers-page-hero .careers-right .button.button-dark span {
+        transition: none;
+    }
+}
+
+
+/* =====================================================
+   NBMC — FIND YOUR FIT
+   Autonomous Magnifying Lens | Visual Foundation
+===================================================== */
+
+.nbmc-openings .find-fit-stage {
+    position: relative;
+    width: 100%;
+    min-height: clamp(300px, 39vw, 510px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    margin-bottom: 55px;
+}
+
+/* Main headline */
+.nbmc-openings .find-fit-title {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    margin: 0;
+    padding: 30px 10px;
+
+    text-align: center;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(64px, 12vw, 172px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.085em;
+
+    color: #090909;
+    white-space: nowrap;
+
+    will-change: transform, opacity;
+}
+
+/* Black magnifying lens */
+.nbmc-openings .find-fit-lens {
+    position: absolute;
+    z-index: 2;
+
+    top: 50%;
+    left: 50%;
+
+    width: clamp(125px, 17vw, 220px);
+    aspect-ratio: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    border-radius: 50%;
+
+    background: #090909;
+
+    pointer-events: none;
+
+    transform: translate(-50%, -50%);
+
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.16),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+
+    will-change: left, top;
+}
+
+/* Magnified duplicate typography */
+.nbmc-openings .find-fit-lens-text {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: max-content;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(64px, 12vw, 172px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.085em;
+
+    color: #F6EFD2;
+    white-space: nowrap;
+
+    transform: translate(-50%, -50%) scale(1.55);
+    transform-origin: center center;
+
+    will-change: transform;
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+    .nbmc-openings .find-fit-stage {
+        min-height: 240px;
+        margin-bottom: 35px;
+    }
+
+    .nbmc-openings .find-fit-title,
+    .nbmc-openings .find-fit-lens-text {
+        font-size: 11vw;
+    }
+
+    .nbmc-openings .find-fit-lens {
+        width: 112px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .nbmc-openings .find-fit-title,
+    .nbmc-openings .find-fit-lens,
+    .nbmc-openings .find-fit-lens-text {
+        will-change: auto;
+    }
+}
+
+
+/* FIND YOUR FIT — Scroll reveal and reverse */
+
+.nbmc-openings .find-fit-title {
+    opacity: 0;
+    transform: translateY(65px) scale(0.88);
+
+    transition:
+        opacity 0.85s ease,
+        transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nbmc-openings .find-fit-lens {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nbmc-openings .find-fit-stage.is-in-view .find-fit-title {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.nbmc-openings .find-fit-stage.is-in-view .find-fit-lens {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nbmc-openings .find-fit-title,
+    .nbmc-openings .find-fit-lens {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* =====================================================
+   NBMC — FIND YOUR FIT
+   Compact typography and precise magnifier sizing
+===================================================== */
+
+.nbmc-openings .find-fit-stage {
+    min-height: clamp(220px, 27vw, 350px);
+    margin-top: 0;
+    margin-bottom: 24px;
+    padding: 0;
+
+    overflow: hidden;
+}
+
+.nbmc-openings .find-fit-title,
+.nbmc-openings .find-fit-lens-text {
+    font-size: clamp(52px, 9vw, 140px);
+    line-height: 0.98;
+    letter-spacing: -0.085em;
+}
+
+.nbmc-openings .find-fit-title {
+    padding: 10px 8px;
+    width: 100%;
+    margin: 0;
+}
+
+.nbmc-openings .find-fit-lens {
+    width: clamp(105px, 12vw, 160px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.nbmc-openings .find-fit-lens-text {
+    color: #F6EFD2;
+}
+
+@media (max-width: 650px) {
+    .nbmc-openings .find-fit-stage {
+        min-height: 180px;
+        margin-bottom: 18px;
+    }
+
+    .nbmc-openings .find-fit-title,
+    .nbmc-openings .find-fit-lens-text {
+        font-size: 10.5vw;
+    }
+
+    .nbmc-openings .find-fit-lens {
+        width: 105px;
+    }
+}
+
+/* =====================================================
+   NBMC — FIND YOUR FIT | Precision Magnifier Styling
+===================================================== */
+
+.find-fit-stage {
+    position: relative;
+    min-height: 260px;
+    margin: 0 auto 24px;
+    padding: 35px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.find-fit-stage.is-in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.find-fit-title {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.22em;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    font-size: clamp(48px, 8vw, 112px);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.find-fit-title .fit-word {
+    display: inline-block;
+    position: relative;
+}
+
+/* Autonomous black magnifier */
+
+.find-fit-lens {
+    position: absolute;
+    z-index: 3;
+
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #090909;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+
+    pointer-events: none;
+    overflow: hidden;
+
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.75);
+
+    transition:
+        left 0.85s cubic-bezier(0.2, 0.7, 0.2, 1),
+        top 0.85s cubic-bezier(0.2, 0.7, 0.2, 1),
+        opacity 0.35s ease,
+        transform 0.45s ease;
+}
+
+.find-fit-stage.is-in-view .find-fit-lens {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.find-fit-lens-text {
+    display: block;
+    width: max-content;
+    max-width: none;
+
+    color: #F6EFD2;
+    font-size: 29px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Responsive sizing */
+
+@media (max-width: 768px) {
+    .find-fit-stage {
+        min-height: 190px;
+        margin-bottom: 18px;
+        padding: 25px 10px;
+    }
+
+    .find-fit-title {
+        font-size: clamp(42px, 10vw, 72px);
+        gap: 0.16em;
+    }
+
+    .find-fit-lens {
+        width: 104px;
+        height: 104px;
+    }
+
+    .find-fit-lens-text {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 420px) {
+    .find-fit-stage {
+        min-height: 165px;
+    }
+
+    .find-fit-title {
+        font-size: clamp(36px, 9.5vw, 48px);
+    }
+
+    .find-fit-lens {
+        width: 90px;
+        height: 90px;
+    }
+
+    .find-fit-lens-text {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .find-fit-stage,
+    .find-fit-lens {
+        transition: none;
+    }
+}
+
+
+/* =====================================================
+   NBMC — FIND YOUR FIT | Final Magnifier System
+   Overrides previous conflicting magnifier styles
+===================================================== */
+
+.nbmc-openings .find-fit-stage {
+    position: relative;
+    width: 100%;
+    min-height: clamp(210px, 25vw, 310px);
+    margin: 0 auto 20px;
+    padding: 20px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nbmc-openings .find-fit-stage.is-in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Original heading — always black */
+.nbmc-openings .find-fit-title {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0.16em;
+
+    width: 100%;
+    margin: 0;
+    padding: 10px 0;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(48px, 8.5vw, 112px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.075em;
+    text-align: center;
+    white-space: nowrap;
+
+    color: #090909 !important;
+    opacity: 1;
+    transform: none;
+
+    will-change: auto;
+}
+
+.nbmc-openings .find-fit-title .fit-word {
+    display: inline-block;
+    position: relative;
+    color: #090909 !important;
+}
+
+/* Circular black lens */
+.nbmc-openings .find-fit-lens {
+    position: absolute;
+    z-index: 3;
+
+    top: 50%;
+    left: 50%;
+
+    width: clamp(112px, 12vw, 150px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    display: block;
+    overflow: hidden;
+
+    background: #090909;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.17),
+        0 0 0 1px rgba(9, 9, 9, 0.04);
+
+    pointer-events: none;
+    opacity: 0;
+
+    transform: translate(-50%, -50%) scale(0.82);
+    transform-origin: center;
+
+    transition:
+        left 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        top 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+
+    will-change: left, top;
+}
+
+.nbmc-openings .find-fit-stage.is-in-view .find-fit-lens {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/*
+   The heading clone will be positioned by JavaScript
+   at the exact same coordinates as the original heading.
+   The circle clips it, creating the magnification effect.
+*/
+.nbmc-openings .find-fit-lens-text {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 10px 0;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(48px, 8.5vw, 112px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.075em;
+    white-space: nowrap;
+    text-align: center;
+
+    color: #F6EFD2 !important;
+
+    opacity: 1;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.nbmc-openings .find-fit-lens-text .fit-word {
+    color: #F6EFD2 !important;
+}
+
+/* Responsive sizing */
+@media (max-width: 768px) {
+    .nbmc-openings .find-fit-stage {
+        min-height: 190px;
+        margin-bottom: 16px;
+        padding: 15px 8px;
+    }
+
+    .nbmc-openings .find-fit-title,
+    .nbmc-openings .find-fit-lens-text {
+        font-size: clamp(38px, 9.5vw, 68px);
+    }
+
+    .nbmc-openings .find-fit-lens {
+        width: 105px;
+    }
+}
+
+@media (max-width: 420px) {
+    .nbmc-openings .find-fit-stage {
+        min-height: 160px;
+    }
+
+    .nbmc-openings .find-fit-title,
+    .nbmc-openings .find-fit-lens-text {
+        font-size: clamp(34px, 9vw, 46px);
+    }
+
+    .nbmc-openings .find-fit-lens {
+        width: 92px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nbmc-openings .find-fit-stage,
+    .nbmc-openings .find-fit-lens {
+        transition: none;
+    }
+}
+

@@ -987,3 +987,391 @@ window.addEventListener("beforeunload", () => {
     window.addEventListener("resize", resizeCanvas);
 
 })();
+
+
+/* =========================================
+   NBMC — CAREERS CURSOR SPOTLIGHT
+   Smooth pointer-following ambient light
+========================================= */
+
+(() => {
+    const hero = document.querySelector(".careers-page-hero");
+
+    if (!hero) return;
+
+    const isDesktop = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!isDesktop || reducedMotion) return;
+
+    // Create spotlight dynamically
+    const glow = document.createElement("div");
+    glow.className = "careers-cursor-glow";
+
+    hero.appendChild(glow);
+
+    let targetX = 0;
+    let targetY = 0;
+
+    let currentX = 0;
+    let currentY = 0;
+
+    let animationId = null;
+    let isActive = false;
+
+    // Track cursor position relative to hero
+    hero.addEventListener("pointermove", (event) => {
+        const rect = hero.getBoundingClientRect();
+
+        targetX = event.clientX - rect.left;
+        targetY = event.clientY - rect.top;
+
+        if (!isActive) {
+            currentX = targetX;
+            currentY = targetY;
+            isActive = true;
+        }
+
+        if (animationId === null) {
+            animationId = requestAnimationFrame(animateGlow);
+        }
+    }, { passive: true });
+
+    // Smooth spotlight movement
+    function animateGlow() {
+        currentX += (targetX - currentX) * 0.12;
+        currentY += (targetY - currentY) * 0.12;
+
+        glow.style.transform =
+            `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+
+        const distance =
+            Math.abs(targetX - currentX) +
+            Math.abs(targetY - currentY);
+
+        if (distance > 0.5) {
+            animationId = requestAnimationFrame(animateGlow);
+        } else {
+            animationId = null;
+        }
+    }
+
+    // Hide spotlight when leaving hero
+    hero.addEventListener("pointerleave", () => {
+        glow.style.opacity = "0";
+        isActive = false;
+    });
+
+    hero.addEventListener("pointerenter", () => {
+        glow.style.opacity = "1";
+    });
+
+})();
+
+
+
+
+
+
+/* =====================================================
+   NBMC — FIND YOUR FIT | Smooth Circular Magnifier
+===================================================== */
+
+(() => {
+    const stage = document.getElementById("find-fit-stage");
+    const title = document.getElementById("find-fit-title");
+    const lens = stage?.querySelector(".find-fit-lens");
+    const lensText = stage?.querySelector(".find-fit-lens-text");
+
+    if (!stage || !title || !lens || !lensText) return;
+
+    const words = {
+        FIND: title.querySelector('[data-word="FIND"]'),
+        YOUR: title.querySelector('[data-word="YOUR"]'),
+        FIT: title.querySelector('[data-word="FIT"]')
+    };
+
+    if (Object.values(words).some(word => !word)) return;
+
+    const targets = [
+        { word: "FIND", start: 0, end: 4 },
+        { word: "FIND", start: 1, end: 4 },
+        { word: "FIND", start: 2, end: 4 },
+        { word: "YOUR", start: 0, end: 4 },
+        { word: "YOUR", start: 1, end: 4 },
+        { word: "YOUR", start: 0, end: 3 },
+        { word: "FIT", start: 0, end: 3 },
+        { word: "FIT", start: 1, end: 3 }
+    ];
+
+    const targetSequence = [
+        targets[2], // ND
+        targets[4], // OUR
+        targets[7], // IT
+        targets[0], // FIND
+        targets[3], // YOUR
+        targets[6]  // FIT
+    ];
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let isVisible = false;
+    let animationFrameId = null;
+    let pauseTimer = null;
+    let currentTarget = null;
+    let sequenceIndex = 0;
+
+    const TRAVEL_DURATION = 1700;
+    const PAUSE_DURATION = 1000;
+    const ZOOM_SCALE = 1.18;
+
+    function buildLensText() {
+        lensText.innerHTML = title.innerHTML;
+
+        const originalStyle = getComputedStyle(title);
+
+        const copiedProperties = [
+            "fontFamily",
+            "fontSize",
+            "fontWeight",
+            "fontStyle",
+            "lineHeight",
+            "letterSpacing",
+            "textTransform",
+            "textAlign",
+            "whiteSpace",
+            "gap",
+            "columnGap",
+            "rowGap",
+            "alignItems",
+            "justifyContent",
+            "flexWrap",
+            "boxSizing",
+            "paddingTop",
+            "paddingRight",
+            "paddingBottom",
+            "paddingLeft"
+        ];
+
+        copiedProperties.forEach(property => {
+            lensText.style[property] = originalStyle[property];
+        });
+
+        lensText.style.position = "absolute";
+        lensText.style.display = "flex";
+        lensText.style.width = `${title.offsetWidth}px`;
+        lensText.style.height = `${title.offsetHeight}px`;
+        lensText.style.margin = "0";
+        lensText.style.color = "#F6EFD2";
+        lensText.style.flexShrink = "0";
+
+        lensText.querySelectorAll(".fit-word").forEach(word => {
+            word.style.color = "#F6EFD2";
+        });
+    }
+
+    function alignLensText() {
+        const titleRect = title.getBoundingClientRect();
+        const lensRect = lens.getBoundingClientRect();
+
+        const offsetX = titleRect.left - lensRect.left;
+        const offsetY = titleRect.top - lensRect.top;
+
+        const centerX = lens.offsetWidth / 2;
+        const centerY = lens.offsetHeight / 2;
+
+        lensText.style.left = `${offsetX}px`;
+        lensText.style.top = `${offsetY}px`;
+
+        lensText.style.transformOrigin =
+            `${centerX - offsetX}px ${centerY - offsetY}px`;
+
+        lensText.style.transform = `scale(${ZOOM_SCALE})`;
+    }
+
+    function getCharacterCenter(target) {
+        const word = words[target.word];
+        const textNode = word.firstChild;
+
+        if (!textNode || textNode.nodeType !== Node.TEXT_NODE) {
+            return null;
+        }
+
+        const range = document.createRange();
+
+        range.setStart(textNode, target.start);
+        range.setEnd(textNode, target.end);
+
+        const rect = range.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+
+        return {
+            x: rect.left + rect.width / 2 - stageRect.left,
+            y: rect.top + rect.height / 2 - stageRect.top
+        };
+    }
+
+    function moveLens(target) {
+        const position = getCharacterCenter(target);
+        if (!position) return;
+
+        // Disable only position transitions.
+        // Keep the lens reveal animation intact.
+        lens.style.transition =
+            "left 0s linear, top 0s linear, " +
+            "opacity 0.45s ease, " +
+            "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
+
+        lens.style.left = `${position.x}px`;
+        lens.style.top = `${position.y}px`;
+
+        currentTarget = target;
+        alignLensText();
+    }
+
+    function moveToNextTarget() {
+        if (!isVisible || animationFrameId !== null) return;
+
+        const target = targetSequence[sequenceIndex];
+
+        sequenceIndex =
+            (sequenceIndex + 1) % targetSequence.length;
+
+        const destination = getCharacterCenter(target);
+        if (!destination) return;
+
+        const startX = parseFloat(lens.style.left);
+        const startY = parseFloat(lens.style.top);
+
+        const startTime = performance.now();
+
+        function animate(time) {
+            if (!isVisible) {
+                animationFrameId = null;
+                return;
+            }
+
+            const progress = Math.min(
+                (time - startTime) / TRAVEL_DURATION,
+                1
+            );
+
+            // Smooth ease-in-out movement.
+            const eased = progress < 0.5
+                ? 4 * progress * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+            const x = startX +
+                (destination.x - startX) * eased;
+
+            const y = startY +
+                (destination.y - startY) * eased;
+
+            lens.style.left = `${x}px`;
+            lens.style.top = `${y}px`;
+
+            // Continuously track the letters beneath the lens.
+            alignLensText();
+
+            if (progress < 1) {
+                animationFrameId =
+                    requestAnimationFrame(animate);
+            } else {
+                animationFrameId = null;
+                currentTarget = target;
+
+                // Hold on the selected letters.
+                pauseTimer = window.setTimeout(() => {
+                    pauseTimer = null;
+                    moveToNextTarget();
+                }, PAUSE_DURATION);
+            }
+        }
+
+        animationFrameId = requestAnimationFrame(animate);
+    }
+
+    function startMovement() {
+        if (
+            !isVisible ||
+            reducedMotion ||
+            animationFrameId !== null ||
+            pauseTimer !== null
+        ) {
+            return;
+        }
+
+        moveToNextTarget();
+    }
+
+    function stopMovement() {
+        if (animationFrameId !== null) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+        }
+
+        if (pauseTimer !== null) {
+            clearTimeout(pauseTimer);
+            pauseTimer = null;
+        }
+    }
+
+    function refreshLayout() {
+        buildLensText();
+
+        if (currentTarget) {
+            moveLens(currentTarget);
+        } else {
+            alignLensText();
+        }
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            isVisible = entry.isIntersecting;
+
+            stage.classList.toggle(
+                "is-in-view",
+                isVisible
+            );
+
+            if (isVisible) {
+                requestAnimationFrame(() => {
+                    refreshLayout();
+
+                    if (!currentTarget) {
+                        moveLens(targets[0]);
+                    }
+
+                    startMovement();
+                });
+            } else {
+                stopMovement();
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
+
+    async function initialize() {
+        if (document.fonts?.ready) {
+            await document.fonts.ready;
+        }
+
+        refreshLayout();
+        observer.observe(stage);
+    }
+
+    window.addEventListener("resize", () => {
+        requestAnimationFrame(refreshLayout);
+    });
+
+    initialize();
+})();

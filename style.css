@@ -6216,7 +6216,7 @@ html body .hero h1 em {
     padding: 10px 0;
 
     font-family: 'Manrope', sans-serif;
-    font-size: clamp(48px, 8.5vw, 112px);
+    font-size: clamp(46px, 7.8vw, 104px);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.075em;

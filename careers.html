@@ -30,7 +30,7 @@
       --pale: #dcecf4;
       background: #eaf0ed;
       color: var(--ink);
-      padding: clamp(60px, 8vw, 100px) 0;
+      padding: 55px 0 60px;
       border-top: 1px solid var(--line);
       font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     }
@@ -796,28 +796,62 @@
           href="mailto:hello@nbmc.in">hello@nbmc.in ↗</a>
       </div>
     </section>
+
     <section class="page-contact section-pad">
+      <canvas class="contact-particle-canvas" aria-hidden="true"></canvas>
+
       <div class="page-contact-layout">
-        <div>
-          <h2>Have a question?<br><em>Let&apos;s talk.</em></h2>
-          <p class="contact-intro">Have a project, an idea, or a question about our work? We&apos;d be glad to hear from
-            you.</p>
+
+        <div class="motion-reveal-left">
+          <h2>
+            Have a question?<br>
+            <em class="word-highlight">Let's talk.</em>
+          </h2>
+
+          <p class="contact-intro">
+            Have a project, an idea, or a question about our work?
+            We'd be glad to hear from you.
+          </p>
         </div>
-        <div class="page-contact-details">
-          <a class="contact-email" href="mailto:hello@nbmc.in">hello@nbmc.in <span>↗</span></a>
+
+        <div class="page-contact-details motion-reveal-right">
+
+          <a class="contact-email" href="mailto:hello@nbmc.in">
+            hello@nbmc.in <span>↗</span>
+          </a>
+
           <p class="social-label">CONNECT WITH NBMC</p>
+
           <div class="social-links">
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook <span>↗</span></a>
-            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              LinkedIn <span>↗</span>
+            </a>
+
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+              Facebook <span>↗</span>
+            </a>
+
+            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+              WhatsApp <span>↗</span>
+            </a>
           </div>
-          <p class="social-note">Social links are general placeholders for now. Replace them with NBMC&apos;s official
-            profile URLs and WhatsApp number before publishing.</p>
+
+          <p class="social-note">
+            Social links are general placeholders for now.
+            Replace them with NBMC's official profile URLs
+            and WhatsApp number before publishing.
+          </p>
+
         </div>
       </div>
-      <div class="contact-bottom"><span>NBMC ANALYTICS</span><span>GOOD QUESTIONS CHANGE THINGS.</span><a
-          href="#top">BACK TO TOP ↑</a></div>
+
+      <div class="contact-bottom motion-reveal">
+        <span>NBMC ANALYTICS</span>
+        <span>GOOD QUESTIONS CHANGE THINGS.</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </div>
     </section>
+
   </main>
   <footer class="footer"><a class="footer-brand" href="index.html"><img src="assets/nbmc-logo.png"
         alt="NBMC"><strong>NBMC</strong></a>

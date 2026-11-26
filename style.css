@@ -488,12 +488,10 @@ h2 span {
 
 /* VALUES — MATCH BALLOTIX BACKGROUND */
 .values-section {
-    background: linear-gradient(
-        to bottom,
-        #f8f6ec 0px,
-        #f6efd2 220px,
-        #f6efd2 100%
-    );
+    background: linear-gradient(to bottom,
+            #f8f6ec 0px,
+            #f6efd2 220px,
+            #f6efd2 100%);
 }
 
 .values-section .section-aside {
@@ -1418,23 +1416,17 @@ h2 span {
     pointer-events: none;
 
     background:
-        radial-gradient(
-            ellipse at 20% 20%,
+        radial-gradient(ellipse at 20% 20%,
             rgba(255, 105, 85, 0.38),
-            transparent 48%
-        ),
-        radial-gradient(
-            ellipse at 80% 75%,
+            transparent 48%),
+        radial-gradient(ellipse at 80% 75%,
             rgba(135, 12, 25, 0.32),
-            transparent 50%
-        ),
-        linear-gradient(
-            125deg,
+            transparent 50%),
+        linear-gradient(125deg,
             #D92730,
             #E43636,
             #C92330,
-            #E43636
-        );
+            #E43636);
 
     background-size: 150% 150%, 150% 150%, 300% 300%;
 
@@ -1450,19 +1442,15 @@ h2 span {
     pointer-events: none;
 
     background:
-        linear-gradient(
-            115deg,
+        linear-gradient(115deg,
             transparent 35%,
             rgba(255, 255, 255, 0.075) 48%,
-            transparent 60%
-        ),
-        repeating-linear-gradient(
-            0deg,
+            transparent 60%),
+        repeating-linear-gradient(0deg,
             rgba(255, 255, 255, 0.012) 0px,
             rgba(255, 255, 255, 0.012) 1px,
             transparent 1px,
-            transparent 3px
-        );
+            transparent 3px);
 
     background-size: 220% 100%, auto;
     background-position: -120% 0, 0 0;
@@ -1471,7 +1459,7 @@ h2 span {
 }
 
 /* Keep all existing hero content above the animation */
-.careers-page-hero > * {
+.careers-page-hero>* {
     position: relative;
     z-index: 1;
 }
@@ -1737,6 +1725,10 @@ h2 span {
 }
 
 .page-contact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
     background: linear-gradient(to bottom,
             var(--cream) 0%,
             #ffffff 280px);
@@ -5552,12 +5544,10 @@ html body .hero h1 em {
     pointer-events: none;
     z-index: 0;
 
-    background: radial-gradient(
-        circle,
-        rgba(255, 225, 190, 0.16) 0%,
-        rgba(255, 210, 180, 0.08) 35%,
-        transparent 70%
-    );
+    background: radial-gradient(circle,
+            rgba(255, 225, 190, 0.16) 0%,
+            rgba(255, 210, 180, 0.08) 35%,
+            transparent 70%);
 
     transform: translate(-50%, -50%);
     opacity: 0;
@@ -5573,22 +5563,20 @@ html body .hero h1 em {
 
 /* Careers spotlight — layering and visibility refinement */
 
-.careers-page-hero > .careers-cursor-glow {
+.careers-page-hero>.careers-cursor-glow {
     z-index: 0;
     width: 620px;
     height: 620px;
 
-    background: radial-gradient(
-        circle,
-        rgba(255, 230, 205, 0.23) 0%,
-        rgba(255, 220, 190, 0.12) 28%,
-        rgba(255, 210, 180, 0.045) 52%,
-        transparent 72%
-    );
+    background: radial-gradient(circle,
+            rgba(255, 230, 205, 0.23) 0%,
+            rgba(255, 220, 190, 0.12) 28%,
+            rgba(255, 210, 180, 0.045) 52%,
+            transparent 72%);
 }
 
 /* Keep hero content above the spotlight */
-.careers-page-hero > *:not(.careers-cursor-glow) {
+.careers-page-hero>*:not(.careers-cursor-glow) {
     position: relative;
     z-index: 1;
 }
@@ -5757,7 +5745,7 @@ html body .hero h1 em {
     isolation: isolate;
 
     background: linear-gradient(#ffffff, #ffffff) left / 0% 100% no-repeat,
-                #111111;
+        #111111;
 
     color: #ffffff;
 
@@ -5771,7 +5759,7 @@ html body .hero h1 em {
 }
 
 /* Text and arrow stay above the animated fill */
-.careers-page-hero .careers-right .button.button-dark > * {
+.careers-page-hero .careers-right .button.button-dark>* {
     position: relative;
     z-index: 1;
 }
@@ -5801,6 +5789,7 @@ html body .hero h1 em {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+
     .careers-page-hero .careers-right .button.button-dark,
     .careers-page-hero .careers-right .button.button-dark span {
         transition: none;
@@ -5840,7 +5829,7 @@ html body .hero h1 em {
     text-align: center;
 
     font-family: 'Manrope', sans-serif;
-    font-size: clamp(64px, 12vw, 172px);
+    font-size: clamp(58px, 10.5vw, 150px);
     font-weight: 800;
     line-height: 0.95;
     letter-spacing: -0.085em;
@@ -5925,6 +5914,7 @@ html body .hero h1 em {
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
+
     .nbmc-openings .find-fit-title,
     .nbmc-openings .find-fit-lens,
     .nbmc-openings .find-fit-lens-text {
@@ -5964,6 +5954,7 @@ html body .hero h1 em {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .nbmc-openings .find-fit-title,
     .nbmc-openings .find-fit-lens {
         opacity: 1;
@@ -6172,6 +6163,7 @@ html body .hero h1 em {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .find-fit-stage,
     .find-fit-lens {
         transition: none;
@@ -6187,9 +6179,9 @@ html body .hero h1 em {
 .nbmc-openings .find-fit-stage {
     position: relative;
     width: 100%;
-    min-height: clamp(210px, 25vw, 310px);
+    min-height: clamp(160px, 18vw, 230px);
     margin: 0 auto 20px;
-    padding: 20px 10px;
+    padding: 0 10px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -6353,9 +6345,15 @@ html body .hero h1 em {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .nbmc-openings .find-fit-stage,
     .nbmc-openings .find-fit-lens {
         transition: none;
     }
 }
 
+/* Remove upper divider from Careers callout */
+
+.careers-callout {
+    border-top: none !important;
+}

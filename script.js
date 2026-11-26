@@ -1454,3 +1454,50 @@ window.addEventListener("beforeunload", () => {
         card.style.setProperty("--pointer-y", "50%");
     });
 })();
+
+
+/* =========================================
+   CAREERS — CONTACT SECTION SCROLL REVEAL
+   Uses the existing Index page animation system
+========================================= */
+
+(() => {
+    const contactSection = document.querySelector(".page-contact");
+
+    if (!contactSection) return;
+
+    const revealTargets = contactSection.querySelectorAll(
+        ".motion-reveal, .motion-reveal-left, .motion-reveal-right, .word-highlight"
+    );
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+        revealTargets.forEach(element => {
+            element.classList.add("is-in");
+        });
+
+        return;
+    }
+
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-in");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.15,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    revealTargets.forEach(element => {
+        revealObserver.observe(element);
+    });
+})();

@@ -491,14 +491,18 @@
     --------------------------------------------------------- */
 
     if (finePointer && !reduceMotion) {
-        document.querySelectorAll(".capability-row, .value-card").forEach((card) => {
+        document.querySelectorAll(
+            ".capability-row, .value-card, .story-coda .intro-statement"
+        ).forEach((card) => {
             const spot = document.createElement("span");
             spot.className = "home-spot";
             spot.setAttribute("aria-hidden", "true");
             card.prepend(spot);
             card.classList.add("has-spot");
 
-            const tilt = card.classList.contains("value-card");
+            const tilt =
+                card.classList.contains("value-card") ||
+                card.classList.contains("intro-statement");
             let raf = null;
             let px = 0;
             let py = 0;
@@ -514,8 +518,10 @@
                     card.style.setProperty("--spot-y", `${py}px`);
 
                     if (tilt) {
-                        const rx = ((py / rect.height) - 0.5) * -7;
-                        const ry = ((px / rect.width) - 0.5) * 7;
+                        const tiltStrength = card.classList.contains("intro-statement") ? 10 : 7;
+
+                        const rx = ((py / rect.height) - 0.5) * -tiltStrength;
+                        const ry = ((px / rect.width) - 0.5) * tiltStrength;
                         card.style.setProperty("--tilt-x", `${rx.toFixed(2)}deg`);
                         card.style.setProperty("--tilt-y", `${ry.toFixed(2)}deg`);
                         card.classList.add("is-tilting");
@@ -602,6 +608,61 @@
                 locatorLabel.classList.remove("is-swapping");
             }, 220);
         });
+    }
+
+    /* ---------------------------------------------------------
+       9. WHAT WE DO — SCROLL-DRIVEN SECTION HANDOFF
+    --------------------------------------------------------- */
+
+    const capabilitiesSection = document.querySelector(".capabilities");
+
+    if (capabilitiesSection) {
+
+        const resetCapabilitiesTransition = () => {
+            capabilitiesSection.style.setProperty("--cap-rise", "0px");
+            capabilitiesSection.style.setProperty("--cap-clip", "0px");
+            capabilitiesSection.style.setProperty("--cap-round", "0px");
+        };
+
+        if (reduceMotion) {
+            resetCapabilitiesTransition();
+        } else {
+
+            scrollJobs.push((y, vh) => {
+
+                const rect = capabilitiesSection.getBoundingClientRect();
+
+                // Transition begins as the section approaches the viewport
+                const start = vh * 0.92;
+                const end = vh * 0.28;
+
+                const progress = clamp(
+                    (start - rect.top) / (start - end)
+                );
+
+                const remaining = 1 - progress;
+
+                capabilitiesSection.style.setProperty(
+                    "--cap-progress",
+                    progress.toFixed(4)
+                );
+
+                capabilitiesSection.style.setProperty(
+                    "--cap-rise",
+                    `${(remaining * 16).toFixed(2)}px`
+                );
+
+                capabilitiesSection.style.setProperty(
+                    "--cap-clip",
+                    `${(remaining * 38).toFixed(2)}px`
+                );
+
+                capabilitiesSection.style.setProperty(
+                    "--cap-round",
+                    `${(remaining * 30).toFixed(2)}px`
+                );
+            });
+        }
     }
 
     /* ---------------------------------------------------------

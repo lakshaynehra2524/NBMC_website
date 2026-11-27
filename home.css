@@ -263,7 +263,8 @@ body.page-home {
     will-change: opacity;
 }
 
-@media (hover: none), (prefers-reduced-motion: reduce) {
+@media (hover: none),
+(prefers-reduced-motion: reduce) {
     .page-home .story-globe-spot {
         display: none;
     }
@@ -1068,12 +1069,10 @@ body.page-home {
     border-radius: 28px;
 
     background:
-        linear-gradient(
-            145deg,
+        linear-gradient(145deg,
             #fffefa 0%,
             #fffdf7 55%,
-            #fdf8eb 100%
-        );
+            #fdf8eb 100%);
 
     box-shadow:
         0 18px 45px rgba(48, 37, 12, 0.045),
@@ -1092,12 +1091,10 @@ body.page-home {
 
 .page-home .story-coda .intro-statement .home-spot {
     background:
-        radial-gradient(
-            340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        radial-gradient(340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
             rgba(228, 54, 54, 0.12),
             rgba(246, 239, 210, 0.10) 38%,
-            transparent 72%
-        );
+            transparent 72%);
 }
 
 /* Fine highlight around the panel */
@@ -1110,11 +1107,9 @@ body.page-home {
     pointer-events: none;
 
     background:
-        radial-gradient(
-            280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
             rgba(255, 255, 255, 0.75),
-            transparent 75%
-        );
+            transparent 75%);
 
     opacity: 0;
     transition: opacity 0.4s ease;
@@ -1128,9 +1123,7 @@ body.page-home {
 
 .page-home .story-coda .intro-statement.is-tilting {
     transform:
-        rotateX(var(--tilt-x, 0deg))
-        rotateY(var(--tilt-y, 0deg))
-        translateY(-3px);
+        rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px);
 
     border-color: rgba(228, 54, 54, 0.25);
 
@@ -1154,6 +1147,7 @@ body.page-home {
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
+
     .page-home .story-coda .intro-statement,
     .page-home .story-coda .intro-statement::after {
         transition: none !important;
@@ -1176,6 +1170,7 @@ body.page-home {
     from {
         --statement-angle: 0deg;
     }
+
     to {
         --statement-angle: 360deg;
     }
@@ -1186,20 +1181,16 @@ body.page-home {
     border: 1px solid transparent;
 
     background:
-        linear-gradient(
-            145deg,
+        linear-gradient(145deg,
             #fffefa 0%,
             #fffdf7 58%,
-            #fdf8eb 100%
-        ) padding-box,
-        conic-gradient(
-            from var(--statement-angle),
+            #fdf8eb 100%) padding-box,
+        conic-gradient(from var(--statement-angle),
             rgba(228, 54, 54, 0.10),
             rgba(228, 54, 54, 0.38),
             rgba(246, 239, 210, 0.55),
             rgba(228, 54, 54, 0.12),
-            rgba(228, 54, 54, 0.10)
-        ) border-box;
+            rgba(228, 54, 54, 0.10)) border-box;
 
     box-shadow:
         0 22px 50px rgba(48, 37, 12, 0.065),
@@ -1261,16 +1252,14 @@ body.page-home {
     border-radius: 0 !important;
 
     /* Continue the outgoing cream surface into the next section */
-    background: linear-gradient(
-        to bottom,
-        #f6efd2 0px,
-        #f6efd2 35px,
-        #f9f5e8 105px,
-        #fffdf9 220px,
-        #f8f5eb 55%,
-        #f3eedc 85%,
-        #f8f6ec 100%
-    ) !important;
+    background: linear-gradient(to bottom,
+            #f6efd2 0px,
+            #f6efd2 35px,
+            #f9f5e8 105px,
+            #fffdf9 220px,
+            #f8f5eb 55%,
+            #f3eedc 85%,
+            #f8f6ec 100%) !important;
 
     /* Keep the subtle scroll-driven entrance */
     transform: translate3d(0, var(--cap-rise, 0px), 0);
@@ -1292,16 +1281,14 @@ body.page-home {
     pointer-events: none;
     z-index: 0;
 
-    background: linear-gradient(
-        to bottom,
-        rgba(246, 239, 210, 0),
-        rgba(246, 239, 210, 0.55) 55%,
-        #f6efd2 100%
-    );
+    background: linear-gradient(to bottom,
+            rgba(246, 239, 210, 0),
+            rgba(246, 239, 210, 0.55) 55%,
+            #f6efd2 100%);
 }
 
 /* Keep actual section content above the decorative bridge */
-.page-home .capabilities > * {
+.page-home .capabilities>* {
     position: relative;
     z-index: 1;
 }
@@ -1363,23 +1350,19 @@ body.page-home {
 
 /* 5. Capability rows reveal in a deliberate sequence */
 
-.page-home .capabilities .capability-list.is-in
-.capability-row:nth-of-type(1) {
+.page-home .capabilities .capability-list.is-in .capability-row:nth-of-type(1) {
     transition-delay: .22s;
 }
 
-.page-home .capabilities .capability-list.is-in
-.capability-row:nth-of-type(2) {
+.page-home .capabilities .capability-list.is-in .capability-row:nth-of-type(2) {
     transition-delay: .36s;
 }
 
-.page-home .capabilities .capability-list.is-in
-.capability-row:nth-of-type(3) {
+.page-home .capabilities .capability-list.is-in .capability-row:nth-of-type(3) {
     transition-delay: .50s;
 }
 
-.page-home .capabilities .capability-list.is-in
-.capability-row:nth-of-type(4) {
+.page-home .capabilities .capability-list.is-in .capability-row:nth-of-type(4) {
     transition-delay: .64s;
 }
 
@@ -1393,7 +1376,254 @@ body.page-home {
 
     .page-home .capabilities .section-aside,
     .page-home .capabilities .section-kicker,
-    .page-home .capabilities .capability-list > * {
+    .page-home .capabilities .capability-list>* {
         transition-delay: 0s !important;
     }
+}
+
+
+/* =========================================================
+   NBMC — CENTRED ROTATING EDITORIAL HEADLINE
+========================================================= */
+
+.page-home .capabilities-heading {
+    display: block;
+    width: 100%;
+    margin-bottom: 85px;
+    text-align: center;
+}
+
+.page-home .capabilities-heading-inner {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    text-align: center;
+}
+
+/* Main animated headline */
+
+.page-home .rotating-headline {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: clamp(90px, 12vw, 155px);
+    overflow: hidden;
+    margin: 0 auto 20px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(25px, 5vw, 50px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.075em;
+    color: #171717;
+}
+
+.page-home .rotating-headline-text {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.page-home .rotating-headline-text .headline-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(35px) scale(.94);
+    filter: blur(5px);
+
+    transition:
+        opacity .65s cubic-bezier(.16, 1, .3, 1),
+        transform .75s cubic-bezier(.16, 1, .3, 1),
+        filter .65s ease;
+
+    will-change: transform, opacity;
+}
+
+.page-home .rotating-headline-text .headline-char.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+.page-home .rotating-headline-text .headline-char.is-exiting {
+    opacity: 0;
+    transform: translateY(-30px) scale(.96);
+    filter: blur(5px);
+}
+
+/* Existing supporting headline */
+
+.page-home .capabilities-supporting-heading {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 22px auto 0;
+
+    font-size: clamp(34px, 4.2vw, 84px);
+    ;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.055em;
+
+    color: #171717;
+    text-align: center;
+    white-space: nowrap;
+
+    clip-path: none !important;
+}
+
+
+/* Thin separator between the two editorial headings */
+
+.page-home .capabilities-supporting-heading::before {
+    content: "";
+    display: block;
+    width: 800px;
+    height: 1px;
+    margin: 0 auto 36px;
+    background: black;
+}
+
+
+.page-home .capabilities-heading-inner {
+    text-align: center;
+}
+
+.page-home .capabilities-heading .section-aside {
+    margin-inline: auto;
+    text-align: center;
+}
+
+
+/* Supporting description */
+
+.page-home .capabilities-heading .section-aside {
+    max-width: 530px;
+    margin: 24px auto 0;
+    text-align: center;
+    color: #777166;
+}
+
+/* Accessibility helper */
+
+.page-home .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Responsive typography */
+
+@media (max-width: 650px) {
+    .page-home .rotating-headline {
+        min-height: 82px;
+        font-size: clamp(34px, 9vw, 58px);
+        letter-spacing: -.065em;
+    }
+
+    .page-home .capabilities-heading {
+        margin-bottom: 55px;
+    }
+
+    .page-home .capabilities-supporting-heading {
+        font-size: clamp(23px, 5.5vw, 34px);
+        white-space: normal;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .page-home .rotating-headline-text .headline-char {
+        transition: none !important;
+        filter: none !important;
+        transform: none !important;
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   NBMC — FIXED CENTRED CAPABILITIES HEADING
+========================================================= */
+
+.page-home .capabilities-heading-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.page-home .rotating-headline {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.page-home .capabilities-supporting-heading {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: center;
+    white-space: normal;
+
+}
+
+.page-home .capabilities-heading .section-aside {
+    width: 100%;
+    max-width: 530px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+
+
+/* =========================================================
+   NBMC — MOBILE CAPABILITIES HEADING FIX
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .page-home .rotating-headline {
+        min-height: 90px;
+        overflow: visible;
+        padding-block: 5px;
+    }
+
+    .page-home .rotating-headline-text {
+        transform: none;
+    }
+
+    .page-home .capabilities-supporting-heading {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding-inline: 16px;
+        font-size: clamp(25px, 7vw, 34px);
+        line-height: 1.2;
+        white-space: normal;
+        overflow-wrap: break-word;
+        text-align: center;
+    }
+
+
+    .page-home .capabilities-supporting-heading::before {
+        width: calc(100% - 32px);
+        max-width: 100%;
+        box-sizing: border-box;
+        height: 1px;
+        margin: 0 auto 20px;
+    }
+
 }

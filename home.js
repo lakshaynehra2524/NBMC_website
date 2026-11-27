@@ -677,3 +677,130 @@
 
     runScrollJobs();
 })();
+
+
+/* =========================================================
+   NBMC — CENTRE-OUT ROTATING HEADLINE
+========================================================= */
+
+(() => {
+    "use strict";
+
+    const headline = document.querySelector(
+        "#nbmc-rotating-headline .rotating-headline-text"
+    );
+
+    const accessibleText = document.getElementById(
+        "nbmc-headline-accessible"
+    );
+
+    if (!headline) return;
+
+    const phrases = [
+        "What We Do",
+        "What We Build",
+        "Where We Work",
+        "What We Stand For"
+    ];
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let currentIndex = 0;
+    let timer = null;
+    let active = true;
+
+    const makeCharacters = (phrase) => {
+        headline.replaceChildren();
+
+        const chars = [...phrase].map((character) => {
+            const span = document.createElement("span");
+
+            span.className = "headline-char";
+            span.textContent = character === " " ? "\u00A0" : character;
+            span.setAttribute("aria-hidden", "true");
+
+            headline.appendChild(span);
+            return span;
+        });
+
+        return chars;
+    };
+
+    const revealFromCentre = (chars) => {
+        const middle = (chars.length - 1) / 2;
+
+        const order = chars
+            .map((char, index) => ({
+                char,
+                distance: Math.abs(index - middle)
+            }))
+            .sort((a, b) => a.distance - b.distance);
+
+        order.forEach((item, index) => {
+            setTimeout(() => {
+                if (active) {
+                    item.char.classList.add("is-visible");
+                }
+            }, index * 32);
+        });
+    };
+
+    const showPhrase = (index) => {
+        const phrase = phrases[index];
+
+        const chars = makeCharacters(phrase);
+
+        if (accessibleText) {
+            accessibleText.textContent = phrase;
+        }
+
+        revealFromCentre(chars);
+    };
+
+    const transitionPhrase = () => {
+        if (!active) return;
+
+        const oldChars = headline.querySelectorAll(".headline-char");
+
+        oldChars.forEach((char, index) => {
+            setTimeout(() => {
+                char.classList.remove("is-visible");
+                char.classList.add("is-exiting");
+            }, index * 12);
+        });
+
+        setTimeout(() => {
+            if (!active) return;
+
+            currentIndex = (currentIndex + 1) % phrases.length;
+            showPhrase(currentIndex);
+
+        }, 700);
+    };
+
+    if (reduceMotion) {
+        headline.textContent = phrases[0];
+        if (accessibleText) accessibleText.textContent = phrases[0];
+        return;
+    }
+
+    showPhrase(currentIndex);
+
+    timer = setInterval(transitionPhrase, 3600);
+
+    // Pause when the page is not visible
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            active = false;
+            clearInterval(timer);
+        } else {
+            active = true;
+            showPhrase(currentIndex);
+            timer = setInterval(transitionPhrase, 3600);
+        }
+    });
+
+})();
+

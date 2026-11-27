@@ -90,17 +90,13 @@ body.page-home {
     opacity: 1;
 }
 
-/* Scroll-out parallax: copy drifts up, globe recedes.
-   Values are driven by --hero-out (0 → 1) from home.js */
+/* Scroll-out parallax: copy drifts up as the globe takes over.
+   Driven by --hero-out (0 → 1) from home.js; the globe itself
+   is choreographed by the globe-story timeline (section 03). */
 .page-home .hero-inner {
     transform: translate3d(0, calc(var(--hero-out, 0) * -70px), 0);
     opacity: calc(1 - var(--hero-out, 0) * .85);
     will-change: transform, opacity;
-}
-
-.page-home .hero .globe-wrap #vanta-globe {
-    transform: scale(calc(1 - var(--hero-out, 0) * .12)) translate3d(0, calc(var(--hero-out, 0) * 40px), 0);
-    transform-origin: 50% 40%;
 }
 
 /* Hero headline: a red underline sweeps beneath the final word */
@@ -195,83 +191,468 @@ body.page-home {
 }
 
 /* ---------------------------------------------------------
-   03. SIGNAL MARQUEE — dark band between hero and intro
+   03. GLOBE JOURNEY — hero → globe → NBMC Analytics → intro
+   Base rules = static composition (no JS / reduced motion).
+   .globe-journey.is-live = pinned, scroll-scrubbed version.
+   home.js writes --k (0 → 1) per element; globe.js renders.
 --------------------------------------------------------- */
 
-.page-home .signal-band {
+.page-home .globe-journey {
     position: relative;
-    z-index: 2;
+    background: #FAF9F5;
+}
+
+/* The globe now lives in the shared layer behind the hero */
+.page-home .globe-journey .hero {
+    background: transparent;
+}
+
+.page-home .globe-journey .hero::after {
+    display: none;
+}
+
+/* --- Globe layer ---------------------------------------
+   The track spans the whole journey without taking space;
+   the layer sticks inside it and releases exactly when the
+   journey's bottom edge reaches the bottom of the viewport. */
+
+.page-home .story-globe-track {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.page-home .story-globe-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: calc(100svh - 82px);
     overflow: hidden;
-    background: var(--black);
-    color: var(--cream);
-    padding: 22px 0;
-    border-top: 1px solid rgba(246, 239, 210, .08);
-    border-bottom: 1px solid rgba(246, 239, 210, .08);
+    pointer-events: none;
 }
 
-.page-home .signal-band-track {
-    display: flex;
-    width: max-content;
-    transform: translate3d(var(--marquee-x, 0px), 0, 0);
-    will-change: transform;
+.page-home .globe-journey.is-live .story-globe-layer {
+    position: sticky;
+    height: 100vh;
+    height: 100lvh;
 }
 
-.page-home .signal-band-group {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
+.page-home .story-globe-tint {
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    opacity: var(--tint, 0);
 }
 
-.page-home .signal-band-item {
+.page-home .story-globe-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.page-home .story-globe-fallback {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 200px;
+    height: 200px;
+    overflow: visible;
+    transform-origin: 0 0;
+    transform:
+        translate(calc(var(--gx, 0) * 1px - var(--gr, 100) * 1px),
+            calc(var(--gy, 0) * 1px - var(--gr, 100) * 1px)) scale(calc(var(--gr, 100) / 100));
+    opacity: var(--go, 1);
+}
+
+.page-home .story-globe-layer.is-fallback .story-globe-canvas {
+    display: none;
+}
+
+.page-home .story-globe-layer.is-fallback .story-globe-fallback {
+    display: block;
+}
+
+/* Node labels (positioned per frame by globe.js) */
+.page-home .story-globe-labels {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+}
+
+.page-home .sg-label {
+    position: absolute;
+    left: 0;
+    top: 0;
     display: inline-flex;
     align-items: center;
-    gap: 34px;
-    padding-right: 34px;
-    font-family: "DM Sans", sans-serif;
+    gap: 7px;
+    padding: 5px 9px 5px 7px;
+    background: rgba(255, 253, 247, .9);
+    border: 1px solid rgba(228, 54, 54, .32);
+    border-radius: 999px;
+    font-family: "DM Mono", monospace !important;
+    font-size: 10px;
     font-weight: 500;
-    font-size: clamp(26px, 3.4vw, 50px);
     line-height: 1;
-    letter-spacing: -.05em;
+    letter-spacing: .12em;
+    text-transform: uppercase;
     white-space: nowrap;
+    color: var(--black);
+    opacity: 0;
+    will-change: transform, opacity;
 }
 
-.page-home .signal-band-item em {
-    font-family: "Instrument Serif", serif !important;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -.02em;
-    color: var(--red);
-}
-
-.page-home .signal-band-item::after {
-    content: "";
-    width: 9px;
-    height: 9px;
+.page-home .sg-label i {
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
     background: var(--red);
     flex-shrink: 0;
 }
 
-/* Soft fades at both edges */
-.page-home .signal-band::before,
-.page-home .signal-band::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 12vw;
+.page-home .sg-label.is-hub {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--cream);
+}
+
+/* --- Story section: static composition ------------------ */
+
+.page-home .story {
+    position: relative;
     z-index: 1;
+    background: var(--cream);
+}
+
+.page-home .globe-journey.is-live .story {
+    background: transparent;
+}
+
+.page-home .story-stage {
+    padding: 120px clamp(24px, 8vw, 150px) 40px;
+}
+
+.page-home .story-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.page-home .story-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 110px;
+}
+
+.page-home .story-brand-kicker {
+    margin: 0 0 26px;
+    font-family: "DM Mono", monospace !important;
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: var(--k, 1);
+    transform: translate3d(0, calc((1 - var(--k, 1)) * 12px), 0);
+}
+
+.page-home .story-brand-word {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page-home .story-brand-nbmc {
+    display: block;
+    overflow: hidden;
+    padding: .04em .08em .02em;
+    font-family: "Manrope", sans-serif;
+    font-weight: 700;
+    font-size: clamp(88px, 16vw, 280px);
+    line-height: .84;
+    letter-spacing: -.07em;
+    color: var(--black);
+}
+
+.page-home .sb-l {
+    display: inline-block;
+    transform: translate3d(0, calc((1 - var(--k, 1)) * 108%), 0);
+    will-change: transform;
+}
+
+.page-home .story-brand-sub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 1.6vw, 22px);
+    margin-top: .9em;
+    font-size: clamp(13px, 1.5vw, 21px);
+}
+
+.page-home .sb-analytics {
+    font-family: "DM Mono", monospace !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--ls, .34em);
+    margin-right: calc(var(--ls, .34em) * -1);
+    color: var(--red);
+    opacity: var(--k, 1);
+}
+
+.page-home .sb-rule {
+    display: block;
+    width: clamp(36px, 7vw, 130px);
+    height: 1px;
+    background: var(--red);
+    transform: scaleX(var(--k, 1));
+}
+
+.page-home .sb-rule-left {
+    transform-origin: 100% 50%;
+}
+
+.page-home .sb-rule-right {
+    transform-origin: 0 50%;
+}
+
+.page-home .story-content-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    column-gap: 9%;
+    row-gap: 40px;
+    align-items: center;
+}
+
+.page-home .story-heading-col {
+    grid-column: 1;
+}
+
+.page-home .story-copy {
+    grid-column: 2;
+    max-width: 440px;
+}
+
+.page-home .story-kicker {
+    margin-bottom: 28px;
+    opacity: var(--k, 1);
+}
+
+.page-home .story-heading {
+    font-size: clamp(40px, 4.6vw, 80px);
+    line-height: 1;
+}
+
+.page-home .story-heading span {
+    color: inherit;
+}
+
+.page-home .story-heading .sh-accent {
+    color: var(--red);
+}
+
+.page-home .sh-line {
+    display: block;
+}
+
+/* Each word is its own mask, so wrapped lines never leak a word early */
+.page-home .sh-w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: .12em;
+    margin-bottom: -.12em;
+}
+
+.page-home .sh-w>span {
+    display: inline-block;
+    transform: translate3d(0, calc((1 - var(--k, 1)) * 112%), 0);
+}
+
+.page-home .story-statement {
+    opacity: var(--k, 1);
+    transform: translate3d(calc((1 - var(--k, 1)) * 44px), 0, 0);
+}
+
+.page-home .story-desc {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+    opacity: var(--k, 1);
+    transform: translate3d(0, calc((1 - var(--k, 1)) * 24px), 0);
+}
+
+.page-home .story-cta {
+    opacity: var(--k, 1);
+    transform: translate3d(0, calc((1 - var(--k, 1)) * 18px), 0);
+}
+
+/* --- Story section: pinned, scroll-scrubbed ------------- */
+
+.page-home .globe-journey.is-live .story {
+    height: 300vh;
+}
+
+.page-home .globe-journey.is-live .story-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding: 0;
+    overflow: hidden;
+}
+
+.page-home .globe-journey.is-live .story-brand {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--hdr, 82px);
+    bottom: 0;
+    justify-content: center;
+    margin: 0;
+    padding: 0 16px;
+    pointer-events: none;
+    opacity: calc(1 - var(--out, 0));
+    transform:
+        translate3d(0, calc(var(--out, 0) * -16vh), 0) scale(calc(1 - var(--out, 0) * .38));
+    will-change: transform, opacity;
+}
+
+.page-home .globe-journey.is-live .story-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--hdr, 82px);
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 clamp(24px, 8vw, 150px);
     pointer-events: none;
 }
 
-.page-home .signal-band::before {
-    left: 0;
-    background: linear-gradient(90deg, var(--black), transparent);
+.page-home .globe-journey.is-live .story-content-inner {
+    margin-block: auto;
+    padding-block: 24px;
+    grid-template-columns: minmax(0, 1fr) var(--story-globe-slot, 360px) minmax(0, 1fr);
+    column-gap: 0;
+    transform: translate3d(0, calc(var(--shift, 0) * -1px), 0);
+    will-change: transform;
 }
 
-.page-home .signal-band::after {
-    right: 0;
-    background: linear-gradient(-90deg, var(--black), transparent);
+.page-home .globe-journey.is-live .story-copy {
+    grid-column: 3;
+    justify-self: start;
+}
+
+.page-home .globe-journey.is-live .story-cta {
+    pointer-events: none;
+}
+
+.page-home .globe-journey.is-live .story-cta.is-on {
+    pointer-events: auto;
+}
+
+/* The scrubbed statement words use the existing .scrub-word styles,
+   but follow the timeline directly instead of easing on their own */
+.page-home .globe-journey.is-live .story-statement .scrub-word {
+    transition-duration: .18s;
+}
+
+/* --- Coda — closing statement before capabilities ------- */
+
+.page-home .story-coda {
+    position: relative;
+    z-index: 1;
+    background: var(--cream);
+    padding-top: 30px;
+}
+
+.page-home .story-coda .intro-statement {
+    margin-top: 0;
+    background: var(--white);
+}
+
+/* --- Tablet / phone: stacked composition ---------------- */
+
+@media (max-width: 900px) {
+    .page-home .story-content-inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-home .story-copy {
+        grid-column: 1;
+        max-width: 560px;
+    }
+
+    .page-home .globe-journey.is-live .story {
+        height: 270vh;
+    }
+
+    .page-home .globe-journey.is-live .story-content {
+        top: var(--story-text-top, 50vh);
+    }
+
+    .page-home .globe-journey.is-live .story-content-inner {
+        margin-block: 0 auto;
+        padding-block: 0 32px;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 18px;
+    }
+
+    .page-home .globe-journey.is-live .story-copy {
+        grid-column: 1;
+    }
+
+    .page-home .globe-journey.is-live .story-kicker {
+        margin-bottom: 14px;
+    }
+
+    .page-home .story-heading {
+        font-size: clamp(34px, 7.4vw, 56px);
+    }
+}
+
+@media (max-width: 650px) {
+    .page-home .globe-journey.is-live .story {
+        height: 250vh;
+    }
+
+    .page-home .story-globe-labels {
+        display: none;
+    }
+
+    .page-home .story-stage {
+        padding-top: 80px;
+    }
+
+    .page-home .story-brand {
+        margin-bottom: 70px;
+    }
+
+    .page-home .globe-journey.is-live .story-statement {
+        font-size: 18px;
+        margin-bottom: 14px;
+    }
+
+    .page-home .story-desc {
+        font-size: 13.5px;
+        line-height: 1.75;
+    }
+
+    .page-home .story-cta {
+        margin-top: 12px;
+    }
 }
 
 /* ---------------------------------------------------------
@@ -452,15 +833,6 @@ body.page-home {
 --------------------------------------------------------- */
 
 @media (max-width: 650px) {
-    .page-home .signal-band {
-        padding: 16px 0;
-    }
-
-    .page-home .signal-band-item {
-        gap: 22px;
-        padding-right: 22px;
-    }
-
     .page-home .hero-spotlight {
         display: none;
     }
@@ -479,8 +851,6 @@ body.page-home {
 @media (prefers-reduced-motion: reduce) {
 
     .page-home .hero-inner,
-    .page-home .hero .globe-wrap #vanta-globe,
-    .page-home .signal-band-track,
     .page-home [data-magnetic] {
         transform: none !important;
         translate: none !important;

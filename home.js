@@ -9,8 +9,8 @@
      1. Page progress (transform-based)
      2. Scroll reveal (.motion-* / .word-highlight → .is-in)
      3. Hero: cursor spotlight + scroll-out parallax
-     4. Signal marquee (scroll-velocity aware)
-     5. Intro: scroll-scrubbed word reveal
+     4. Globe story: one scroll-scrubbed, reversible timeline
+     5. Generic scroll-scrubbed word reveal
      6. Card spotlight + values tilt
      7. Magnetic buttons
      8. Section locator
@@ -128,78 +128,10 @@
         }
     }
 
-    /* ---------------------------------------------------------
-       4. SIGNAL MARQUEE — base drift + scroll velocity
-    --------------------------------------------------------- */
-
-    const band = document.querySelector(".signal-band");
-    const bandTrack = band?.querySelector(".signal-band-track");
-    const bandGroup = band?.querySelector(".signal-band-group");
-
-    if (band && bandTrack && bandGroup && !reduceMotion) {
-        const BASE_SPEED = 42;          // px per second
-        let groupWidth = bandGroup.offsetWidth;
-        let x = 0;
-        let direction = -1;
-        let boost = 0;
-        let lastY = window.scrollY;
-        let lastTime = 0;
-        let rafId = null;
-        let visible = false;
-
-        function loop(time) {
-            if (!visible || document.hidden) {
-                rafId = null;
-                lastTime = 0;
-                return;
-            }
-
-            const dt = lastTime ? Math.min(64, time - lastTime) / 1000 : 0;
-            lastTime = time;
-
-            boost *= 0.92; // decay scroll impulse
-            x += direction * (BASE_SPEED + boost) * dt;
-
-            // Seamless wrap: the track holds two identical groups
-            if (x <= -groupWidth) x += groupWidth;
-            if (x > 0) x -= groupWidth;
-
-            bandTrack.style.setProperty("--marquee-x", `${x.toFixed(2)}px`);
-            rafId = requestAnimationFrame(loop);
-        }
-
-        function start() {
-            if (rafId === null && visible) rafId = requestAnimationFrame(loop);
-        }
-
-        scrollJobs.push((y) => {
-            const delta = y - lastY;
-            lastY = y;
-            if (Math.abs(delta) < 0.5) return;
-            direction = delta > 0 ? -1 : 1;
-            boost = Math.min(600, boost + Math.abs(delta) * 6);
-        });
-
-        new IntersectionObserver((entries) => {
-            visible = entries[0].isIntersecting;
-            start();
-        }).observe(band);
-
-        document.addEventListener("visibilitychange", start);
-        window.addEventListener("resize", () => {
-            groupWidth = bandGroup.offsetWidth;
-        });
-    }
-
-    /* ---------------------------------------------------------
-       5. INTRO — scroll-scrubbed word reveal
-       Splits text nodes only (keeps any inline markup intact).
-    --------------------------------------------------------- */
-
-    const scrubTargets = document.querySelectorAll("[data-scrub]");
-
-    scrubTargets.forEach((target) => {
-        const accent = (target.dataset.scrubAccent || "").toLowerCase();
+    /* Shared helper: wrap every word of a text block in .scrub-word.
+       Splits text nodes only (keeps any inline markup intact). */
+    function splitWords(target, accentWord) {
+        const accent = (accentWord || "").toLowerCase();
         const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
         const textNodes = [];
         while (walker.nextNode()) textNodes.push(walker.currentNode);
@@ -226,7 +158,280 @@
             node.parentNode.replaceChild(frag, node);
         });
 
-        const words = [...target.querySelectorAll(".scrub-word")];
+        return [...target.querySelectorAll(".scrub-word")];
+    }
+
+    /* ---------------------------------------------------------
+       4. GLOBE STORY — one scroll-scrubbed, reversible timeline
+       ---------------------------------------------------------
+       Hero → globe travels to centre → NBMC ANALYTICS →
+       introduction around the globe → connections → CTA.
+
+       Every visual value is a pure function of the (lightly
+       smoothed) scroll position, so scrolling up replays the
+       exact same path backwards. No one-way triggers.
+
+         pre : 0 → 1   page top → story stage pinned
+         tt  : 0 → 1   across the pinned stage (can be < 0
+                       while the stage is still sliding in)
+    --------------------------------------------------------- */
+
+    const journey = document.querySelector(".globe-journey");
+    const story = journey?.querySelector(".story");
+
+    if (journey && story) {
+        const layer = journey.querySelector(".story-globe-layer");
+        const stage = story.querySelector(".story-stage");
+        const brand = story.querySelector(".story-brand");
+        const brandLetters = [...story.querySelectorAll(".sb-l")];
+        const brandSub = story.querySelector(".sb-analytics");
+        const brandRules = [...story.querySelectorAll(".sb-rule")];
+        const brandKicker = story.querySelector(".story-brand-kicker");
+        const content = story.querySelector(".story-content");
+        const inner = story.querySelector(".story-content-inner");
+        const kicker = story.querySelector(".story-kicker");
+        const headWords = [...story.querySelectorAll(".sh-w")]; // --k inherited by the inner span
+        const statement = story.querySelector(".story-statement");
+        const desc = story.querySelector(".story-desc");
+        const cta = story.querySelector(".story-cta");
+        const header = document.querySelector(".site-header");
+        const heroEl = journey.querySelector(".hero");
+        const stackedMQ = window.matchMedia("(max-width: 900px)");
+        const phoneMQ = window.matchMedia("(max-width: 650px)");
+
+        const statementWords = statement ? splitWords(statement, statement.dataset.accent) : [];
+
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const seg = (v, a, b) => clamp((v - a) / (b - a));
+        const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+        const globe = () => window.NBMCGlobe;
+
+        /* Cached CSS-variable writes: skip the DOM when nothing changed */
+        const varCache = new WeakMap();
+        function setVar(el, name, value) {
+            if (!el) return;
+            let cache = varCache.get(el);
+            if (!cache) {
+                cache = {};
+                varCache.set(el, cache);
+            }
+            if (cache[name] === value) return;
+            cache[name] = value;
+            el.style.setProperty(name, value);
+        }
+
+        let m = null;
+
+        /* Layout metrics + the three globe key states (hero / brand / content) */
+        function measure() {
+            const sy = window.scrollY;
+            const W = layer.clientWidth || window.innerWidth;
+            const H = layer.clientHeight || window.innerHeight;
+            const stageH = stage.clientHeight || window.innerHeight;
+            const hdr = header ? header.offsetHeight : 0;
+            const heroH = heroEl ? heroEl.offsetHeight : H;
+            const stacked = stackedMQ.matches;
+            const phone = phoneMQ.matches;
+            const avail = stageH - hdr;
+
+            let hero;
+            if (phone) hero = { x: W * 0.8, y: heroH * 0.33, r: W * 0.4, o: 0.38 };
+            else if (stacked) hero = { x: W * 0.8, y: heroH * 0.5, r: Math.min(W * 0.34, H * 0.3), o: 0.5 };
+            else hero = { x: W * 0.69, y: heroH * 0.5, r: Math.min(H * 0.26, W * 0.18), o: 0.92 };
+
+            const brandR = stacked ? Math.min(avail * 0.3, W * 0.42) : Math.min(avail * 0.36, W * 0.3);
+            const brandState = { x: W / 2, y: hdr + avail / 2, r: brandR, o: 1 };
+
+            let contentState;
+            let textTop = hdr;
+            if (stacked) {
+                const r = Math.min(avail * 0.15, W * 0.25);
+                contentState = { x: W / 2, y: hdr + 20 + r, r, o: 1 };
+                textTop = hdr + 20 + 2 * r + 26;
+            } else {
+                const r = Math.min(avail * 0.22, W * 0.125);
+                contentState = { x: W / 2, y: hdr + avail / 2, r, o: 1 };
+            }
+
+            const gap = Math.max(28, Math.min(56, W * 0.035));
+            setVar(stage, "--hdr", `${hdr}px`);
+            setVar(stage, "--story-globe-slot", `${Math.round(contentState.r * 2 + gap * 2)}px`);
+            setVar(stage, "--story-text-top", `${Math.round(textTop)}px`);
+
+            const storyTop = story.getBoundingClientRect().top + sy;
+            const pin = Math.max(1, story.offsetHeight - stageH);
+
+            // content taller than the space left for it → it drifts up late in the timeline
+            const overflow = Math.max(0, inner.offsetHeight - content.clientHeight);
+
+            // After the stage releases, the globe scrolls away with the page
+            // until the (still pinned) layer itself releases.
+            const pinEnd = storyTop + pin;
+            const layerRelease = journey.getBoundingClientRect().top + sy + journey.offsetHeight - H;
+            const exitMax = Math.max(0, layerRelease - pinEnd);
+
+            m = { W, H, stageH, hdr, storyTop, pin, pinEnd, exitMax, hero, brand: brandState, content: contentState, overflow, phone };
+        }
+
+        function render(y) {
+            if (!m) return;
+
+            const pre = clamp(y / Math.max(1, m.storyTop));
+            const tt = (y - m.storyTop) / m.pin;
+            const travel = easeInOut(pre);
+            const settle = easeInOut(seg(tt, 0.32, 0.5));
+            const shift = m.overflow * easeInOut(seg(tt, 0.6, 0.92));
+
+            /* --- Globe ------------------------------------------------ */
+            const H0 = m.hero;
+            const B = m.brand;
+            const C = m.content;
+            const gx = lerp(lerp(H0.x, B.x, travel), C.x, settle);
+            // real (unsmoothed) scroll, so the globe moves exactly with the page here
+            const exit = Math.min(m.exitMax, Math.max(0, window.scrollY - m.pinEnd));
+            const gy = lerp(lerp(H0.y, B.y, travel), C.y, settle) - shift - exit;
+            const gr = lerp(lerp(H0.r, B.r, travel), C.r, settle);
+            const go = lerp(H0.o, 1, travel);
+
+            const g = globe();
+            if (g) {
+                g.setState({
+                    x: gx,
+                    y: gy,
+                    r: gr,
+                    opacity: go,
+                    spin: pre * 1.1 + clamp(tt) * 1.5,
+                    focus: easeInOut(seg(tt, 0.34, 0.56)),
+                    focusSweep: (clamp(tt) - 0.75) * 0.35,
+                    tilt: 0.36,
+                    spikes: lerp(lerp(1, 0.75, travel), 0.28, settle),
+                    ring: easeInOut(seg(tt, 0.02, 0.24)) * (1 - 0.45 * settle),
+                    nodes: easeOut(seg(tt, 0.44, 0.6)),
+                    arcs: seg(tt, 0.5, 0.88),
+                    labels: m.phone ? 0 : easeInOut(seg(tt, 0.6, 0.74))
+                });
+            }
+
+            setVar(layer, "--gx", gx.toFixed(1));
+            setVar(layer, "--gy", gy.toFixed(1));
+            setVar(layer, "--gr", gr.toFixed(1));
+            setVar(layer, "--go", go.toFixed(3));
+            setVar(layer, "--tint", travel.toFixed(3));
+
+            /* --- NBMC ANALYTICS identity ------------------------------ */
+            brandLetters.forEach((el, i) => {
+                setVar(el, "--k", easeOut(seg(tt, -0.1 + i * 0.035, 0.07 + i * 0.035)).toFixed(4));
+            });
+            setVar(brandSub, "--k", seg(tt, 0, 0.14).toFixed(4));
+            setVar(brandSub, "--ls", `${lerp(0.9, 0.34, easeOut(seg(tt, -0.02, 0.22))).toFixed(3)}em`);
+            brandRules.forEach((el) => setVar(el, "--k", easeInOut(seg(tt, 0.08, 0.26)).toFixed(4)));
+            setVar(brandKicker, "--k", easeOut(seg(tt, 0.1, 0.22)).toFixed(4));
+            setVar(brand, "--out", easeInOut(seg(tt, 0.32, 0.47)).toFixed(4));
+
+            /* --- Introduction ----------------------------------------- */
+            setVar(kicker, "--k", easeOut(seg(tt, 0.42, 0.5)).toFixed(4));
+            headWords.forEach((el, i) => {
+                setVar(el, "--k", easeOut(seg(tt, 0.42 + i * 0.03, 0.54 + i * 0.03)).toFixed(4));
+            });
+
+            setVar(statement, "--k", easeOut(seg(tt, 0.54, 0.63)).toFixed(4));
+            const lit = Math.round(seg(tt, 0.56, 0.74) * statementWords.length);
+            if (lit !== render.lastLit) {
+                render.lastLit = lit;
+                statementWords.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
+            }
+
+            setVar(desc, "--k", easeOut(seg(tt, 0.68, 0.78)).toFixed(4));
+            const ctaK = easeOut(seg(tt, 0.78, 0.87));
+            setVar(cta, "--k", ctaK.toFixed(4));
+            if (cta) cta.classList.toggle("is-on", ctaK > 0.5);
+
+            setVar(inner, "--shift", shift.toFixed(1));
+        }
+
+        if (reduceMotion) {
+            /* Static composition: everything visible, globe still in the hero */
+            statementWords.forEach((w) => w.classList.add("is-lit"));
+            const placeStatic = () => {
+                measure();
+                const s = m.hero;
+                setVar(layer, "--gx", s.x.toFixed(1));
+                setVar(layer, "--gy", s.y.toFixed(1));
+                setVar(layer, "--gr", s.r.toFixed(1));
+                setVar(layer, "--go", "1");
+                globe()?.setState({ x: s.x, y: s.y, r: s.r, opacity: Math.max(s.o, 0.6), spikes: 0.8 });
+            };
+            placeStatic();
+            window.addEventListener("resize", placeStatic, { passive: true });
+        } else {
+            journey.classList.add("is-live");
+
+            /* Light smoothing of the scroll position softens wheel steps
+               without ever decoupling the animation from the scrollbar. */
+            let shownY = window.scrollY;
+            let rafId = null;
+            let lastTime = 0;
+
+            function tick(now) {
+                const target = window.scrollY;
+                const dt = lastTime ? Math.min(64, now - lastTime) : 16;
+                lastTime = now;
+
+                if (Math.abs(target - shownY) > window.innerHeight * 3) {
+                    shownY = target; // anchor jumps: don't fast-forward the film
+                } else {
+                    shownY += (target - shownY) * (1 - Math.exp(-dt / 1000 * 11));
+                    if (Math.abs(target - shownY) < 0.35) shownY = target;
+                }
+
+                render(shownY);
+
+                if (shownY !== target) {
+                    rafId = requestAnimationFrame(tick);
+                } else {
+                    rafId = null;
+                    lastTime = 0;
+                }
+            }
+
+            const kick = () => {
+                if (rafId === null) rafId = requestAnimationFrame(tick);
+            };
+
+            const relayout = () => {
+                measure();
+                shownY = window.scrollY;
+                render(shownY);
+            };
+
+            window.addEventListener("scroll", kick, { passive: true });
+            window.addEventListener("resize", relayout, { passive: true });
+            document.fonts?.ready?.then(relayout);
+            window.addEventListener("load", relayout);
+
+            /* Keyboard users: focusing the CTA jumps to the fully revealed state */
+            story.addEventListener("focusin", () => {
+                const target = m.storyTop + m.pin * 0.92;
+                if (window.scrollY < target - 2) {
+                    window.scrollTo({ top: target, behavior: "instant" });
+                    shownY = target;
+                    render(target);
+                }
+            });
+
+            relayout();
+        }
+    }
+
+    /* ---------------------------------------------------------
+       5. SCROLL-SCRUBBED WORD REVEAL (generic [data-scrub])
+    --------------------------------------------------------- */
+
+    const scrubTargets = document.querySelectorAll("[data-scrub]");
+
+    scrubTargets.forEach((target) => {
+        const words = splitWords(target, target.dataset.scrubAccent);
 
         if (reduceMotion) {
             words.forEach((w) => w.classList.add("is-lit"));

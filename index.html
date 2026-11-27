@@ -395,6 +395,7 @@
       <div class="story-globe-track" aria-hidden="true">
       <div class="story-globe-layer">
         <div class="story-globe-tint"></div>
+        <div class="story-globe-spot"></div>
         <canvas class="story-globe-canvas"></canvas>
 
         <!-- Static fallback when WebGL is unavailable -->
@@ -456,6 +457,24 @@
       </div>
 
     </section>
+
+
+    <!-- Globe interaction UI (positioned by globe.js; fixed, above the stage) -->
+    <div class="globe-ui">
+      <div class="globe-info" aria-hidden="true">
+        <span class="globe-info-tag">Country</span>
+        <strong class="globe-info-name"></strong>
+        <span class="globe-info-region"></span>
+      </div>
+
+      <div class="globe-controls" role="group" aria-label="Globe controls (arrow keys rotate)">
+        <button type="button" data-globe="in" aria-label="Zoom in">+</button>
+        <button type="button" data-globe="out" aria-label="Zoom out">&minus;</button>
+        <button type="button" data-globe="reset" class="globe-reset" aria-label="Reset globe view">Reset</button>
+      </div>
+
+      <p class="story-sr globe-live" aria-live="polite"></p>
+    </div>
 
 
     <!-- ==========================================================

@@ -246,6 +246,29 @@ body.page-home {
     opacity: var(--tint, 0);
 }
 
+/* Cursor spotlight: a restrained red/white lens that follows the pointer,
+   masked to the area around the globe (globe.js writes --cx/--cy/--spot,
+   home.js writes --gx/--gy/--gr) */
+.page-home .story-globe-spot {
+    position: absolute;
+    inset: 0;
+    opacity: var(--spot, 0);
+    background:
+        radial-gradient(220px circle at var(--cx, 50%) var(--cy, 50%),
+            rgba(255, 253, 247, .75),
+            rgba(228, 54, 54, .10) 45%,
+            transparent 72%);
+    -webkit-mask-image: radial-gradient(circle calc(var(--gr, 200) * 1.9px) at calc(var(--gx, 0) * 1px) calc(var(--gy, 0) * 1px), #000 55%, transparent 100%);
+    mask-image: radial-gradient(circle calc(var(--gr, 200) * 1.9px) at calc(var(--gx, 0) * 1px) calc(var(--gy, 0) * 1px), #000 55%, transparent 100%);
+    will-change: opacity;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .page-home .story-globe-spot {
+        display: none;
+    }
+}
+
 .page-home .story-globe-canvas {
     position: absolute;
     inset: 0;
@@ -319,6 +342,154 @@ body.page-home {
     background: var(--black);
     border-color: var(--black);
     color: var(--cream);
+}
+
+/* --- Globe interaction UI ------------------------------- */
+
+/* Horizontal swipes on the journey rotate the globe; vertical swipes
+   still scroll and pinch still zooms the page (accessibility). */
+.page-home .globe-journey.is-live {
+    touch-action: pan-y pinch-zoom;
+}
+
+.page-home .globe-ui {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.page-home .globe-info,
+.page-home .globe-controls {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility 0s linear .25s;
+    will-change: transform, opacity;
+}
+
+.page-home .globe-info.is-on,
+.page-home .globe-controls.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .25s ease;
+}
+
+.page-home .globe-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 150px;
+    max-width: 260px;
+    padding: 10px 14px 11px;
+    background: rgba(255, 253, 247, .94);
+    border: 1px solid rgba(228, 54, 54, .28);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(9, 9, 9, .08);
+    backdrop-filter: blur(6px);
+}
+
+.page-home .globe-info.is-selected {
+    border-color: var(--red);
+}
+
+.page-home .globe-info-tag {
+    font-family: "DM Mono", monospace !important;
+    font-size: 9px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--red);
+}
+
+.page-home .globe-info-name {
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    color: var(--black);
+}
+
+.page-home .globe-info-region {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.page-home .globe-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.page-home .globe-controls.is-on {
+    pointer-events: auto;
+}
+
+.page-home .globe-controls button {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid rgba(9, 9, 9, .18);
+    border-radius: 999px;
+    background: rgba(255, 253, 247, .9);
+    color: var(--black);
+    font-family: "DM Mono", monospace !important;
+    font-size: 13px;
+    line-height: 1;
+    transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+
+.page-home .globe-controls .globe-reset {
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.page-home .globe-controls button:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+@media (max-width: 900px) {
+    .page-home .globe-controls {
+        flex-direction: column;
+    }
+
+    .page-home .globe-controls .globe-reset {
+        padding: 0;
+        font-size: 0;
+    }
+
+    /* compact reset icon in the vertical column */
+    .page-home .globe-controls .globe-reset::before {
+        content: "↺";
+        font-size: 15px;
+    }
+}
+
+/* Cursor states on the existing custom ring (script.js) */
+@media (hover: hover) and (pointer: fine) {
+    body.page-home.globe-cur-pointer .nbmc-cursor-ring {
+        width: 46px;
+        height: 46px;
+        background: rgba(232, 59, 59, .08);
+        border-color: #e83b3b;
+    }
+
+    body.page-home.globe-cur-grab .nbmc-cursor-ring {
+        width: 42px;
+        height: 42px;
+        border-style: dashed;
+        border-color: #e83b3b;
+    }
+
+    body.page-home.globe-cur-grabbing .nbmc-cursor-ring {
+        width: 26px;
+        height: 26px;
+        background: rgba(232, 59, 59, .2);
+        border-color: #e83b3b;
+    }
 }
 
 /* --- Story section: static composition ------------------ */

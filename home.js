@@ -203,6 +203,20 @@
 
         const lerp = (a, b, t) => a + (b - a) * t;
         const seg = (v, a, b) => clamp((v - a) / (b - a));
+
+        /* Ambient environment strength vs overall story progress (0 → 1,
+           page top → end of the pinned stage). Piecewise-linear so the
+           fade is smooth and exactly reversible:
+             0–20% full · 45% → 0.6 · 65% → 0.3 · 80% → 0.12 · end 0.08 */
+        const AMBIENT_CURVE = [[0, 1], [0.2, 1], [0.45, 0.6], [0.65, 0.3], [0.8, 0.12], [1, 0.08]];
+        function ambientAt(p) {
+            for (let i = 1; i < AMBIENT_CURVE.length; i++) {
+                const [x1, y1] = AMBIENT_CURVE[i];
+                const [x0, y0] = AMBIENT_CURVE[i - 1];
+                if (p <= x1) return lerp(y0, y1, (p - x0) / (x1 - x0));
+            }
+            return AMBIENT_CURVE[AMBIENT_CURVE.length - 1][1];
+        }
         const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
         const easeOut = (t) => 1 - Math.pow(1 - t, 3);
         const globe = () => window.NBMCGlobe;
@@ -301,10 +315,17 @@
                     y: gy,
                     r: gr,
                     opacity: go,
-                    spin: pre * 1.1 + clamp(tt) * 1.5,
+                    // small eastward drift from the hero view (Europe/Africa/India)
+                    // towards the research cluster; focus completes the turn
+                    spin: -(pre * 0.35 + clamp(tt) * 0.25),
                     focus: easeInOut(seg(tt, 0.34, 0.56)),
                     focusSweep: (clamp(tt) - 0.75) * 0.35,
-                    tilt: 0.36,
+                    ambient: ambientAt(clamp(y / Math.max(1, m.pinEnd))),
+                    progress: clamp(y / Math.max(1, m.pinEnd)),
+                    // the globe ignores the pointer while the NBMC lettering covers it
+                    interactive: easeOut(seg(tt, -0.1, 0.1)) * (1 - easeInOut(seg(tt, 0.32, 0.47))) > 0.35 ? 0 : 1,
+                    // how present the NBMC lettering is (dims the map beneath it)
+                    brandDim: easeOut(seg(tt, -0.1, 0.1)) * (1 - easeInOut(seg(tt, 0.32, 0.47))),
                     spikes: lerp(lerp(1, 0.75, travel), 0.28, settle),
                     ring: easeInOut(seg(tt, 0.02, 0.24)) * (1 - 0.45 * settle),
                     nodes: easeOut(seg(tt, 0.44, 0.6)),
@@ -407,6 +428,17 @@
 
             window.addEventListener("scroll", kick, { passive: true });
             window.addEventListener("resize", relayout, { passive: true });
+
+            // The sticky header compacts (82 → 62px) after 100px of scroll,
+            // which shifts every section below it: re-measure when it does.
+            if (header && "ResizeObserver" in window) {
+                let lastH = header.offsetHeight;
+                new ResizeObserver(() => {
+                    if (header.offsetHeight === lastH) return;
+                    lastH = header.offsetHeight;
+                    relayout();
+                }).observe(header);
+            }
             document.fonts?.ready?.then(relayout);
             window.addEventListener("load", relayout);
 

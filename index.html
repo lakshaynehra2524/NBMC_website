@@ -24,6 +24,8 @@
 
   <!-- Homepage-only upgrade layer (scoped to body.page-home) -->
   <link rel="stylesheet" href="home.css">
+  <!-- Ballotix cinematic section (scoped to .bx) -->
+  <link rel="stylesheet" href="ballotix.css">
 
   <!-- Entrance intro -->
   <link rel="stylesheet" href="intro.css">
@@ -783,215 +785,150 @@
 
 
     <!-- ==========================================================
-     BALLOTIX — CONNECTED SYSTEM EXPERIENCE
+     BALLOTIX — FOUR CAPABILITIES. ONE CONNECTED INTELLIGENCE.
+     Cinematic scroll stage (styles: ballotix.css, motion: ballotix.js).
+     Without JS or with reduced motion this renders as a static,
+     fully readable presentation.
 =========================================================== -->
 
-    <section class="ballotix-story" id="ballotix" data-locator="04 — Ballotix">
+    <section class="bx" id="ballotix" data-locator="04 — Ballotix" aria-labelledby="bxFinalTitle">
 
-      <div class="ballotix-story-track">
+      <div class="bx-track">
 
-        <!-- Fixed visual experience -->
-        <div class="ballotix-story-sticky">
+        <div class="bx-stage">
 
-          <div class="ballotix-story-header">
-            <span class="section-kicker">FROM BALLOT TO BEYOND</span>
-            <span class="ballotix-story-count">
-              <span id="ballotixStoryCurrent">01</span> / 04
+          <!-- Keys out the logo PNG white background on glass (asset unchanged) -->
+          <svg class="bx-defs" width="0" height="0" aria-hidden="true" focusable="false">
+            <filter id="bxLogoKey" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+              <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1.25 -1.25 -1.25 0 3.75" result="key" />
+              <feComposite in="key" in2="SourceGraphic" operator="in" />
+            </filter>
+          </svg>
+
+          <!-- Atmosphere: soft light fields (red / yellow / blue) -->
+          <div class="bx-ambient" aria-hidden="true">
+            <span class="bx-light bx-light--red"></span>
+            <span class="bx-light bx-light--yellow"></span>
+            <span class="bx-light bx-light--blue"></span>
+          </div>
+
+          <div class="bx-world">
+
+            <!-- Orbital system: rings + the four capability chips -->
+            <div class="bx-orbit">
+              <svg class="bx-rings" viewBox="-100 -100 200 200" aria-hidden="true">
+                <circle class="bx-ring bx-ring--outer" r="96" />
+                <circle class="bx-ring bx-ring--dash" r="80" />
+                <circle class="bx-ring bx-ring--inner" r="64" />
+                <g class="bx-ring-ticks"></g>
+                <circle class="bx-ring-runner" r="1.6" cx="0" cy="-96" />
+              </svg>
+
+              <button class="bx-chip" type="button" data-bx-goto="0">
+                <span class="bx-chip-num">01</span>
+                <span class="bx-chip-name">Elections</span>
+                <span class="bx-chip-cap">Electoral intelligence</span>
+              </button>
+              <button class="bx-chip" type="button" data-bx-goto="2">
+                <span class="bx-chip-num">03</span>
+                <span class="bx-chip-name">Governance</span>
+                <span class="bx-chip-cap">Public systems</span>
+              </button>
+              <button class="bx-chip" type="button" data-bx-goto="3">
+                <span class="bx-chip-num">04</span>
+                <span class="bx-chip-name">Outreach</span>
+                <span class="bx-chip-cap">Connected engagement</span>
+              </button>
+              <button class="bx-chip" type="button" data-bx-goto="1">
+                <span class="bx-chip-num">02</span>
+                <span class="bx-chip-name">Sentiment</span>
+                <span class="bx-chip-cap">Public perspectives</span>
+              </button>
+            </div>
+
+            <!-- Capability visualisations (built by ballotix.js) -->
+            <div class="bx-vizzes" aria-hidden="true">
+              <div class="bx-viz" data-viz="0"><span class="bx-pane"></span><svg></svg></div>
+              <div class="bx-viz" data-viz="1"><span class="bx-pane"></span><svg></svg></div>
+              <div class="bx-viz" data-viz="2"><span class="bx-pane"></span><svg></svg></div>
+              <div class="bx-viz" data-viz="3"><span class="bx-pane"></span><svg></svg></div>
+            </div>
+
+            <!-- Four-way integration streams (built by ballotix.js) -->
+            <svg class="bx-streams" aria-hidden="true"></svg>
+
+          </div>
+
+          <!-- Intro line -->
+          <div class="bx-intro">
+            <span class="bx-mono bx-kicker">FROM BALLOT TO BEYOND</span>
+            <p class="bx-intro-line">Four capabilities.<br>One connected intelligence.</p>
+          </div>
+
+          <!-- Capability copy -->
+          <div class="bx-copies">
+            <article class="bx-copy" data-copy="0">
+              <span class="bx-mono bx-copy-label">01 / ELECTIONS</span>
+              <h3 class="bx-copy-title"><span>Elections</span></h3>
+              <p class="bx-copy-desc">Electoral intelligence.</p>
+              <p class="bx-copy-context">Understanding electoral landscapes through structured data, analysis and intelligence.</p>
+            </article>
+            <article class="bx-copy" data-copy="1">
+              <span class="bx-mono bx-copy-label">02 / SENTIMENT</span>
+              <h3 class="bx-copy-title"><span>Sentiment</span></h3>
+              <p class="bx-copy-desc">Public perspectives.</p>
+              <p class="bx-copy-context">Understanding public sentiment and the perspectives shaping the landscape.</p>
+            </article>
+            <article class="bx-copy" data-copy="2">
+              <span class="bx-mono bx-copy-label">03 / GOVERNANCE</span>
+              <h3 class="bx-copy-title"><span>Governance</span></h3>
+              <p class="bx-copy-desc">Public systems.</p>
+              <p class="bx-copy-context">Connecting institutional understanding with the wider systems shaping governance.</p>
+            </article>
+            <article class="bx-copy" data-copy="3">
+              <span class="bx-mono bx-copy-label">04 / OUTREACH</span>
+              <h3 class="bx-copy-title"><span>Outreach</span></h3>
+              <p class="bx-copy-desc">Connected engagement.</p>
+              <p class="bx-copy-context">Bringing insights and communication together through connected outreach.</p>
+            </article>
+          </div>
+
+          <!-- Final presentation surface -->
+          <div class="bx-final">
+            <div class="bx-final-glass">
+              <svg class="bx-final-edge" aria-hidden="true" preserveAspectRatio="none">
+                <rect class="bx-final-edge-rect" pathLength="1" />
+              </svg>
+            </div>
+            <div class="bx-final-copy">
+              <h2 class="bx-final-title" id="bxFinalTitle">One connected intelligence.</h2>
+              <p class="bx-final-line">Elections. Sentiment. Governance. Outreach.</p>
+            </div>
+          </div>
+
+          <!-- The protagonist: the original Ballotix logo -->
+          <div class="bx-logo">
+            <span class="bx-logo-plate" aria-hidden="true"></span>
+            <span class="bx-logo-pulse" aria-hidden="true"></span>
+            <span class="bx-logo-art">
+              <img class="bx-logo-img bx-logo-sym" src="assets/ballotix-logo.png" alt="" aria-hidden="true" decoding="async">
+              <img class="bx-logo-img bx-logo-word" src="assets/ballotix-logo.png" alt="Ballotix" decoding="async">
             </span>
+            <span class="bx-mono bx-logo-label">CONNECTED INTELLIGENCE</span>
+            <span class="bx-logo-core" aria-hidden="true"></span>
           </div>
 
-          <div class="ballotix-story-layout">
-
-            <!-- Left: Story content -->
-            <div class="ballotix-story-content">
-
-              <div class="ballotix-story-content-inner" id="ballotixStoryContent">
-
-                <span class="ballotix-story-index" id="ballotixStoryIndex">
-                  01 — THE FOUNDATION
-                </span>
-
-                <h2 id="ballotixStoryTitle">
-                  Elections
-                </h2>
-
-                <p id="ballotixStoryDescription">
-                  Electoral intelligence.
-                </p>
-
-                <div class="ballotix-story-line">
-                  <span id="ballotixStoryNext">
-                    NEXT — GOVERNANCE
-                  </span>
-                </div>
-
-              </div>
-
+          <!-- HUD -->
+          <div class="bx-hud" aria-hidden="true">
+            <span class="bx-mono bx-hud-count"><b class="bx-hud-num">00</b> / 04 <i class="bx-hud-name">BALLOTIX</i></span>
+            <div class="bx-hud-rail">
+              <span class="bx-hud-tick" data-tick="0"></span>
+              <span class="bx-hud-tick" data-tick="1"></span>
+              <span class="bx-hud-tick" data-tick="2"></span>
+              <span class="bx-hud-tick" data-tick="3"></span>
+              <span class="bx-hud-tick bx-hud-tick--one" data-tick="4"></span>
             </div>
-
-
-            <!-- Right: Connected Ballotix system -->
-            <div class="ballotix-story-visual">
-
-              <div class="ballotix-system-shell" id="ballotixStorySystem">
-
-                <!-- Connection system -->
-                <svg class="ballotix-connection-svg" viewBox="0 0 600 600" aria-hidden="true">
-
-                  <circle class="ballotix-connection-ring ring-outer" cx="300" cy="300" r="245" />
-
-                  <circle class="ballotix-connection-ring ring-inner" cx="300" cy="300" r="165" />
-
-                  <path class="ballotix-connection-path" d="M300 55
-                                   C435 55 545 165 545 300
-                                   C545 435 435 545 300 545
-                                   C165 545 55 435 55 300
-                                   C55 165 165 55 300 55" />
-
-                  <circle class="ballotix-connection-point" id="ballotixConnectionPoint" cx="300" cy="55" r="5" />
-
-                </svg>
-
-
-                <!-- Central product -->
-                <div class="ballotix-story-center">
-
-                  <div class="ballotix-story-logo">
-                    <img src="assets/ballotix-logo.png" alt="Ballotix">
-                  </div>
-
-                  <span class="ballotix-center-label">
-                    CONNECTED INTELLIGENCE
-                  </span>
-
-                </div>
-
-
-                <!-- Elections -->
-                <button class="ballotix-story-node node-elections is-active" data-ballotix-step="0" type="button">
-
-                  <span class="ballotix-node-number">01</span>
-
-                  <span class="ballotix-node-name">
-                    Elections
-                  </span>
-
-                  <span class="ballotix-node-caption">
-                    Electoral intelligence
-                  </span>
-
-                </button>
-
-
-                <!-- Governance -->
-                <button class="ballotix-story-node node-governance" data-ballotix-step="1" type="button">
-
-                  <span class="ballotix-node-number">02</span>
-
-                  <span class="ballotix-node-name">
-                    Governance
-                  </span>
-
-                  <span class="ballotix-node-caption">
-                    Public systems
-                  </span>
-
-                </button>
-
-
-                <!-- Outreach -->
-                <button class="ballotix-story-node node-outreach" data-ballotix-step="2" type="button">
-
-                  <span class="ballotix-node-number">03</span>
-
-                  <span class="ballotix-node-name">
-                    Outreach
-                  </span>
-
-                  <span class="ballotix-node-caption">
-                    People & participation
-                  </span>
-
-                </button>
-
-
-                <!-- Sentiment -->
-                <button class="ballotix-story-node node-sentiment" data-ballotix-step="3" type="button">
-
-                  <span class="ballotix-node-number">04</span>
-
-                  <span class="ballotix-node-name">
-                    Sentiment
-                  </span>
-
-                  <span class="ballotix-node-caption">
-                    Public perspectives
-                  </span>
-
-                </button>
-
-
-                <!-- Active connection indicator -->
-                <div class="ballotix-system-indicator">
-                  <span class="ballotix-system-indicator-dot"></span>
-                  <span id="ballotixSystemStatus">
-                    SYSTEM ACTIVE
-                  </span>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-
-          <!-- Scroll progress -->
-          <div class="ballotix-story-progress">
-
-            <div class="ballotix-story-progress-track">
-            </div>
-
-            <div class="ballotix-story-progress-fill" id="ballotixStoryProgress">
-            </div>
-
-          </div>
-
-
-          <div class="ballotix-story-footer">
-            <span>AN INTEGRATED SYSTEM</span>
-            <span>SCROLL TO EXPLORE ↓</span>
-          </div>
-
-        </div>
-
-
-        <!-- Scroll storytelling stages -->
-        <div class="ballotix-story-stages">
-
-          <div class="ballotix-story-stage is-active" data-ballotix-stage="0" data-title="Elections" data-index="01"
-            data-label="THE FOUNDATION" data-description="Electoral intelligence." data-next="NEXT — GOVERNANCE">
-          </div>
-
-
-          <div class="ballotix-story-stage" data-ballotix-stage="1" data-title="Governance" data-index="02"
-            data-label="THE SYSTEM"
-            data-description="Understanding institutions, governance structures and public systems."
-            data-next="NEXT — OUTREACH">
-          </div>
-
-
-          <div class="ballotix-story-stage" data-ballotix-stage="2" data-title="Outreach" data-index="03"
-            data-label="THE CONNECTION"
-            data-description="Connecting people, participation and engagement with the wider system."
-            data-next="NEXT — SENTIMENT">
-          </div>
-
-
-          <div class="ballotix-story-stage" data-ballotix-stage="3" data-title="Sentiment" data-index="04"
-            data-label="THE PERSPECTIVE"
-            data-description="Understanding public perspectives, opinions and emerging sentiment."
-            data-next="BALLOTIX — ONE CONNECTED SYSTEM">
+            <span class="bx-mono bx-hud-hint">SCROLL TO EXPLORE ↓</span>
           </div>
 
         </div>
@@ -1123,6 +1060,9 @@
   <!-- Homepage interaction layer (progress, reveals, hero, globe story
        timeline, card spotlight, magnetic buttons, locator) -->
   <script src="home.js"></script>
+
+  <!-- Ballotix cinematic scroll stage -->
+  <script src="ballotix.js"></script>
 
 </body>
 

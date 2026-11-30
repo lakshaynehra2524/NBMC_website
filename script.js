@@ -1501,3 +1501,305 @@ window.addEventListener("beforeunload", () => {
         revealObserver.observe(element);
     });
 })();
+
+
+/* =========================================================
+   NBMC CAREERS — DATABASE-DRIVEN VACANCIES
+   Fetch published jobs from FastAPI and render dynamically
+========================================================= */
+
+(() => {
+    const jobsList = document.getElementById("nbmc-jobs-list");
+
+    // This script runs only on pages containing the Careers jobs section.
+    if (!jobsList) return;
+
+    const API_BASE_URL = "http://127.0.0.1:8000";
+
+    const searchInput = document.getElementById("nbmc-role-search");
+    const teamFilter = document.getElementById("nbmc-team-filter");
+    const modeFilter = document.getElementById("nbmc-mode-filter");
+
+    const loadingMessage = document.getElementById("nbmc-loading-jobs");
+    const emptyMessage = document.getElementById("nbmc-empty-jobs");
+    const errorMessage = document.getElementById("nbmc-jobs-error");
+
+    let allJobs = [];
+
+    /* ---------------------------------------------------------
+       SAFE ELEMENT CREATION
+    --------------------------------------------------------- */
+
+    function createElement(tag, className, text = "") {
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        element.textContent = text;
+
+        return element;
+    }
+
+    function normalizeText(value) {
+        if (Array.isArray(value)) {
+            return value.join(", ");
+        }
+
+        if (value === null || value === undefined) {
+            return "";
+        }
+
+        return String(value);
+    }
+
+    function getRequirementTags(requirements) {
+        if (Array.isArray(requirements)) {
+            return requirements
+                .map(item => normalizeText(item).trim())
+                .filter(Boolean)
+                .slice(0, 4);
+        }
+
+        return normalizeText(requirements)
+            .split(/[\n,;|]+/)
+            .map(item => item.trim())
+            .filter(Boolean)
+            .slice(0, 4);
+    }
+
+    /* ---------------------------------------------------------
+       DYNAMIC FILTER OPTIONS
+    --------------------------------------------------------- */
+
+    function populateFilter(selectElement, values, defaultLabel) {
+        if (!selectElement) return;
+
+        const previousValue = selectElement.value;
+
+        selectElement.replaceChildren();
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "all";
+        defaultOption.textContent = defaultLabel;
+
+        selectElement.appendChild(defaultOption);
+
+        [...new Set(values.filter(Boolean))]
+            .sort((a, b) => a.localeCompare(b))
+            .forEach(value => {
+                const option = document.createElement("option");
+
+                option.value = value;
+                option.textContent = value;
+
+                selectElement.appendChild(option);
+            });
+
+        if ([...selectElement.options].some(
+            option => option.value === previousValue
+        )) {
+            selectElement.value = previousValue;
+        }
+    }
+
+    function updateFilters() {
+        populateFilter(
+            teamFilter,
+            allJobs.map(job => normalizeText(job.department).trim()),
+            "All teams"
+        );
+
+        populateFilter(
+            modeFilter,
+            allJobs.map(job => normalizeText(job.work_mode).trim()),
+            "All modes"
+        );
+    }
+
+    /* ---------------------------------------------------------
+       BUILD VACANCY CARD
+    --------------------------------------------------------- */
+
+    function createJobCard(job) {
+        const card = createElement("article", "job-card");
+
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+
+        card.dataset.jobId = String(job.id);
+        card.dataset.team = normalizeText(job.department).trim();
+        card.dataset.mode = normalizeText(job.work_mode).trim();
+
+        card.setAttribute(
+            "aria-label",
+            `View ${normalizeText(job.title)} and application form`
+        );
+
+        const searchableContent = [
+            job.title,
+            job.department,
+            job.employment_type,
+            job.location,
+            job.work_mode,
+            job.description,
+            job.requirements
+        ].map(normalizeText).join(" ");
+
+        card.dataset.search = searchableContent.toLowerCase();
+
+        const content = createElement("div");
+
+        const meta = createElement("div", "job-meta");
+
+        meta.appendChild(
+            createElement("span", "", normalizeText(job.department))
+        );
+
+        meta.appendChild(
+            createElement("span", "", normalizeText(job.employment_type))
+        );
+
+        content.appendChild(meta);
+
+        content.appendChild(
+            createElement("h3", "", normalizeText(job.title))
+        );
+
+        content.appendChild(
+            createElement("p", "", normalizeText(job.description))
+        );
+
+        const tagsContainer = createElement("div", "job-tags");
+
+        const tags = getRequirementTags(job.requirements);
+
+        tags.forEach(tag => {
+            tagsContainer.appendChild(
+                createElement("span", "tag", tag)
+            );
+        });
+
+        if (tags.length) {
+            content.appendChild(tagsContainer);
+        }
+
+        const applyButton = createElement("button", "job-apply");
+
+        applyButton.type = "button";
+        applyButton.dataset.jobId = String(job.id);
+
+        applyButton.appendChild(
+            document.createTextNode("Apply for role ")
+        );
+
+        applyButton.appendChild(
+            createElement("span", "", "↗")
+        );
+
+        card.appendChild(content);
+        card.appendChild(applyButton);
+
+        return card;
+    }
+
+    /* ---------------------------------------------------------
+       RENDER VACANCIES
+    --------------------------------------------------------- */
+
+    function renderJobs(jobs) {
+        jobsList.replaceChildren();
+
+        jobs.forEach(job => {
+            jobsList.appendChild(createJobCard(job));
+        });
+
+        if (emptyMessage) {
+            emptyMessage.hidden = jobs.length > 0;
+        }
+    }
+
+    /* ---------------------------------------------------------
+       SEARCH AND FILTER
+    --------------------------------------------------------- */
+
+    function filterJobs() {
+        const query = searchInput?.value.trim().toLowerCase() || "";
+        const selectedTeam = teamFilter?.value || "all";
+        const selectedMode = modeFilter?.value || "all";
+
+        const filteredJobs = allJobs.filter(job => {
+            const searchableContent = [
+                job.title,
+                job.department,
+                job.employment_type,
+                job.location,
+                job.work_mode,
+                job.description,
+                job.requirements
+            ].map(normalizeText).join(" ").toLowerCase();
+
+            const matchesSearch = searchableContent.includes(query);
+
+            const matchesTeam =
+                selectedTeam === "all" ||
+                normalizeText(job.department).trim() === selectedTeam;
+
+            const matchesMode =
+                selectedMode === "all" ||
+                normalizeText(job.work_mode).trim() === selectedMode;
+
+            return matchesSearch && matchesTeam && matchesMode;
+        });
+
+        renderJobs(filteredJobs);
+    }
+
+    searchInput?.addEventListener("input", filterJobs);
+    teamFilter?.addEventListener("change", filterJobs);
+    modeFilter?.addEventListener("change", filterJobs);
+
+    /* ---------------------------------------------------------
+       FETCH PUBLISHED JOBS FROM FASTAPI
+    --------------------------------------------------------- */
+
+    async function loadJobs() {
+        if (loadingMessage) loadingMessage.hidden = false;
+        if (errorMessage) errorMessage.hidden = true;
+        if (emptyMessage) emptyMessage.hidden = true;
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/jobs`);
+
+            if (!response.ok) {
+                throw new Error(`Server returned ${response.status}`);
+            }
+
+            const payload = await response.json();
+
+            if (payload.success !== true || !Array.isArray(payload.jobs)) {
+                throw new Error("Invalid jobs response from server");
+            }
+
+            allJobs = payload.jobs;
+
+            if (loadingMessage) loadingMessage.hidden = true;
+
+            updateFilters();
+            filterJobs();
+
+        } catch (error) {
+            console.error("NBMC Careers API error:", error);
+
+            jobsList.replaceChildren();
+
+            if (loadingMessage) loadingMessage.hidden = true;
+            if (emptyMessage) emptyMessage.hidden = true;
+            if (errorMessage) errorMessage.hidden = false;
+        }
+    }
+
+    loadJobs();
+
+})();

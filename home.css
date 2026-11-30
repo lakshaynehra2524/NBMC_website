@@ -858,13 +858,15 @@ body.page-home {
 
 /* ---------------------------------------------------------
    05. CURSOR SPOTLIGHT — capability rows + value cards
-   (.home-spot is injected by home.js, pointer-events: none)
+   Premium cursor reflection + controlled 3D depth
 --------------------------------------------------------- */
 
 .page-home .has-spot {
+    position: relative;
     isolation: isolate;
 }
 
+/* Cursor-following glass reflection */
 .page-home .home-spot {
     position: absolute;
     inset: 0;
@@ -872,26 +874,62 @@ body.page-home {
     pointer-events: none;
     opacity: 0;
     border-radius: inherit;
-    transition: opacity .4s ease;
+
     background:
-        radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-            rgba(228, 54, 54, .10),
-            transparent 65%);
+        radial-gradient(
+            380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+            rgba(255, 255, 255, .78) 0%,
+            rgba(255, 255, 255, .25) 20%,
+            rgba(228, 54, 54, .075) 48%,
+            transparent 72%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, .16),
+            transparent 55%
+        );
+
+    transition: opacity .45s ease;
 }
 
 .page-home .has-spot:hover .home-spot {
     opacity: 1;
 }
 
-/* Values: 3D tilt (desktop). JS sets --tilt-x/--tilt-y */
+/* 3D perspective for the principles/value cards */
 .page-home .values-grid {
-    perspective: 1100px;
+    perspective: 1200px;
+    perspective-origin: 50% 50%;
 }
 
+/* Smooth return to the original position */
+.page-home .values-grid .value-card {
+    transform-style: preserve-3d;
+    transition:
+        transform .42s cubic-bezier(.2, .8, .2, 1),
+        box-shadow .35s ease;
+}
+
+/* Cursor-controlled 3D tilt */
 .page-home .values-grid.is-in .value-card.is-tilting {
     transform:
-        rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-8px);
-    transition: transform .18s linear, background .35s ease, border-color .35s ease;
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg))
+        translate3d(0, -5px, 0);
+
+    transition: transform .12s linear;
+}
+
+/* Reduced-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+    .page-home .home-spot {
+        display: none;
+    }
+
+    .page-home .values-grid .value-card {
+        transform: none !important;
+        transition: none !important;
+    }
 }
 
 /* ---------------------------------------------------------
@@ -1626,4 +1664,175 @@ body.page-home {
         margin: 0 auto 20px;
     }
 
+}
+
+
+/* =========================================================
+   NBMC — PRINCIPLES CARDS: LIQUID GLASS SURFACE
+   Scoped to homepage only.
+   Preserves existing content, layout and cursor interaction.
+========================================================= */
+
+.page-home .values-grid .value-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, .84) 0%,
+            rgba(255, 253, 247, .64) 48%,
+            rgba(246, 239, 210, .42) 100%
+        );
+
+    border: 1px solid rgba(255, 255, 255, .88);
+    border-radius: 16px;
+
+    backdrop-filter: blur(16px) saturate(1.16);
+    -webkit-backdrop-filter: blur(16px) saturate(1.16);
+
+    box-shadow:
+        0 12px 30px rgba(54, 43, 18, .055),
+        0 3px 8px rgba(54, 43, 18, .025),
+        inset 0 1px 0 rgba(255, 255, 255, .95),
+        inset 0 -1px 0 rgba(228, 54, 54, .035);
+
+    transition:
+        background .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease,
+        transform .42s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Fine reflective edge */
+.page-home .values-grid .value-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, .75),
+            transparent 34%,
+            transparent 72%,
+            rgba(228, 54, 54, .055)
+        );
+
+    opacity: .72;
+}
+
+/* Keep card content above the glass layers */
+.page-home .values-grid .value-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Cursor reflection sits above the surface, below the text */
+.page-home .values-grid .value-card .home-spot {
+    z-index: 0;
+}
+
+/* Refined hover state */
+.page-home .values-grid .value-card:hover {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, .96),
+            rgba(255, 253, 247, .78) 55%,
+            rgba(246, 239, 210, .55)
+        );
+
+    border-color: rgba(255, 255, 255, 1);
+
+    box-shadow:
+        0 20px 42px rgba(54, 43, 18, .085),
+        0 5px 14px rgba(54, 43, 18, .035),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(228, 54, 54, .07);
+}
+
+/* Principle number */
+.page-home .values-grid .value-card-top > span {
+    color: rgba(228, 54, 54, .78);
+    letter-spacing: .16em;
+}
+
+/* Principle symbol */
+.page-home .values-grid .value-card-top > b {
+    color: var(--red);
+    text-shadow: 0 2px 12px rgba(228, 54, 54, .12);
+}
+
+/* Mobile: lighter effects and compact radius */
+@media (max-width: 900px) {
+    .page-home .values-grid .value-card {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-home .values-grid .value-card {
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   NBMC — PRINCIPLES INTRODUCTION
+   Editorial paragraph treatment
+   Scoped exclusively to the Principles section
+========================================================= */
+
+.page-home #values .section-heading-row .section-aside {
+    width: min(100%, 365px);
+    max-width: 365px;
+    flex-shrink: 0;
+
+    margin: 0 0 6px auto;
+    padding: 0 0 0 24px;
+
+    border-left: 2px solid var(--red);
+
+    color: #57534b;
+    font-size: clamp(14px, 1.05vw, 16px);
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.015em;
+
+    text-align: left;
+}
+
+/* Preserve the emphasis within the paragraph */
+.page-home #values .section-heading-row .section-aside strong {
+    color: #171717;
+    font-weight: 700;
+}
+
+/* Responsive treatment */
+@media (max-width: 950px) {
+    .page-home #values .section-heading-row .section-aside {
+        width: min(100%, 420px);
+        max-width: 420px;
+        margin: 24px 0 0 auto;
+        padding-left: 20px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 650px) {
+    .page-home #values .section-heading-row .section-aside {
+        width: 100%;
+        max-width: 100%;
+        margin: 22px 0 0;
+        padding-left: 16px;
+        font-size: 13px;
+        line-height: 1.65;
+    }
 }

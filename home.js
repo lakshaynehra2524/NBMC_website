@@ -486,54 +486,84 @@
         });
     });
 
-    /* ---------------------------------------------------------
-       6. CARD SPOTLIGHT + VALUES TILT (desktop only)
-    --------------------------------------------------------- */
-
     if (finePointer && !reduceMotion) {
         document.querySelectorAll(
             ".capability-row, .value-card, .story-coda .intro-statement"
         ).forEach((card) => {
+
             const spot = document.createElement("span");
             spot.className = "home-spot";
             spot.setAttribute("aria-hidden", "true");
+
             card.prepend(spot);
             card.classList.add("has-spot");
 
-            const tilt =
-                card.classList.contains("value-card") ||
-                card.classList.contains("intro-statement");
+            const isValueCard = card.classList.contains("value-card");
+            const isIntroStatement = card.classList.contains("intro-statement");
+            const tilt = isValueCard || isIntroStatement;
+
+            const tiltStrength = isIntroStatement ? 8 : 5.5;
+
             let raf = null;
             let px = 0;
             let py = 0;
 
             card.addEventListener("pointermove", (event) => {
                 const rect = card.getBoundingClientRect();
+
                 px = event.clientX - rect.left;
                 py = event.clientY - rect.top;
 
                 if (raf !== null) return;
+
                 raf = requestAnimationFrame(() => {
+
+                    /* Move the reflection with the cursor */
                     card.style.setProperty("--spot-x", `${px}px`);
                     card.style.setProperty("--spot-y", `${py}px`);
 
-                    if (tilt) {
-                        const tiltStrength = card.classList.contains("intro-statement") ? 10 : 7;
+                    if (tilt && rect.width > 0 && rect.height > 0) {
 
-                        const rx = ((py / rect.height) - 0.5) * -tiltStrength;
-                        const ry = ((px / rect.width) - 0.5) * tiltStrength;
-                        card.style.setProperty("--tilt-x", `${rx.toFixed(2)}deg`);
-                        card.style.setProperty("--tilt-y", `${ry.toFixed(2)}deg`);
+                        /* Normalised pointer position */
+                        const nx = clamp(px / rect.width);
+                        const ny = clamp(py / rect.height);
+
+                        /* Controlled 3D rotation */
+                        const rx = (ny - 0.5) * -tiltStrength;
+                        const ry = (nx - 0.5) * tiltStrength;
+
+                        card.style.setProperty(
+                            "--tilt-x",
+                            `${rx.toFixed(2)}deg`
+                        );
+
+                        card.style.setProperty(
+                            "--tilt-y",
+                            `${ry.toFixed(2)}deg`
+                        );
+
                         card.classList.add("is-tilting");
                     }
+
                     raf = null;
                 });
+
             }, { passive: true });
 
             card.addEventListener("pointerleave", () => {
+
+                /* Prevent an unfinished animation frame from restoring tilt */
+                if (raf !== null) {
+                    cancelAnimationFrame(raf);
+                    raf = null;
+                }
+
                 card.classList.remove("is-tilting");
+
                 card.style.removeProperty("--tilt-x");
                 card.style.removeProperty("--tilt-y");
+                card.style.removeProperty("--spot-x");
+                card.style.removeProperty("--spot-y");
             });
         });
     }

@@ -93,13 +93,6 @@
     gap: calc(var(--bx-logo-w) * .055);
 }
 
-.bx-logo-plate {
-    position: absolute;
-    inset: 0;
-    background: transparent;
-    border-radius: 6px;
-    box-shadow: none;
-}
 
 .bx-logo-art {
     position: relative;
@@ -115,7 +108,7 @@
     height: 100%;
     display: block;
     mix-blend-mode: multiply;
-    user-select: none;
+    /* user-select: none; */
     -webkit-user-drag: none;
 }
 

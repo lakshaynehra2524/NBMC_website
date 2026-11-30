@@ -96,9 +96,9 @@
 .bx-logo-plate {
     position: absolute;
     inset: 0;
-    background: #fff;
+    background: transparent;
     border-radius: 6px;
-    box-shadow: 0 30px 70px -38px rgba(23, 23, 23, .32), 0 0 0 1px rgba(23, 23, 23, .04);
+    box-shadow: none;
 }
 
 .bx-logo-art {

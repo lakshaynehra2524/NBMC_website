@@ -1803,3 +1803,4 @@ window.addEventListener("beforeunload", () => {
     loadJobs();
 
 })();
+

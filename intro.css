@@ -1,0 +1,253 @@
+/* =========================================================
+   NBMC — ENTRANCE INTRO (branch: upg_cld)
+   ---------------------------------------------------------
+   Cream stage, built from a vector trace of the NBMC logo.
+   Sequence (intro.js, Web Animations API):
+     1. Four data points (red, yellow, charcoal ×2) appear
+        and orbit as a cluster
+     2. They fan out; each blooms into its part of the logo:
+        the "n" mark, the yellow dot, NBMC, ANALYTICS
+     3. "Construction view": outlines, anchor points and
+        guides while the camera zooms and pans
+     4. The logo flies into the header and lands on the real
+        header logo while the cream stage dissolves
+
+   The overlay only shows when <html> has .intro-active /
+   .intro-leaving (set by the inline head script). Without
+   JavaScript, or with reduced motion, the site loads normally.
+========================================================= */
+
+.nbmc-intro {
+    display: none;
+}
+
+html.intro-active .nbmc-intro,
+html.intro-leaving .nbmc-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 46px;
+    cursor: default;
+}
+
+/* Background lives on its own layer so it can dissolve
+   independently while the logo flies to the header */
+.nbmc-intro-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(900px 560px at 50% 46%, #fffdf7 0%, rgba(255, 253, 247, 0) 70%),
+        #F6EFD2;
+}
+
+/* Faint editorial grid, echoing the hero */
+.nbmc-intro-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(9, 9, 9, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(9, 9, 9, .035) 1px, transparent 1px);
+    background-size: 54px 54px;
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 72%);
+    pointer-events: none;
+}
+
+/* Lock page scroll while the intro plays */
+html.intro-active,
+html.intro-active body {
+    overflow: hidden !important;
+}
+
+/* Hold the hero's CSS entrance until the intro hands over,
+   so the existing headline animation plays in full afterwards */
+html.intro-active .hero,
+html.intro-active .hero * {
+    animation-play-state: paused !important;
+}
+
+/* The header logo is hidden while the flying logo lands on it */
+html.intro-active .site-header .brand img,
+html.intro-leaving .site-header .brand img {
+    visibility: hidden;
+}
+
+/* ---------------------------------------------------------
+   STAGE
+--------------------------------------------------------- */
+
+.nbmc-intro-stage {
+    position: relative;
+    width: min(64vw, 700px);
+    transform-origin: 0 0;
+}
+
+.nbmc-intro-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.nbmc-intro .intro-camera {
+    transform-box: view-box;
+    transform-origin: 0 0;
+}
+
+/* Guides — cap/baseline of NBMC and ANALYTICS, text edge */
+.nbmc-intro .intro-guide {
+    stroke: rgba(9, 9, 9, .14);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.nbmc-intro .intro-guide.is-vertical {
+    stroke: rgba(228, 54, 54, .28);
+    stroke-dasharray: 4 6;
+}
+
+.nbmc-intro .intro-guides {
+    opacity: 0;
+}
+
+/* Logo parts */
+.nbmc-intro .intro-part-fill {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.nbmc-intro .intro-part-outline {
+    fill: none;
+    stroke: #090909;
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+}
+
+.nbmc-intro .intro-anchors circle {
+    fill: #fffdf7;
+    stroke: #E43636;
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Data points */
+.nbmc-intro .intro-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+}
+
+/* ---------------------------------------------------------
+   CAPTION + SKIP
+--------------------------------------------------------- */
+
+.nbmc-intro-caption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: "DM Mono", monospace !important;
+    font-size: 10px;
+    letter-spacing: .22em;
+    color: rgba(9, 9, 9, .55);
+    opacity: 0;
+}
+
+.nbmc-intro-caption span {
+    font-family: "DM Mono", monospace !important;
+}
+
+.nbmc-intro-caption-sep {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #E43636;
+}
+
+.nbmc-intro-skip {
+    position: absolute;
+    right: 28px;
+    bottom: 26px;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    color: rgba(9, 9, 9, .5);
+    font-family: "DM Mono", monospace !important;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color .3s ease;
+}
+
+.nbmc-intro-skip span {
+    display: inline-block;
+    transition: transform .3s ease;
+}
+
+.nbmc-intro-skip:hover {
+    color: #E43636;
+}
+
+.nbmc-intro-skip:hover span {
+    transform: translateX(4px);
+}
+
+@media (max-width: 650px) {
+
+    html.intro-active .nbmc-intro,
+    html.intro-leaving .nbmc-intro {
+        gap: 30px;
+    }
+
+    .nbmc-intro-stage {
+        width: 80vw;
+    }
+
+    .nbmc-intro-caption {
+        font-size: 9px;
+        gap: 10px;
+        letter-spacing: .16em;
+    }
+
+    .nbmc-intro-skip {
+        right: 20px;
+        bottom: 20px;
+    }
+}
+
+/* Safety net: never show the intro to reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+
+    html.intro-active .nbmc-intro,
+    html.intro-leaving .nbmc-intro {
+        display: none;
+    }
+
+    html.intro-active,
+    html.intro-active body {
+        overflow: auto !important;
+    }
+
+    html.intro-active .hero,
+    html.intro-active .hero * {
+        animation-play-state: running !important;
+    }
+
+    html.intro-active .site-header .brand img,
+    html.intro-leaving .site-header .brand img {
+        visibility: visible;
+    }
+}

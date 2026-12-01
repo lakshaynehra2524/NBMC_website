@@ -876,18 +876,14 @@ body.page-home {
     border-radius: inherit;
 
     background:
-        radial-gradient(
-            380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
             rgba(255, 255, 255, .78) 0%,
             rgba(255, 255, 255, .25) 20%,
             rgba(228, 54, 54, .075) 48%,
-            transparent 72%
-        ),
-        linear-gradient(
-            135deg,
+            transparent 72%),
+        linear-gradient(135deg,
             rgba(255, 255, 255, .16),
-            transparent 55%
-        );
+            transparent 55%);
 
     transition: opacity .45s ease;
 }
@@ -913,9 +909,7 @@ body.page-home {
 /* Cursor-controlled 3D tilt */
 .page-home .values-grid.is-in .value-card.is-tilting {
     transform:
-        rotateX(var(--tilt-x, 0deg))
-        rotateY(var(--tilt-y, 0deg))
-        translate3d(0, -5px, 0);
+        rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translate3d(0, -5px, 0);
 
     transition: transform .12s linear;
 }
@@ -1442,6 +1436,7 @@ body.page-home {
 
 .page-home .rotating-headline {
     position: relative;
+    top: 38px;
     display: grid;
     place-items: center;
     width: 100%;
@@ -1679,12 +1674,10 @@ body.page-home {
     overflow: hidden;
 
     background:
-        linear-gradient(
-            145deg,
+        linear-gradient(145deg,
             rgba(255, 255, 255, .84) 0%,
             rgba(255, 253, 247, .64) 48%,
-            rgba(246, 239, 210, .42) 100%
-        );
+            rgba(246, 239, 210, .42) 100%);
 
     border: 1px solid rgba(255, 255, 255, .88);
     border-radius: 16px;
@@ -1715,19 +1708,17 @@ body.page-home {
     border-radius: inherit;
 
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             rgba(255, 255, 255, .75),
             transparent 34%,
             transparent 72%,
-            rgba(228, 54, 54, .055)
-        );
+            rgba(228, 54, 54, .055));
 
     opacity: .72;
 }
 
 /* Keep card content above the glass layers */
-.page-home .values-grid .value-card > * {
+.page-home .values-grid .value-card>* {
     position: relative;
     z-index: 1;
 }
@@ -1740,12 +1731,10 @@ body.page-home {
 /* Refined hover state */
 .page-home .values-grid .value-card:hover {
     background:
-        linear-gradient(
-            145deg,
+        linear-gradient(145deg,
             rgba(255, 255, 255, .96),
             rgba(255, 253, 247, .78) 55%,
-            rgba(246, 239, 210, .55)
-        );
+            rgba(246, 239, 210, .55));
 
     border-color: rgba(255, 255, 255, 1);
 
@@ -1757,13 +1746,13 @@ body.page-home {
 }
 
 /* Principle number */
-.page-home .values-grid .value-card-top > span {
+.page-home .values-grid .value-card-top>span {
     color: rgba(228, 54, 54, .78);
     letter-spacing: .16em;
 }
 
 /* Principle symbol */
-.page-home .values-grid .value-card-top > b {
+.page-home .values-grid .value-card-top>b {
     color: var(--red);
     text-shadow: 0 2px 12px rgba(228, 54, 54, .12);
 }
@@ -1834,5 +1823,212 @@ body.page-home {
         padding-left: 16px;
         font-size: 13px;
         line-height: 1.65;
+    }
+}
+
+
+/* =========================================================
+   NBMC — WHAT WE DO
+   ORGANIC ANIMATED SPECTRUM
+   Scoped exclusively to #capabilities
+========================================================= */
+
+.page-home .capabilities {
+    isolation: isolate;
+}
+
+
+/* =========================================================
+   NBMC — WHAT WE DO
+   ORGANIC ANIMATED SPECTRUM
+   Reference-inspired colour distribution
+   Scoped exclusively to #capabilities
+========================================================= */
+
+.page-home .capabilities {
+    isolation: isolate;
+}
+
+/* Atmospheric spectrum layer */
+.page-home .capabilities::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    opacity: 0.96;
+
+    background:
+        /* LEFT — dominant coral-pink atmosphere */
+        radial-gradient(
+            ellipse 27% 43% at 34% 43%,
+            rgba(246, 91, 108, 0.54) 0%,
+            rgba(246, 107, 117, 0.36) 30%,
+            rgba(246, 150, 151, 0.17) 58%,
+            transparent 82%
+        ),
+
+        /* CENTRE — broad warm blush transition */
+        radial-gradient(
+            ellipse 35% 39% at 51% 54%,
+            rgba(246, 128, 119, 0.43) 0%,
+            rgba(246, 151, 140, 0.30) 36%,
+            rgba(247, 184, 163, 0.14) 65%,
+            transparent 84%
+        ),
+
+        /* RIGHT — warm peach-orange atmosphere */
+        radial-gradient(
+            ellipse 32% 37% at 76% 41%,
+            rgba(255, 180, 116, 0.44) 0%,
+            rgba(255, 195, 143, 0.29) 38%,
+            rgba(255, 215, 177, 0.13) 67%,
+            transparent 85%
+        ),
+
+        /* LOWER CENTRE — soft coral depth */
+        radial-gradient(
+            ellipse 31% 29% at 59% 70%,
+            rgba(243, 112, 105, 0.29) 0%,
+            rgba(246, 158, 145, 0.19) 46%,
+            transparent 82%
+        ),
+
+        /* UPPER LEFT — diffuse blush transition */
+        radial-gradient(
+            ellipse 24% 31% at 20% 30%,
+            rgba(247, 192, 176, 0.28) 0%,
+            rgba(248, 208, 188, 0.13) 52%,
+            transparent 82%
+        ),
+
+        /* FAR RIGHT — warm ivory and champagne transition */
+        radial-gradient(
+            ellipse 27% 35% at 91% 58%,
+            rgba(246, 211, 167, 0.28) 0%,
+            rgba(247, 222, 188, 0.14) 53%,
+            transparent 84%
+        );
+
+    background-repeat: no-repeat;
+    background-size: 135% 135%;
+
+    filter: blur(48px);
+
+    transform: translate3d(
+        var(--spectrum-dx, 0px),
+        calc(var(--spectrum-dy, 0px) - 24px),
+        0
+    );
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.8s cubic-bezier(.2, .7, .2, 1);
+
+    animation: nbmc-spectrum-drift 19s ease-in-out infinite alternate;
+
+    will-change: background-position, transform;
+}
+
+/* Organic ambient colour movement */
+@keyframes nbmc-spectrum-drift {
+
+    0% {
+        background-position:
+            34% 43%,
+            51% 54%,
+            76% 41%,
+            59% 70%,
+            20% 30%,
+            91% 58%;
+
+        transform: translate3d(
+            var(--spectrum-dx, 0px),
+            calc(var(--spectrum-dy, 0px) - 24px),
+            0
+        ) scale(1);
+    }
+
+    35% {
+        background-position:
+            39% 49%,
+            55% 47%,
+            71% 48%,
+            53% 65%,
+            25% 36%,
+            85% 53%;
+
+        transform: translate3d(
+            var(--spectrum-dx, 0px),
+            calc(var(--spectrum-dy, 0px) - 24px),
+            0
+        ) scale(1.045);
+    }
+
+    70% {
+        background-position:
+            29% 51%,
+            47% 60%,
+            80% 35%,
+            64% 73%,
+            17% 25%,
+            94% 62%;
+
+        transform: translate3d(
+            var(--spectrum-dx, 0px),
+            calc(var(--spectrum-dy, 0px) - 24px),
+            0
+        ) scale(0.98);
+    }
+
+    100% {
+        background-position:
+            37% 38%,
+            54% 57%,
+            73% 44%,
+            56% 67%,
+            23% 33%,
+            89% 55%;
+
+        transform: translate3d(
+            var(--spectrum-dx, 0px),
+            calc(var(--spectrum-dy, 0px) - 24px),
+            0
+        ) scale(1.035);
+    }
+}
+
+/* Keep all existing section content above the spectrum */
+.page-home .capabilities > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .page-home .capabilities::after {
+        opacity: 0.82;
+        filter: blur(40px);
+        background-size: 150% 140%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .page-home .capabilities::after {
+        opacity: 0.68;
+        filter: blur(32px);
+        background-size: 170% 150%;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .page-home .capabilities::after {
+        animation: none !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto;
     }
 }

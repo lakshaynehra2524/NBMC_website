@@ -834,3 +834,67 @@
 
 })();
 
+
+/* =========================================================
+   NBMC — WHAT WE DO
+   CURSOR-RESPONSIVE SPECTRUM
+   Scoped exclusively to #capabilities
+========================================================= */
+
+(() => {
+    "use strict";
+
+    const section = document.querySelector("#capabilities");
+
+    if (!section) return;
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const finePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    if (reduceMotion || !finePointer) return;
+
+    let raf = null;
+    let targetX = 0;
+    let targetY = 0;
+
+    section.addEventListener("pointermove", (event) => {
+        const rect = section.getBoundingClientRect();
+
+        const relativeX =
+            (event.clientX - rect.left) / rect.width - 0.5;
+
+        const relativeY =
+            (event.clientY - rect.top) / rect.height - 0.5;
+
+        targetX = relativeX * 30;
+        targetY = relativeY * 22;
+
+        if (raf !== null) return;
+
+        raf = requestAnimationFrame(() => {
+            section.style.setProperty(
+                "--spectrum-dx",
+                `${targetX.toFixed(2)}px`
+            );
+
+            section.style.setProperty(
+                "--spectrum-dy",
+                `${targetY.toFixed(2)}px`
+            );
+
+            raf = null;
+        });
+
+    }, { passive: true });
+
+    section.addEventListener("pointerleave", () => {
+        section.style.setProperty("--spectrum-dx", "0px");
+        section.style.setProperty("--spectrum-dy", "0px");
+    });
+
+})();

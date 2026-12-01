@@ -6549,3 +6549,572 @@ html body .hero h1 em {
         transition: none !important;
     }
 }
+
+/* ==========================================================
+   NBMC EDITORIAL FOOTER — REDESIGN
+=========================================================== */
+
+.footer {
+    --footer-ink: #171717;
+    --footer-muted: #55514b;
+    --footer-red: #ed625a;
+
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: 100%;
+    min-height: 650px;
+    overflow: hidden;
+
+    padding: 50px 4.75vw 0;
+    color: var(--footer-ink);
+
+    background:
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(255, 190, 177, .28),
+            transparent 42%
+        ),
+        linear-gradient(
+            112deg,
+            #fbf1e2 0%,
+            #fffaf1 48%,
+            #f8efe2 100%
+        );
+
+    border-top: 1px solid rgba(180, 100, 75, .12);
+}
+
+
+/* ----------------------------------------------------------
+   MAIN FOOTER GRID
+----------------------------------------------------------- */
+
+.footer-main {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: minmax(260px, 1.65fr) repeat(5, minmax(105px, 1fr));
+    gap: clamp(24px, 3.2vw, 58px);
+
+    width: 100%;
+    padding-bottom: 32px;
+}
+
+
+/* ----------------------------------------------------------
+   BRAND COLUMN
+----------------------------------------------------------- */
+
+.footer-brand-column {
+    min-width: 0;
+    padding-right: clamp(22px, 3vw, 48px);
+    border-right: 1px solid rgba(226, 117, 102, .38);
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    width: 220px;
+    max-width: 100%;
+    margin-bottom: 22px;
+    text-decoration: none;
+}
+
+.footer-brand img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.footer-description {
+    max-width: 310px;
+    margin: 0 0 23px;
+
+    color: #282522;
+    font-family: inherit;
+    font-size: clamp(14px, 1.18vw, 19px);
+    font-weight: 400;
+    line-height: 1.48;
+    letter-spacing: -.025em;
+}
+
+
+/* ----------------------------------------------------------
+   SOCIAL ICONS
+----------------------------------------------------------- */
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+}
+
+.footer-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 23px;
+    height: 23px;
+
+    color: #151515;
+    text-decoration: none;
+
+    transition:
+        color .3s ease,
+        transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+
+.footer-socials svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.footer-socials a:hover {
+    color: var(--footer-red);
+    transform: translateY(-4px);
+}
+
+
+/* ----------------------------------------------------------
+   NAVIGATION COLUMNS
+----------------------------------------------------------- */
+
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+
+    min-width: 0;
+    padding-top: 3px;
+}
+
+.footer-nav h3 {
+    margin: 0 0 8px;
+
+    color: #151515;
+    font-family: inherit;
+    font-size: clamp(14px, 1.25vw, 20px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.045em;
+}
+
+.footer-nav a {
+    position: relative;
+    display: inline-block;
+
+    color: #282522;
+    font-family: inherit;
+    font-size: clamp(12px, 1.05vw, 17px);
+    font-weight: 400;
+    line-height: 1.35;
+
+    text-decoration: none;
+    transition:
+        color .25s ease,
+        transform .25s ease;
+}
+
+.footer-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--footer-red);
+    transition: width .3s ease;
+}
+
+.footer-nav a:hover {
+    color: #d94e46;
+    transform: translateX(3px);
+}
+
+.footer-nav a:hover::after {
+    width: 100%;
+}
+
+
+/* ----------------------------------------------------------
+   COPYRIGHT / CONTACT ROW
+----------------------------------------------------------- */
+
+.footer-bottom {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    min-height: 58px;
+    padding: 13px 0;
+
+    border-top: 1px solid rgba(226, 117, 102, .36);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #292521;
+
+    font-family: inherit;
+    font-size: clamp(12px, 1.05vw, 16px);
+    font-weight: 400;
+    letter-spacing: -.02em;
+}
+
+.footer-bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    color: #292521;
+    font-family: inherit;
+    font-size: clamp(12px, 1.05vw, 16px);
+}
+
+.footer-bottom-right a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.footer-bottom-right a:hover {
+    color: var(--footer-red);
+}
+
+.footer-bottom-divider {
+    display: block;
+    width: 1px;
+    height: 17px;
+    background: rgba(30, 25, 20, .55);
+}
+
+
+/* ----------------------------------------------------------
+   ANIMATED NETWORK WAVE ENVIRONMENT
+----------------------------------------------------------- */
+
+.footer-wave {
+    position: absolute;
+    z-index: 1;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: clamp(270px, 39vw, 430px);
+
+    overflow: hidden;
+    pointer-events: none;
+
+    opacity: .95;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, .35) 12%,
+        #000 42%,
+        #000 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, .35) 12%,
+        #000 42%,
+        #000 100%
+    );
+}
+
+.footer-wave-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+
+/* Slow movement across the wave surfaces */
+
+.wave-surface-one {
+    transform-origin: center;
+    animation: footerSurfaceDrift 13s ease-in-out infinite alternate;
+}
+
+.wave-surface-two {
+    transform-origin: center;
+    animation: footerSurfaceDrift 17s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes footerSurfaceDrift {
+    0% {
+        transform: translate3d(-1.5%, 0, 0) scaleY(.96);
+    }
+
+    100% {
+        transform: translate3d(1.5%, -12px, 0) scaleY(1.04);
+    }
+}
+
+
+/* Fine network lines */
+
+.wave-lines {
+    animation: footerLinesDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes footerLinesDrift {
+    0% {
+        transform: translateX(-8px);
+        opacity: .65;
+    }
+
+    100% {
+        transform: translateX(8px);
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================================
+   NBMC — SMOOTH NETWORK AND NODE ANIMATION
+=========================================================== */
+
+/* Smooth network movement */
+.wave-network {
+    transform-origin: center;
+    animation: footerNetworkDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes footerNetworkDrift {
+    0% {
+        transform: translateY(3px);
+        opacity: .72;
+    }
+
+    100% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+
+/* Fine network curves */
+.wave-lines {
+    animation: footerLinesDrift 24s ease-in-out infinite alternate;
+}
+
+@keyframes footerLinesDrift {
+    0% {
+        transform: translateY(3px);
+        opacity: .55;
+    }
+
+    100% {
+        transform: translateY(-3px);
+        opacity: .9;
+    }
+}
+
+
+/* Node appearance */
+.wave-nodes circle {
+    transform-box: fill-box;
+    transform-origin: center;
+
+    stroke: rgba(255, 255, 255, .28);
+    stroke-width: .7;
+
+    filter: drop-shadow(0 0 5px currentColor);
+
+    animation: footerNodePulse 5s ease-in-out infinite;
+}
+
+
+/* Stagger node animation */
+.wave-nodes circle:nth-child(3n) {
+    animation-delay: -1.5s;
+}
+
+.wave-nodes circle:nth-child(3n + 1) {
+    animation-delay: -3s;
+}
+
+
+/* Smooth breathing pulse */
+@keyframes footerNodePulse {
+    0%, 100% {
+        opacity: .78;
+        transform: scale(.94);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.09);
+    }
+}
+
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .wave-network,
+    .wave-lines,
+    .wave-nodes circle {
+        animation: none !important;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   TABLET
+----------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+
+    .footer {
+        min-height: 650px;
+        padding: 42px 5vw 0;
+    }
+
+    .footer-main {
+        grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(110px, 1fr));
+        column-gap: 32px;
+        row-gap: 38px;
+    }
+
+    .footer-brand-column {
+        grid-row: span 2;
+    }
+
+    .footer-nav {
+        gap: 12px;
+    }
+
+    .footer-brand {
+        width: 190px;
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   MOBILE
+----------------------------------------------------------- */
+
+@media (max-width: 700px) {
+
+    .footer {
+        min-height: auto;
+        padding: 38px 6vw 0;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 24px;
+        padding-bottom: 30px;
+    }
+
+    .footer-brand-column {
+        grid-column: 1 / -1;
+        grid-row: auto;
+
+        padding: 0 0 27px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(226, 117, 102, .35);
+    }
+
+    .footer-brand {
+        width: 175px;
+        margin-bottom: 17px;
+    }
+
+    .footer-description {
+        font-size: 15px;
+        margin-bottom: 19px;
+    }
+
+    .footer-socials {
+        gap: 20px;
+    }
+
+    .footer-nav {
+        gap: 11px;
+    }
+
+    .footer-nav h3 {
+        margin-bottom: 5px;
+        font-size: 15px;
+    }
+
+    .footer-nav a {
+        font-size: 13px;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+
+        padding: 18px 0 22px;
+    }
+
+    .footer-bottom p,
+    .footer-bottom-right {
+        font-size: 12px;
+    }
+
+    .footer-wave {
+        height: 250px;
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   SMALL MOBILE
+----------------------------------------------------------- */
+
+@media (max-width: 380px) {
+
+    .footer-main {
+        column-gap: 16px;
+    }
+
+    .footer-brand {
+        width: 155px;
+    }
+
+    .footer-socials {
+        gap: 16px;
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   ACCESSIBILITY: REDUCED MOTION
+----------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer *,
+    .footer *::before,
+    .footer *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

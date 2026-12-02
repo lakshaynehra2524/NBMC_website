@@ -8004,3 +8004,197 @@ html body .hero h1 em {
     width: fit-content;
 }
 
+/* CONTACT OPTIONS — centered floating app widgets */
+.contact-options {
+    background: var(--cream);
+    text-align: center;
+}
+
+.contact-options-heading {
+    width: 100%;
+    margin: 0 auto clamp(28px, 4vw, 42px);
+    text-align: center;
+}
+
+.contact-options-eyebrow {
+    margin: 0 0 10px;
+    color: var(--black);
+    font-size: clamp(19px, 1.8vw, 26px);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.contact-options-heading h2 {
+    margin: 0;
+    color: var(--black);
+    font-size: clamp(32px, 3.6vw, 42px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.contact-options-heading h2 span {
+    color: var(--red);
+}
+
+.contact-options-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(12px, 4vw, 48px);
+    width: min(100%, 920px);
+    margin: 0 auto;
+    border: 0;
+}
+
+.contact-options .contact-option {
+    --float-duration: 5.2s;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--black);
+    text-decoration: none;
+    position: relative;
+    order: var(--widget-order, 0);
+    transform: translateX(0);
+    transition: transform 280ms cubic-bezier(.2, .75, .25, 1);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+
+.contact-options .contact-option:nth-child(2) {
+    --float-duration: 5.8s;
+}
+
+.contact-options .contact-option:nth-child(3) {
+    --float-duration: 4.9s;
+}
+
+.contact-options .contact-option:nth-child(4) {
+    --float-duration: 6.1s;
+}
+
+.contact-options .option-icon {
+    position: static;
+    display: grid;
+    place-items: center;
+    width: clamp(62px, 7.8vw, 82px);
+    aspect-ratio: 1;
+    border: 1px solid #e4dac8;
+    border-radius: 50%;
+    background: #fbf8f0;
+    color: var(--black);
+    box-shadow: 0 5px 14px rgba(45, 35, 20, 0.035);
+    animation: contactWidgetFloat var(--float-duration) ease-in-out infinite;
+    transition:
+        border-color 220ms ease,
+        background-color 220ms ease,
+        box-shadow 220ms ease,
+        color 220ms ease;
+}
+
+.contact-options .option-icon svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.contact-options .option-name {
+    display: block;
+    color: var(--black);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.contact-options .contact-option:hover .option-icon,
+.contact-options .contact-option:focus-visible .option-icon {
+    border-color: var(--red);
+    background: #fffaf3;
+    color: var(--red);
+    box-shadow: 0 12px 24px rgba(45, 35, 20, 0.12);
+    animation-play-state: paused;
+}
+
+.contact-options .contact-option:hover .option-name,
+.contact-options .contact-option:focus-visible .option-name {
+    color: var(--red);
+}
+
+.contact-options .contact-option:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 6px;
+    border-radius: 50%;
+}
+
+.contact-options .contact-option.is-dragging {
+    z-index: 5;
+    cursor: grabbing;
+    transition: none;
+}
+
+.contact-options .contact-option.is-dragging .option-icon {
+    border-color: var(--red);
+    color: var(--red);
+    box-shadow: 0 16px 30px rgba(45, 35, 20, 0.18);
+    animation-play-state: paused;
+}
+
+@keyframes contactWidgetFloat {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 5px 14px rgba(45, 35, 20, 0.035);
+    }
+    50% {
+        transform: translateY(-5px);
+        box-shadow: 0 11px 18px rgba(45, 35, 20, 0.075);
+    }
+}
+
+@media (max-width: 650px) {
+    .contact-options-grid {
+        gap: 12px;
+        width: 100%;
+    }
+
+    .contact-options .option-icon {
+        width: clamp(48px, 13vw, 64px);
+    }
+
+    .contact-options .option-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .contact-options .option-name {
+        font-size: clamp(11px, 3vw, 14px);
+    }
+
+    .contact-options-heading {
+        margin-bottom: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-options .option-icon {
+        animation: none;
+    }
+
+    .contact-options .contact-option {
+        transition: none;
+    }
+}

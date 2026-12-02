@@ -1957,3 +1957,182 @@ window.addEventListener("beforeunload", () => {
         glow.style.opacity = "1";
     });
 })();
+
+/* =========================================
+   CONTACT OPTIONS — HORIZONTAL REORDERING
+========================================= */
+
+(() => {
+    const grid = document.querySelector(".contact-options-grid");
+    if (!grid) return;
+
+    const items = [...grid.querySelectorAll(".contact-option")];
+    if (items.length !== 4) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let drag = null;
+    let suppressNextClick = false;
+
+    function setOrder() {
+        items.forEach((item, index) => {
+            item.style.setProperty("--widget-order", index);
+        });
+    }
+
+    function getSlotCenter(index) {
+        const gridRect = grid.getBoundingClientRect();
+        const slotWidth = gridRect.width / items.length;
+        return gridRect.left + slotWidth * (index + 0.5);
+    }
+
+    function animateReorder(update) {
+        const before = items.map(item => item.getBoundingClientRect().left);
+
+        update();
+        setOrder();
+
+        if (reducedMotion) return;
+
+        items.forEach((item, index) => {
+            const after = item.getBoundingClientRect().left;
+            const delta = before[index] - after;
+
+            if (Math.abs(delta) < 1) return;
+
+            item.style.transition = "none";
+            item.style.transform = `translateX(${delta}px)`;
+        });
+
+        requestAnimationFrame(() => {
+            items.forEach(item => {
+                if (item !== drag?.item) {
+                    item.style.transition = "";
+                    item.style.transform = "";
+                }
+            });
+        });
+    }
+
+    function swapTo(targetIndex) {
+        const currentIndex = items.indexOf(drag.item);
+        if (targetIndex === currentIndex) return;
+
+        animateReorder(() => {
+            const [movingItem] = items.splice(currentIndex, 1);
+            items.splice(targetIndex, 0, movingItem);
+        });
+    }
+
+    items.forEach(item => {
+        item.addEventListener("dragstart", event => event.preventDefault());
+
+        item.addEventListener("pointerdown", event => {
+            if (event.button !== 0 || drag) return;
+
+            drag = {
+                item,
+                pointerId: event.pointerId,
+                startX: event.clientX,
+                startY: event.clientY,
+                moved: false
+            };
+        });
+
+        item.addEventListener("pointermove", event => {
+            if (!drag || drag.item !== item || drag.pointerId !== event.pointerId) {
+                return;
+            }
+
+            const dx = event.clientX - drag.startX;
+            const dy = event.clientY - drag.startY;
+
+            if (!drag.moved) {
+                if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
+
+                drag.moved = true;
+                item.classList.add("is-dragging");
+                item.setPointerCapture(event.pointerId);
+                item.querySelector(".option-icon").style.animationPlayState = "paused";
+            }
+
+            event.preventDefault();
+
+            const currentIndex = items.indexOf(item);
+            const gridRect = grid.getBoundingClientRect();
+            const slotWidth = gridRect.width / items.length;
+            const targetIndex = Math.max(
+                0,
+                Math.min(
+                    items.length - 1,
+                    Math.floor((event.clientX - gridRect.left) / slotWidth)
+                )
+            );
+
+            swapTo(targetIndex);
+
+            const slotCenter = getSlotCenter(items.indexOf(item));
+            item.style.transform = `translateX(${event.clientX - slotCenter}px)`;
+        });
+
+        function finishDrag(event) {
+            if (!drag || drag.item !== item || drag.pointerId !== event.pointerId) {
+                return;
+            }
+
+            const didMove = drag.moved;
+
+            item.classList.remove("is-dragging");
+            item.style.transition = "";
+            item.style.transform = "";
+            item.querySelector(".option-icon").style.animationPlayState = "";
+
+            if (didMove) {
+                suppressNextClick = true;
+                window.setTimeout(() => {
+                    suppressNextClick = false;
+                }, 0);
+            }
+
+            drag = null;
+        }
+
+        item.addEventListener("pointerup", finishDrag);
+        item.addEventListener("pointercancel", finishDrag);
+
+        item.addEventListener("click", event => {
+            if (!suppressNextClick) return;
+            event.preventDefault();
+            event.stopPropagation();
+            suppressNextClick = false;
+        }, true);
+
+        item.addEventListener("keydown", event => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+            event.preventDefault();
+
+            const currentIndex = items.indexOf(item);
+            const nextIndex = event.key === "ArrowLeft"
+                ? Math.max(0, currentIndex - 1)
+                : Math.min(items.length - 1, currentIndex + 1);
+
+            if (nextIndex === currentIndex) return;
+
+            animateReorder(() => {
+                const [movingItem] = items.splice(currentIndex, 1);
+                items.splice(nextIndex, 0, movingItem);
+            });
+        });
+
+        item.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight");
+        item.setAttribute(
+            "title",
+            "Drag horizontally to reorder, or use the left and right arrow keys"
+        );
+    });
+
+    setOrder();
+})();

@@ -1804,3 +1804,80 @@ window.addEventListener("beforeunload", () => {
 
 })();
 
+/* =========================================
+   CONTACT HERO — CURSOR-SENSITIVE BACKGROUND
+========================================= */
+
+(() => {
+    const hero = document.querySelector(".contact-page-hero");
+    const atmosphere = hero?.querySelector(".contact-hero-atmosphere");
+
+    if (!hero || !atmosphere) return;
+
+    const finePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!finePointer || reducedMotion) return;
+
+    let targetX = 50;
+    let targetY = 50;
+    let currentX = 50;
+    let currentY = 50;
+    let frameId = null;
+
+    function animateBackground() {
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+
+        atmosphere.style.setProperty(
+            "--contact-pointer-x",
+            `${currentX}%`
+        );
+
+        atmosphere.style.setProperty(
+            "--contact-pointer-y",
+            `${currentY}%`
+        );
+
+        const distance =
+            Math.abs(targetX - currentX) +
+            Math.abs(targetY - currentY);
+
+        if (distance > 0.08) {
+            frameId = requestAnimationFrame(animateBackground);
+        } else {
+            frameId = null;
+        }
+    }
+
+    function moveBackground(event) {
+        const rect = hero.getBoundingClientRect();
+
+        targetX = ((event.clientX - rect.left) / rect.width) * 100;
+        targetY = ((event.clientY - rect.top) / rect.height) * 100;
+
+        if (frameId === null) {
+            frameId = requestAnimationFrame(animateBackground);
+        }
+    }
+
+    function resetBackground() {
+        targetX = 50;
+        targetY = 50;
+
+        if (frameId === null) {
+            frameId = requestAnimationFrame(animateBackground);
+        }
+    }
+
+    hero.addEventListener("pointermove", moveBackground, {
+        passive: true
+    });
+
+    hero.addEventListener("pointerleave", resetBackground);
+})();

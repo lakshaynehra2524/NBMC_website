@@ -7206,6 +7206,9 @@ html body .hero h1 em {
     overflow: hidden;
 
     background:
+        radial-gradient(ellipse at var(--contact-pointer-x, 50%) var(--contact-pointer-y, 50%),
+            rgba(244, 88, 70, .13),
+            transparent 38%),
         radial-gradient(ellipse at 88% 52%,
             rgba(255, 111, 91, .15),
             transparent 36%),

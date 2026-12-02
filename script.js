@@ -1881,3 +1881,79 @@ window.addEventListener("beforeunload", () => {
 
     hero.addEventListener("pointerleave", resetBackground);
 })();
+
+/* =========================================
+   CONTACT ENQUIRY — CURSOR-FOLLOWING GLOW
+   Matches the smooth Careers spotlight
+========================================= */
+
+(() => {
+    const section = document.querySelector(".contact-enquiry");
+    if (!section) return;
+
+    const isDesktop = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!isDesktop || reducedMotion) return;
+
+    const glow = document.createElement("div");
+    glow.className = "contact-enquiry-cursor-glow";
+    glow.setAttribute("aria-hidden", "true");
+    section.prepend(glow);
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let animationId = null;
+    let isActive = false;
+
+    section.addEventListener("pointermove", (event) => {
+        const rect = section.getBoundingClientRect();
+
+        targetX = event.clientX - rect.left;
+        targetY = event.clientY - rect.top;
+
+        if (!isActive) {
+            currentX = targetX;
+            currentY = targetY;
+            isActive = true;
+        }
+
+        if (animationId === null) {
+            animationId = requestAnimationFrame(animateGlow);
+        }
+    }, { passive: true });
+
+    function animateGlow() {
+        currentX += (targetX - currentX) * 0.12;
+        currentY += (targetY - currentY) * 0.12;
+
+        glow.style.transform =
+            `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+
+        const distance =
+            Math.abs(targetX - currentX) +
+            Math.abs(targetY - currentY);
+
+        if (distance > 0.5) {
+            animationId = requestAnimationFrame(animateGlow);
+        } else {
+            animationId = null;
+        }
+    }
+
+    section.addEventListener("pointerleave", () => {
+        glow.style.opacity = "0";
+        isActive = false;
+    });
+
+    section.addEventListener("pointerenter", () => {
+        glow.style.opacity = "1";
+    });
+})();

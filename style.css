@@ -8218,31 +8218,24 @@ html body .hero h1 em {
 ========================================= */
 
 .page-contact {
-    /* Extend the section to the full viewport */
     width: 100vw;
     max-width: none;
+    box-sizing: border-box;
 
     position: relative;
     left: 50%;
     margin-left: -50vw;
 
-    /* Fill the complete screen height */
     min-height: 100vh;
     min-height: 100svh;
 
-    /* Match the reference background */
-    background: linear-gradient(
-        to bottom,
-        #F6EFD2 0%,
-        #FFFDF7 42%,
-        #FFFFFF 100%
-    );
-
-    /* Keep the content and bottom row aligned */
     display: flex;
     flex-direction: column;
 
-    padding: 24vh 7.8vw 19vh;
+    /* Seamless transition into the footer */
+    background: #fffaf1;
+
+    padding: 12vh 7vw 0;
 }
 
 /* Contact content */
@@ -8257,9 +8250,10 @@ html body .hero h1 em {
     width: 100%;
     margin-top: auto;
     padding-top: 18px;
+    padding-bottom: 18px;
 }
 
-/* Keep the particle animation across the entire section */
+/* Particle animation */
 .page-contact .contact-particle-canvas {
     position: absolute;
     inset: 0;
@@ -8268,23 +8262,20 @@ html body .hero h1 em {
     pointer-events: none;
 }
 
-/* Responsive adjustments */
+/* Tablet */
 @media (max-width: 950px) {
     .page-contact {
-        padding: 15vh 7vw 10vh;
-    }
-
-    .page-contact .contact-bottom {
-        margin-top: 80px;
+        padding: 10vh 7vw 0;
     }
 }
 
+/* Mobile */
 @media (max-width: 650px) {
     .page-contact {
-        padding: 12vh 6vw 8vh;
+        padding: 8vh 6vw 0;
     }
 
     .page-contact .contact-bottom {
-        margin-top: 65px;
+        margin-top: 0px;
     }
 }

@@ -860,7 +860,7 @@ h2 span {
 
     color: #171717;
     min-height: 62px;
-    padding: 11px 6.2vw;
+    padding: 11px 4.5vw;
 
     display: flex;
     align-items: center;
@@ -1511,7 +1511,7 @@ h2 span {
 .careers-page-hero h1 {
     font-family: 'Manrope', sans-serif;
     font-size: clamp(58px, 8vw, 112px);
-    line-height: .98;
+    line-height: .78;
     letter-spacing: -.075em;
     font-weight: 600;
     margin: 0;
@@ -5727,7 +5727,7 @@ html body .hero h1 em {
 /* Main headline */
 .careers-page-hero .careers-layout h1 {
     font-size: clamp(52px, 7.3vw, 102px);
-    line-height: 0.98;
+    line-height: 0.78;
     letter-spacing: -0.075em;
 }
 
@@ -6599,8 +6599,9 @@ html body .hero h1 em {
     z-index: 2;
 
     display: grid;
-    grid-template-columns: minmax(260px, 1.65fr) repeat(5, minmax(105px, 1fr));
-    gap: clamp(24px, 3.2vw, 58px);
+    grid-template-columns: minmax(260px, 1.65fr) repeat(4, minmax(105px, 1fr));
+    column-gap: clamp(32px, 4vw, 72px);
+    row-gap: 38px;
 
     width: 100%;
     padding-bottom: 24px;
@@ -8155,10 +8156,13 @@ html body .hero h1 em {
 }
 
 @keyframes contactWidgetFloat {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0);
         box-shadow: 0 5px 14px rgba(45, 35, 20, 0.035);
     }
+
     50% {
         transform: translateY(-5px);
         box-shadow: 0 11px 18px rgba(45, 35, 20, 0.075);
@@ -8202,4 +8206,85 @@ html body .hero h1 em {
 /* Remove only the cream curved ending */
 .contact-enquiry-bottom-curve {
     display: none !important;
+}
+
+/* Careers heading — targeted letter spacing */
+.careers-page-hero .careers-layout h1 .letter-gap {
+    margin-right: 0.06em;
+}
+
+/* =========================================
+   CAREERS CONTACT — FULL SCREEN LAYOUT
+========================================= */
+
+.page-contact {
+    /* Extend the section to the full viewport */
+    width: 100vw;
+    max-width: none;
+
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
+
+    /* Fill the complete screen height */
+    min-height: 100vh;
+    min-height: 100svh;
+
+    /* Match the reference background */
+    background: linear-gradient(
+        to bottom,
+        #F6EFD2 0%,
+        #FFFDF7 42%,
+        #FFFFFF 100%
+    );
+
+    /* Keep the content and bottom row aligned */
+    display: flex;
+    flex-direction: column;
+
+    padding: 24vh 7.8vw 19vh;
+}
+
+/* Contact content */
+.page-contact-layout {
+    width: 100%;
+    max-width: none;
+    margin-top: 0;
+}
+
+/* Bottom information row */
+.page-contact .contact-bottom {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+/* Keep the particle animation across the entire section */
+.page-contact .contact-particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 950px) {
+    .page-contact {
+        padding: 15vh 7vw 10vh;
+    }
+
+    .page-contact .contact-bottom {
+        margin-top: 80px;
+    }
+}
+
+@media (max-width: 650px) {
+    .page-contact {
+        padding: 12vh 6vw 8vh;
+    }
+
+    .page-contact .contact-bottom {
+        margin-top: 65px;
+    }
 }

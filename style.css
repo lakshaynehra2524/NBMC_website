@@ -7206,15 +7206,57 @@ html body .hero h1 em {
     overflow: hidden;
 
     background:
+        /* Cursor-sensitive glow — keep this layer */
         radial-gradient(ellipse at var(--contact-pointer-x, 50%) var(--contact-pointer-y, 50%),
             rgba(244, 88, 70, .13),
             transparent 38%),
+
+        /* Slowly drifting glow on the left */
+        radial-gradient(ellipse at var(--contact-left-glow-x, 12%) var(--contact-left-glow-y, 20%),
+            rgba(255, 220, 194, .55),
+            transparent 45%),
+
+        /* Existing right-side and lower gradients */
         radial-gradient(ellipse at 88% 52%,
             rgba(255, 111, 91, .15),
             transparent 36%),
         radial-gradient(ellipse at 42% 100%,
             rgba(255, 188, 155, .22),
             transparent 40%);
+}
+
+/* Smoothly animate only the left-side background glow */
+@property --contact-left-glow-x {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 12%;
+}
+
+@property --contact-left-glow-y {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 20%;
+}
+
+.contact-hero-atmosphere {
+    animation: contactLeftGlowDrift 24s ease-in-out infinite alternate;
+}
+
+@keyframes contactLeftGlowDrift {
+    0% {
+        --contact-left-glow-x: 12%;
+        --contact-left-glow-y: 20%;
+    }
+
+    50% {
+        --contact-left-glow-x: 30%;
+        --contact-left-glow-y: 38%;
+    }
+
+    100% {
+        --contact-left-glow-x: 8%;
+        --contact-left-glow-y: 58%;
+    }
 }
 
 .contact-hero-atmosphere::before,

@@ -8198,3 +8198,8 @@ html body .hero h1 em {
         transition: none;
     }
 }
+
+/* Remove only the cream curved ending */
+.contact-enquiry-bottom-curve {
+    display: none !important;
+}

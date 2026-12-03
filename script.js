@@ -2136,3 +2136,12 @@ window.addEventListener("beforeunload", () => {
 
     setOrder();
 })();
+
+// Mobile number: allow only 10 digits
+document.addEventListener("input", function (event) {
+    if (event.target.id === "phone") {
+        event.target.value = event.target.value
+            .replace(/\D/g, "")
+            .slice(0, 10);
+    }
+});

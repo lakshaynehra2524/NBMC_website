@@ -995,7 +995,8 @@
 
           <label>
             Phone number
-            <input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="20" placeholder="+91">
+            <input type="tel" id="phone" name="phone" placeholder="+91" maxlength="10" minlength="10"
+              pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel-national" required>
           </label>
 
           <label>

@@ -22,8 +22,8 @@ body {
     margin: 0;
     background: var(--white);
     color: var(--black);
-    font-family: 'DM Sans', sans-serif;
-    -webkit-font-smoothing: antialiased
+    font-family: 'Host Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -3802,13 +3802,13 @@ body .capability-num,
 body .value-card-top,
 body .nav-link,
 body .nav-cta {
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: 'Host Grotesk', sans-serif !important;
 }
 
 /* Global text rendering */
 body {
     font-weight: 400;
-    letter-spacing: -0.025em;
+    letter-spacing: 1.5em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -3827,10 +3827,9 @@ body h4 {
 /* NBMC — HERO HEADLINE SPACING FIX */
 
 body .hero h1 {
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: 'Host Grotesk', sans-serif !important;
     font-weight: 500;
-    letter-spacing: -0.065em;
-
+    letter-spacing: 1.065em;
     line-height: 1.08;
     overflow: visible;
     padding-bottom: 0.12em;
@@ -3879,11 +3878,10 @@ body .hero-meta {
     --motion-white: #fffdf7;
 
     --font-heading: "Space Grotesk", sans-serif;
-    --font-body: "DM Sans", sans-serif;
+    --font-body: "Host Grotesk", sans-serif;
     --font-mono: "DM Mono", monospace;
     --font-editorial: "Instrument Serif", serif;
 }
-
 body {
     font-family: var(--font-body);
     letter-spacing: -0.015em;
@@ -4748,8 +4746,8 @@ p {
 ========================================================= */
 
 :root {
-    --font-heading: "DM Sans", sans-serif;
-    --font-body: "DM Sans", sans-serif;
+    --font-heading: "Host Grotesk", sans-serif;
+    --font-body: "Host Grotesk", sans-serif;
     --font-mono: "DM Mono", monospace;
     --font-editorial: "Instrument Serif", serif;
 }
@@ -4778,11 +4776,11 @@ html body h6 {
 /* The hero line remains a reveal mask, but now has enough room
    below the baseline for descenders such as g and y. */
 html body .hero h1 {
-    font-family: "DM Sans", sans-serif !important;
+    font-family: "Host Grotesk", sans-serif !important;
     font-size: clamp(64px, 8.4vw, 120px) !important;
     font-weight: 600 !important;
     line-height: 0.96 !important;
-    letter-spacing: -0.075em !important;
+    letter-spacing: -0.050em !important;
     overflow: visible !important;
     padding-bottom: 0.12em;
 }
@@ -5611,7 +5609,7 @@ html body .hero h1 em {
     font-family: 'Manrope', sans-serif;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.13em;
+    letter-spacing: -0.50em;
     line-height: 1.5;
 
     color: rgba(255, 255, 255, 0.95);
@@ -8298,9 +8296,9 @@ html body .hero h1 em {
 }
 
 /* Careers heading — targeted letter spacing */
-.careers-page-hero .careers-layout h1 .letter-gap {
+/* .careers-page-hero .careers-layout h1 .letter-gap {
     margin-right: 0.06em;
-}
+} */
 
 /* =========================================
    CAREERS CONTACT — FULL SCREEN LAYOUT

@@ -1514,7 +1514,7 @@ window.addEventListener("beforeunload", () => {
     // This script runs only on pages containing the Careers jobs section.
     if (!jobsList) return;
 
-    const API_BASE_URL = "http://127.0.0.1:8000";
+    const API_BASE_URL = "https://talentdesk-snic.onrender.com";
 
     const searchInput = document.getElementById("nbmc-role-search");
     const teamFilter = document.getElementById("nbmc-team-filter");
@@ -1770,7 +1770,7 @@ window.addEventListener("beforeunload", () => {
         if (emptyMessage) emptyMessage.hidden = true;
 
         try {
-            const response = await fetch(`${API_BASE_URL}/jobs`);
+            const response = await fetch(`${API_BASE_URL}/public/jobs/`);
 
             if (!response.ok) {
                 throw new Error(`Server returned ${response.status}`);
@@ -1778,11 +1778,11 @@ window.addEventListener("beforeunload", () => {
 
             const payload = await response.json();
 
-            if (payload.success !== true || !Array.isArray(payload.jobs)) {
+            if (!Array.isArray(payload.items)) {
                 throw new Error("Invalid jobs response from server");
             }
 
-            allJobs = payload.jobs;
+            allJobs = payload.items;
 
             if (loadingMessage) loadingMessage.hidden = true;
 

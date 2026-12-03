@@ -975,22 +975,58 @@
       </div>
       <form id="nbmc-application-form">
         <h3>Apply for this role</h3>
-        <p class="nbmc-form-note">Fill in your details and attach your resume as a PDF.</p>
+        <p class="nbmc-form-note">
+          Fill in your details and attach your resume as a PDF.
+        </p>
+
         <div class="nbmc-form-grid">
-          <label>Full name<input name="name" autocomplete="name" required placeholder="Your name"></label>
-          <label>Email address<input name="email" type="email" autocomplete="email" required
-              placeholder="you@example.com"></label>
-          <label>Phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="+91"></label>
-          <label>LinkedIn / portfolio <span>(optional)</span><input name="portfolio" type="url"
-              placeholder="https://"></label>
-          <label class="nbmc-form-full">Short introduction<textarea name="message" rows="3" required
-              placeholder="Why are you interested in this role?"></textarea></label>
-          <label class="nbmc-form-full">Resume (PDF)<input name="resume" type="file" accept=".pdf,application/pdf"
-              required><small>PDF only · Maximum 5 MB</small></label>
+
+          <label>
+            Full name
+            <input name="full_name" type="text" autocomplete="name" required minlength="2" maxlength="150"
+              placeholder="Your name">
+          </label>
+
+          <label>
+            Email address
+            <input name="email" type="email" autocomplete="email" required maxlength="254"
+              placeholder="you@example.com">
+          </label>
+
+          <label>
+            Phone number
+            <input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="20" placeholder="+91">
+          </label>
+
+          <label>
+            LinkedIn / portfolio <span>(optional)</span>
+            <input name="portfolio_url" type="url" maxlength="500" placeholder="https://">
+          </label>
+
+          <label class="nbmc-form-full">
+            Short introduction
+            <textarea name="introduction" rows="3" maxlength="5000"
+              placeholder="Why are you interested in this role?"></textarea>
+          </label>
+
+          <label class="nbmc-form-full">
+            Resume (PDF)
+            <input name="resume" type="file" accept=".pdf,application/pdf" required>
+            <small>PDF only · Maximum 5 MB</small>
+          </label>
+
         </div>
-        <label class="nbmc-consent"><input type="checkbox" required> I agree that NBMC may review the information I
-          provide for this application.</label>
-        <button class="nbmc-submit" type="submit">Submit application <span>↗</span></button>
+
+        <label class="nbmc-consent">
+          <input type="checkbox" required>
+          I agree that NBMC may review the information I provide
+          for this application.
+        </label>
+
+        <button class="nbmc-submit" type="submit">
+          Submit application <span>↗</span>
+        </button>
+
         <p id="nbmc-form-status" role="status" class="nbmc-form-status"></p>
       </form>
     </section>
@@ -1328,7 +1364,7 @@
 
   <script>
     (() => {
-      const API_BASE_URL = "http://127.0.0.1:8000";
+      const API_BASE_URL = "https://talentdesk-snic.onrender.com";
 
       const jobsList = document.getElementById("nbmc-jobs-list");
       const modal = document.getElementById("nbmc-apply-modal");
@@ -1370,12 +1406,12 @@
 
         try {
           const response = await fetch(
-            `${API_BASE_URL}/jobs/${encodeURIComponent(jobId)}`
+            `${API_BASE_URL}/public/jobs/${encodeURIComponent(jobId)}`
           );
 
           const payload = await response.json();
 
-          if (!response.ok || payload.success !== true || !payload.job) {
+          if (!response.ok || !payload.id) {
             throw new Error(
               payload.detail || "This vacancy is no longer available."
             );
@@ -1384,7 +1420,7 @@
           // Ignore an older request if the user selected another job.
           if (String(selectedJobId) !== String(jobId)) return;
 
-          const job = payload.job;
+          const job = payload;
 
           titleElement.textContent = job.title || "Job application";
 
@@ -1506,11 +1542,11 @@
           return;
         }
 
-        const fullName = form.elements.namedItem("name").value.trim();
+        const fullName = form.elements.namedItem("full_name").value.trim();
         const email = form.elements.namedItem("email").value.trim();
         const phone = form.elements.namedItem("phone").value.trim();
-        const portfolio = form.elements.namedItem("portfolio").value.trim();
-        const introduction = form.elements.namedItem("message").value.trim();
+        const portfolio = form.elements.namedItem("portfolio_url").value.trim();
+        const introduction = form.elements.namedItem("introduction").value.trim();
         const resume = form.elements.namedItem("resume").files[0];
 
         if (!resume) {
@@ -1550,7 +1586,7 @@
 
         try {
           const response = await fetch(
-            `${API_BASE_URL}/jobs/${encodeURIComponent(selectedJobId)}/apply`,
+            `${API_BASE_URL}/public/jobs/${encodeURIComponent(selectedJobId)}/apply`,
             {
               method: "POST",
               body: formData
@@ -1559,7 +1595,7 @@
 
           const payload = await response.json();
 
-          if (!response.ok || payload.success !== true) {
+          if (!response.ok || !payload.applicant_id) {
             throw new Error(
               payload.detail || "Application submission failed."
             );
@@ -1568,7 +1604,7 @@
           status.style.color = "#247447";
 
           status.textContent =
-            `Application submitted successfully. Reference ID: ${payload.application.applicant_id}`;
+            `Application submitted successfully. Reference ID: ${payload.applicant_id}`;
 
           form.reset();
 

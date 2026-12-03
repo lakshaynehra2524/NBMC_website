@@ -8433,3 +8433,243 @@ html body .hero h1 em {
         padding-bottom: 35px;
     }
 }
+
+
+/* =========================================================
+   NBMC FOOTER — MOBILE ONLY
+   Desktop footer remains unchanged
+========================================================= */
+
+@media (max-width: 700px) {
+
+    /* Main footer */
+    .footer {
+        min-height: auto;
+        padding: 28px 4vw 0;
+    }
+
+    .footer-main {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding-bottom: 0;
+    }
+
+    /* Brand section */
+    .footer-brand-column {
+        width: 100%;
+        min-width: 0;
+        padding: 0 0 24px;
+        border: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Centered logo */
+    .footer-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 180px;
+        max-width: 70%;
+        margin: 0 auto 24px;
+    }
+
+    .footer-brand img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* Description */
+    .footer-description {
+        display: block;
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto 24px;
+
+        font-size: 14px;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    .footer-description span {
+        display: inline;
+    }
+
+    /* Social icons */
+    .footer-socials {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+
+        margin: 0 0 26px;
+    }
+
+    .footer-socials a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+
+        border-radius: 50%;
+        background: rgba(226, 117, 102, 0.08);
+    }
+
+    .footer-socials svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Accordion navigation */
+    .footer-nav {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        gap: 0;
+
+        border-top: 1px solid rgba(226, 117, 102, 0.18);
+    }
+
+    .footer-nav:last-child {
+        border-bottom: 1px solid rgba(226, 117, 102, 0.18);
+    }
+
+    .footer-nav-toggle {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 2px;
+
+        border: 0;
+        background: transparent;
+        color: #090909;
+
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        text-align: left;
+
+        cursor: pointer;
+    }
+
+    /* Accordion arrow */
+    .footer-nav-arrow {
+        width: 9px;
+        height: 9px;
+        flex-shrink: 0;
+
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+
+        transform: rotate(45deg);
+        transition: transform 0.25s ease;
+
+        margin-right: 4px;
+        margin-top: -4px;
+    }
+
+    .footer-nav-toggle[aria-expanded="true"]
+    .footer-nav-arrow {
+        transform: rotate(225deg);
+        margin-top: 4px;
+    }
+
+    /* Links hidden until a section is opened */
+    .footer-nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        padding: 0 2px 16px;
+    }
+
+    .footer-nav.is-open .footer-nav-links {
+        display: flex;
+    }
+
+    .footer-nav-links a {
+        font-size: 13px;
+        line-height: 1.5;
+        text-decoration: none;
+    }
+
+    /* Bottom information */
+    .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+
+        padding: 20px 0 22px;
+        text-align: center;
+
+        border-top: 0;
+    }
+
+    .footer-bottom p {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .footer-bottom-right {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .footer-bottom-divider {
+        height: 14px;
+    }
+}
+
+/* Extra-small mobile screens */
+@media (max-width: 380px) {
+
+    .footer {
+        padding-left: 4vw;
+        padding-right: 4vw;
+    }
+
+    .footer-brand {
+        width: 160px;
+    }
+
+    .footer-socials {
+        gap: 12px;
+    }
+
+    .footer-socials a {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .footer-socials svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .footer-nav-toggle {
+        font-size: 14px;
+    }
+}

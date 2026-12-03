@@ -2032,3 +2032,47 @@ body.page-home {
         will-change: auto;
     }
 }
+
+/* =========================================================
+   NBMC — MOBILE HERO REFINEMENT
+   Mobile only: globe, heading spacing and hero height
+========================================================= */
+
+@media (max-width: 650px) {
+
+    /* Reduce the unnecessary empty space below the hero */
+    .page-home .hero {
+        min-height: calc(72svh - 70px);
+    }
+
+    /* Refine the vertical spacing around the hero content */
+    .page-home .hero-inner {
+        padding-top: 80px;
+        padding-bottom: 22px;
+    }
+
+    /* Tighten the spacing between the eyebrow and heading */
+    .page-home .hero .eyebrow {
+        margin-bottom: 18px;
+    }
+
+    /* Slightly tighten the heading without changing its size */
+    .page-home .hero h1 {
+        line-height: 0.82 !important;
+    }
+
+    /* Reduce the gap between heading and supporting text */
+    .page-home .hero-bottom {
+        margin-top: 24px;
+    }
+
+    /* Keep the description compact and readable */
+    .page-home .hero-copy {
+        line-height: 1.65;
+    }
+
+    /* Reduce the space below the hero's final divider */
+    .page-home .hero-meta {
+        margin-top: 28px;
+    }
+}

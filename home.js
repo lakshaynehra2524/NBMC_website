@@ -250,7 +250,12 @@
             const avail = stageH - hdr;
 
             let hero;
-            if (phone) hero = { x: W * 0.8, y: heroH * 0.33, r: W * 0.4, o: 0.38 };
+            if (phone) hero = {
+                x: W * 0.76,
+                y: heroH * 0.30,
+                r: W * 0.34,
+                o: 0.38
+            };
             else if (stacked) hero = { x: W * 0.8, y: heroH * 0.5, r: Math.min(W * 0.34, H * 0.3), o: 0.5 };
             else hero = { x: W * 0.69, y: heroH * 0.5, r: Math.min(H * 0.26, W * 0.18), o: 0.92 };
 

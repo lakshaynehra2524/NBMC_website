@@ -1,323 +1,403 @@
 <!DOCTYPE html>
 <html lang="en">
-
+ 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6efd2">
-    <meta name="description" content="Contact — NBMC">
-    <title>Contact | NBMC</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6efd2">
+<meta name="description" content="Contact — NBMC">
+<title>Contact | NBMC</title>
+ 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ 
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap%22
         rel="stylesheet">
-
+ 
     <link rel="stylesheet" href="style.css">
 </head>
-
+ 
 <body>
-
+ 
     <div id="top"></div>
-
+ 
     <!-- HEADER -->
-    <header class="site-header">
-
+<header class="site-header">
+ 
         <a class="brand" href="index.html" aria-label="NBMC home">
-            <img src="assets/nbmc-logo.png" alt="NBMC"
+<img src="assets/nbmc-logo.png" alt="NBMC"
                 onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-
+ 
             <span class="brand-fallback">NBMC</span>
-        </a>
-
+</a>
+ 
         <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-        </button>
-
+<span></span>
+<span></span>
+</button>
+ 
         <nav class="nav" aria-label="Main navigation">
-
+ 
             <a class="nav-link" href="analytics.html">
                 Home
-            </a>
-
+</a>
+ 
             <a class="nav-link" href="careers.html">
                 Careers
-            </a>
-
+</a>
+ 
             <a class="nav-link nav-link-active" href="contact.html">
                 Contact
-            </a>
-
+</a>
+ 
             <a class="nav-cta" href="contact.html">
                 Let's talk <span>↗</span>
-            </a>
-
+</a>
+ 
         </nav>
-    </header>
-
-
+</header>
+ 
+ 
     <main>
-
+ 
         <!-- =========================================
              CONTACT HERO
         ========================================== -->
-
+ 
         <section class="contact-page-hero">
-
+ 
             <!-- Ambient background canvas -->
-            <canvas class="contact-ambient-canvas" aria-hidden="true">
-            </canvas>
-
-
+<canvas class="contact-ambient-canvas" aria-hidden="true"></canvas>
+ 
             <!-- Background atmosphere -->
-            <div class="contact-hero-atmosphere" aria-hidden="true">
-            </div>
-
-
+<div class="contact-hero-atmosphere" aria-hidden="true"></div>
+ 
             <!-- Liquid particle sphere -->
-            <div class="contact-sphere-wrap" aria-hidden="true">
-
+<div class="contact-sphere-wrap" aria-hidden="true">
+ 
                 <div class="contact-sphere-glow"></div>
-
+ 
                 <canvas class="contact-sphere-canvas"></canvas>
-
+ 
             </div>
-
-
+ 
             <!-- Hero content -->
-            <div class="contact-hero-content">
+<div class="contact-hero-content">
+ 
                 <h1>
                     Good things<br>
                     start with <em>a hello.</em>
-                </h1>
-
+</h1>
+ 
                 <p>
                     Have a question, a project in mind, or want to explore
                     working together? We're listening.
-                </p>
-
+</p>
+ 
                 <a class="button button-dark" href="mailto:hello@nbmc.in">
-
                     Email NBMC <span>↗</span>
-
-                </a>
-
+</a>
+ 
             </div>
-
-
+ 
             <!-- Vertical identity label -->
-            <div class="contact-hero-mark">
+<div class="contact-hero-mark">
                 NBMC <span>—</span> LET'S CONNECT
-            </div>
-
+</div>
+ 
         </section>
-
-
+ 
+ 
         <!-- =========================================
-             CONTACT OPTIONS
+             CONTACT ENQUIRY SECTION
         ========================================== -->
-        <!-- Enquiry form — new section -->
+ 
         <section class="contact-enquiry" id="enquiry">
+ 
             <div class="enquiry-panel">
-
+ 
                 <div class="enquiry-topline">
-                    <span>● LET'S CONNECT</span>
-                    <span>ENQUIRIES — 2026</span>
-                </div>
-
+<span>● LET'S CONNECT</span>
+<span>ENQUIRIES — 2026</span>
+</div>
+ 
                 <div class="enquiry-layout">
-
+ 
                     <!-- Left content -->
-                    <div class="enquiry-copy">
-                        <h2>Let’s start a real <em>conversation.</em></h2>
-
+<div class="enquiry-copy">
+ 
+                        <h2>
+                            Let’s start a real <em>conversation.</em>
+</h2>
+ 
                         <p class="enquiry-intro">
                             Have a question, a project in mind, or an idea to explore?
                             Tell us about it.
-                        </p>
+</p>
+ 
                     </div>
-
+ 
                     <!-- Right enquiry form -->
-                    <form class="enquiry-form" id="nbmc-enquiry-form">
+<form class="enquiry-form" id="nbmc-enquiry-form">
+ 
                         <p class="enquiry-form-label">YOUR ENQUIRY</p>
-
+ 
                         <div class="enquiry-field-row">
+ 
                             <label class="enquiry-field">
-                                <span class="sr-only">Your name</span>
-                                <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
-                            </label>
-
+<span class="sr-only">Your name</span>
+ 
+                                <input
+                                    type="text"
+                                    name="name"
+                                    placeholder="Your name"
+                                    autocomplete="name"
+                                    minlength="2"
+                                    maxlength="150"
+                                    required
+>
+</label>
+ 
                             <label class="enquiry-field">
-                                <span class="sr-only">Email address</span>
-                                <input type="email" name="email" placeholder="Email address" autocomplete="email"
-                                    required>
-                            </label>
+<span class="sr-only">Email address</span>
+ 
+                                <input
+                                    type="email"
+                                    name="email"
+                                    placeholder="Email address"
+                                    autocomplete="email"
+                                    maxlength="255"
+                                    required
+>
+</label>
+ 
                         </div>
-
+ 
                         <label class="enquiry-field">
-                            <span class="sr-only">Organisation (optional)</span>
-                            <input type="text" name="organisation" placeholder="Organisation (optional)"
-                                autocomplete="organization">
-                        </label>
-
+<span class="sr-only">Organisation (optional)</span>
+ 
+                            <input
+                                type="text"
+                                name="organisation"
+                                placeholder="Organisation (optional)"
+                                autocomplete="organization"
+                                maxlength="200"
+>
+</label>
+ 
                         <label class="enquiry-field">
-                            <span class="sr-only">What would you like to discuss?</span>
+<span class="sr-only">What would you like to discuss?</span>
+ 
                             <select name="category" required>
-                                <option value="" disabled selected>What would you like to discuss?</option>
+ 
+                                <option value="" disabled selected>
+                                    What would you like to discuss?
+</option>
+ 
                                 <option value="Research">Research</option>
-                                <option value="Analytics">Analytics</option>
-                                <option value="Public systems">Public systems</option>
-                                <option value="Partnership">Partnership</option>
-                                <option value="Other">Other</option>
+<option value="Analytics">Analytics</option>
+<option value="Public systems">Public systems</option>
+<option value="Partnership">Partnership</option>
+<option value="Other">Other</option>
+ 
                             </select>
-                        </label>
-
+</label>
+ 
                         <label class="enquiry-field enquiry-message">
-                            <span class="sr-only">Project details</span>
-                            <textarea name="message" placeholder="Tell us about your project or enquiry..."
-                                required></textarea>
-                        </label>
-
-                        <button class="enquiry-submit" type="button">
+<span class="sr-only">Project details</span>
+ 
+                            <textarea
+                                name="message"
+                                placeholder="Tell us about your project or enquiry..."
+                                minlength="10"
+                                maxlength="5000"
+                                required
+></textarea>
+</label>
+ 
+                        <button class="enquiry-submit" type="submit">
+ 
                             <span>Send enquiry</span>
-                            <span class="enquiry-submit-arrow" aria-hidden="true">↗</span>
+ 
+                            <span class="enquiry-submit-arrow" aria-hidden="true">
+                                ↗
+</span>
+ 
                         </button>
+ 
+                        <!-- Submission feedback -->
+<p
+                            class="enquiry-response"
+                            id="enquiry-response"
+                            role="status"
+                            aria-live="polite"
+></p>
+ 
                     </form>
-
+ 
                 </div>
+ 
             </div>
-            <!-- Rounded bottom edge of the red enquiry section -->
-            <div class="contact-enquiry-bottom-curve" aria-hidden="true"></div>
-
+ 
+            <!-- Rounded bottom edge -->
+<div class="contact-enquiry-bottom-curve" aria-hidden="true"></div>
+ 
         </section>
-
+ 
     </main>
-
-
+ 
+ 
     <!-- ==========================================================
-     NBMC EDITORIAL FOOTER
-=========================================================== -->
-
+         NBMC EDITORIAL FOOTER
+    =========================================================== -->
+ 
     <footer class="footer" id="footer">
-
+ 
         <!-- Main footer content -->
-        <div class="footer-main">
-
-
+<div class="footer-main">
+ 
             <!-- Brand column -->
-            <div class="footer-brand-column">
-
+<div class="footer-brand-column">
+ 
                 <!-- NBMC Logo -->
-                <a class="footer-brand" href="index.html" aria-label="NBMC Analytics Home">
-
+<a class="footer-brand" href="index.html" aria-label="NBMC Analytics Home">
+ 
                     <img src="assets/nbmc-logo.png" alt="NBMC Analytics" loading="lazy">
+ 
                 </a>
-
+ 
                 <!-- Brand Description -->
-                <p class="footer-description">
-                    <span>Connect research, intelligence</span>
-                    <span>and governance to enable</span>
-                    <span>informed public decisions.</span>
-                </p>
-
-
+<p class="footer-description">
+<span>Connect research, intelligence</span>
+<span>and governance to enable</span>
+<span>informed public decisions.</span>
+</p>
+ 
                 <div class="footer-socials" aria-label="Social media links">
-
+ 
                     <!-- X -->
-                    <a href="#" aria-label="X" target="_blank" rel="noopener noreferrer">
+<a href="#" aria-label="X" target="_blank" rel="noopener noreferrer">
+ 
                         <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path
+<path
                                 d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" />
-                        </svg>
+</svg>
+ 
                     </a>
-
+ 
                     <!-- Facebook -->
-                    <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+<a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+ 
                         <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path
+<path
                                 d="M13.5 22v-8.9h3l.45-3.5H13.5V7.4c0-1.02.29-1.72 1.75-1.72H17V2.55c-.3-.04-1.34-.13-2.55-.13-2.53 0-4.26 1.54-4.26 4.37V9.6H7.3v3.5h2.89V22h3.31Z" />
-                        </svg>
+</svg>
+ 
                     </a>
-
+ 
                     <!-- LinkedIn -->
-                    <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+<a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+ 
                         <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path
+<path
                                 d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6ZM8 18.7H5V9h3v9.7ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Zm12.2 11h-3v-4.7c0-1.1 0-2.5-1.5-2.5s-1.7 1.2-1.7 2.4v4.8h-3V9h2.9v1.3h.1c.4-.8 1.4-1.6 2.8-1.6 3 0 3.5 2 3.5 4.5v5.5Z" />
-                        </svg>
+</svg>
+ 
                     </a>
-
+ 
                     <!-- Instagram -->
-                    <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+<a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+ 
                         <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path
+<path
                                 d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2Zm0 2A3.2 3.2 0 0 0 4 7.2v9.6A3.2 3.2 0 0 0 7.2 20h9.6a3.2 3.2 0 0 0 3.2-3.2V7.2A3.2 3.2 0 0 0 16.8 4H7.2Zm4.8 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z" />
-                        </svg>
+</svg>
+ 
                     </a>
-
+ 
                 </div>
+ 
             </div>
-
+ 
+ 
             <!-- Explore -->
-            <nav class="footer-nav" aria-label="Explore">
+<nav class="footer-nav" aria-label="Explore">
+ 
                 <h4><b>Explore</b></h4>
+ 
                 <a href="index.html">Home</a>
-                <a href="#nbmc-intro">About</a>
-                <a href="analytics.html">Insights</a>
+<a href="#nbmc-intro">About</a>
+<a href="analytics.html">Insights</a>
+ 
             </nav>
-
-
+ 
+ 
             <!-- What We Do -->
-            <nav class="footer-nav" aria-label="What We Do">
+<nav class="footer-nav" aria-label="What We Do">
+ 
                 <h4><b>What We Do</b></h4>
+ 
                 <a href="analytics.html">Research</a>
-                <a href="analytics.html">Analytics</a>
-                <a href="#capabilities">Governance</a>
+<a href="analytics.html">Analytics</a>
+<a href="#capabilities">Governance</a>
+ 
             </nav>
-
-
+ 
+ 
             <!-- Connect -->
-            <nav class="footer-nav" aria-label="Connect">
+<nav class="footer-nav" aria-label="Connect">
+ 
                 <h4><b>Connect</b></h4>
+ 
                 <a href="contact.html">Contact Us</a>
-                <a href="careers.html">Careers</a>
-                <a href="contact.html">Partnerships</a>
+<a href="careers.html">Careers</a>
+<a href="contact.html">Partnerships</a>
+ 
             </nav>
-
-
+ 
+ 
             <!-- Legal -->
-            <nav class="footer-nav" aria-label="Legal">
+<nav class="footer-nav" aria-label="Legal">
+ 
                 <h4><b>Legal</b></h4>
+ 
                 <a href="privacy-policy.html">Privacy Policy</a>
-                <a href="terms-of-service.html">Terms of Service</a>
-                <a href="security.html">Security</a>
+<a href="terms-of-service.html">Terms of Service</a>
+<a href="security.html">Security</a>
+ 
             </nav>
+ 
         </div>
-
+ 
+ 
         <!-- Copyright row -->
-        <div class="footer-bottom">
-
+<div class="footer-bottom">
+ 
             <p>
                 © <span id="year"></span> NBMC Analytics. All rights reserved.
-            </p>
-
+</p>
+ 
             <div class="footer-bottom-right">
+ 
                 <span>India</span>
+ 
                 <span class="footer-bottom-divider"></span>
+ 
                 <a href="mailto:info@nbmcanalytics.org">
                     info@nbmcanalytics.org
-                </a>
+</a>
+ 
             </div>
-
+ 
+        </div>
+ 
     </footer>
-
-
+ 
+ 
     <!-- Main website JavaScript -->
-    <script src="script.js"></script>
-
+<script src="script.js"></script>
+ 
 </body>
-
+ 
 </html>

@@ -2076,3 +2076,23 @@ body.page-home {
         margin-top: 28px;
     }
 }
+
+.enquiry-response {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+ 
+.enquiry-response.success {
+    color: #ffffff;
+}
+ 
+.enquiry-response.error {
+    color: #ffe0e0;
+}
+ 
+.enquiry-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}

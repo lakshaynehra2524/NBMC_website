@@ -2092,7 +2092,404 @@ body.page-home {
     color: #ffe0e0;
 }
  
-.enquiry-submit:disabled {
+ .enquiry-submit:disabled {
     opacity: 0.65;
     cursor: not-allowed;
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUT — homepage
+   Keep the desktop hierarchy while giving tablet and touch
+   layouts their own rhythm, readable line lengths and spacing.
+========================================================= */
+@media (max-width: 900px) {
+    .page-home .section-pad {
+        padding: 88px 7vw;
+    }
+
+    .page-home .section-heading-row {
+        align-items: flex-start;
+        gap: 24px;
+        margin-bottom: 44px;
+    }
+
+    .page-home .section-aside {
+        width: min(34vw, 280px);
+        font-size: 12.5px;
+    }
+
+    .page-home .capability-row {
+        grid-template-columns: 34px minmax(0, 1fr) 22px;
+        gap: 14px;
+        padding: 25px 0;
+    }
+
+    .page-home .capability-row p {
+        grid-column: 2;
+        max-width: 48ch;
+        font-size: 13px;
+    }
+
+    .page-home .capability-arrow {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .page-home .page-contact-layout {
+        gap: 42px;
+    }
+
+    .page-home .footer-main {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 34px 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .page-home .hero {
+        min-height: max(560px, calc(82svh - 70px));
+        align-items: center;
+    }
+
+    .page-home .hero-inner {
+        padding: 58px 6vw 25px;
+    }
+
+    .page-home .hero .eyebrow {
+        margin-bottom: 20px;
+        font-size: 8px;
+        letter-spacing: .09em;
+    }
+
+    .page-home .hero h1 {
+        width: 100%;
+        max-width: none;
+        font-size: clamp(50px, 13.2vw, 72px);
+        line-height: .94 !important;
+        letter-spacing: -.075em;
+    }
+
+    .page-home .hero-bottom {
+        align-items: center;
+        margin-top: 28px;
+        gap: 20px;
+    }
+
+    .page-home .hero-copy {
+        max-width: 30ch;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .page-home .hero-meta {
+        margin-top: 34px;
+        padding-top: 12px;
+        font-size: 8px;
+        letter-spacing: .07em;
+    }
+
+    .page-home .hero-meta span:last-child,
+    .page-home .hero-side-label {
+        display: none;
+    }
+
+    .page-home .globe-wrap {
+        top: auto;
+        right: -35%;
+        bottom: 3%;
+        width: 112%;
+        height: 48%;
+        min-height: 0;
+        opacity: .24;
+    }
+
+    .page-home .section-pad {
+        padding: 68px 6vw;
+    }
+
+    .page-home .section-kicker {
+        margin-bottom: 25px;
+        font-size: 9px;
+    }
+
+    .page-home h2 {
+        font-size: clamp(37px, 10.2vw, 54px);
+        line-height: 1.04;
+    }
+
+    .page-home .story-stage {
+        padding: 72px 6vw 36px;
+    }
+
+    .page-home .story-brand {
+        margin-bottom: 56px;
+    }
+
+    .page-home .story-brand-logo {
+        width: min(72vw, 300px);
+        height: auto;
+    }
+
+    .page-home .story-content-inner {
+        row-gap: 18px;
+    }
+
+    .page-home .story-heading {
+        font-size: clamp(36px, 9.8vw, 50px);
+        line-height: 1.04;
+    }
+
+    .page-home .story-statement {
+        font-size: 18px;
+        line-height: 1.45;
+    }
+
+    .page-home .story-desc {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .page-home .globe-journey.is-live .story {
+        height: 230svh;
+    }
+
+    .page-home .globe-journey.is-live .story-content {
+        top: 48svh;
+        bottom: 0;
+        padding: 0 6vw;
+    }
+
+    .page-home .globe-journey.is-live .story-content-inner {
+        row-gap: 14px;
+        padding-bottom: 24px;
+    }
+
+    .page-home .globe-journey.is-live .story-heading {
+        font-size: clamp(32px, 8.8vw, 45px);
+    }
+
+    .page-home .story-coda {
+        padding-top: 0;
+    }
+
+    .page-home .story-coda .intro-statement {
+        grid-template-columns: 1fr;
+        margin-top: 22px;
+        padding: 30px 24px;
+        border-left-width: 2px;
+    }
+
+    .page-home .story-coda .statement-mark {
+        display: none;
+    }
+
+    .page-home .story-coda .intro-statement p {
+        grid-column: 1;
+        font-size: clamp(25px, 7vw, 34px);
+        line-height: 1.2;
+    }
+
+    .page-home .story-coda .statement-note {
+        grid-column: 1;
+        margin-top: 12px;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .page-home .section-heading-row {
+        display: block;
+        margin-bottom: 34px;
+    }
+
+    .page-home .section-aside {
+        width: auto;
+        max-width: 42ch;
+        margin: 18px 0 0;
+        line-height: 1.7;
+    }
+
+    .page-home .capabilities .capabilities-heading {
+        margin-bottom: 32px;
+    }
+
+    .page-home .capabilities-supporting-heading {
+        margin-top: 16px;
+        font-size: clamp(27px, 7.4vw, 38px);
+        line-height: 1.18;
+    }
+
+    .page-home .capability-row {
+        grid-template-columns: 26px minmax(0, 1fr) 18px;
+        column-gap: 10px;
+        row-gap: 8px;
+        padding: 21px 0;
+    }
+
+    .page-home .capability-num {
+        font-size: 10px;
+    }
+
+    .page-home .capability-row h3 {
+        font-size: 17px;
+        line-height: 1.35;
+    }
+
+    .page-home .capability-row p {
+        grid-column: 2 / 4;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .page-home .values-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    body.page-home #values.values-section .value-card {
+        min-height: 0;
+        padding: 20px;
+    }
+
+    .page-home .value-card h3 {
+        margin: 22px 0 8px;
+        font-size: 18px;
+    }
+
+    .page-home .value-card p {
+        max-width: 42ch;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .page-home .bx-stage {
+        gap: 36px;
+        padding: 68px 6vw 64px;
+    }
+
+    .page-home .bx-copies {
+        gap: 28px;
+    }
+
+    .page-home .bx-copy {
+        padding-top: 18px;
+    }
+
+    .page-home .bx.is-cinematic.is-stacked .bx-copy,
+    .page-home .bx.is-cinematic.is-stacked .bx-copy[data-copy] {
+        bottom: 13vh;
+    }
+
+    .page-home .bx-copy-title {
+        font-size: clamp(36px, 10vw, 52px);
+    }
+
+    .page-home .bx-copy-context {
+        font-size: 14px;
+        line-height: 1.6 !important;
+    }
+
+    .page-home .bx-final-title {
+        font-size: clamp(30px, 8vw, 42px);
+    }
+
+    .page-home .page-contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        margin-top: 28px;
+    }
+
+    .page-home .page-contact-layout h2 {
+        font-size: clamp(38px, 10vw, 54px);
+    }
+
+    .page-home .contact-intro {
+        max-width: 36ch;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .page-home .page-contact-details {
+        min-width: 0;
+    }
+
+    .page-home .contact-email {
+        font-size: clamp(18px, 5.2vw, 24px);
+        overflow-wrap: anywhere;
+    }
+
+    .page-home .contact-bottom {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        margin-top: 56px;
+        padding-top: 16px;
+        font-size: 8px;
+    }
+
+    .page-home .footer {
+        padding: 32px 6vw 24px;
+    }
+
+    .page-home .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 18px;
+    }
+
+    .page-home .footer-brand-column {
+        grid-column: 1 / -1;
+    }
+
+    .page-home .footer-description {
+        max-width: 32ch;
+        line-height: 1.65;
+    }
+}
+
+@media (max-width: 380px) {
+    .page-home .hero h1 {
+        font-size: clamp(46px, 12.5vw, 54px);
+    }
+
+    .page-home .hero-bottom {
+        gap: 12px;
+    }
+
+    .page-home .round-link {
+        width: 40px;
+        height: 40px;
+    }
+
+    .page-home .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-home .globe-journey.is-live .story,
+    .page-home .globe-journey.is-live .story-stage {
+        height: auto;
+        min-height: 0;
+    }
+
+    .page-home .globe-journey.is-live .story-stage {
+        position: relative;
+        padding: 72px 6vw 48px;
+        overflow: visible;
+    }
+
+    .page-home .globe-journey.is-live .story-brand,
+    .page-home .globe-journey.is-live .story-content {
+        position: relative;
+        inset: auto;
+        opacity: 1;
+        transform: none;
+    }
+
+    .page-home .globe-journey.is-live .story-brand {
+        margin-bottom: 48px;
+    }
+
+    .page-home .globe-journey.is-live .story-content-inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

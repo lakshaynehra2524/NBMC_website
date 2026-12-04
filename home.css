@@ -99,9 +99,20 @@ body.page-home {
     will-change: transform, opacity;
 }
 
-/* Hero headline: a red underline sweeps beneath the final word */
-.page-home .hero h1 .hero-line:last-child .hero-word {
-    position: relative;
+/* =====================================================
+   NBMC HERO — INDIVIDUAL WORD COLOURS
+   ===================================================== */
+
+.page-home .hero h1 .hero-line:nth-child(1) .hero-word {
+    color: #292929 !important;
+}
+
+.page-home .hero h1 .hero-line:nth-child(2) .hero-word {
+    color: #E43636 !important;
+}
+
+.page-home .hero h1 .hero-line:nth-child(3) .hero-word {
+    color: #292929 !important;
 }
 
 .page-home .hero h1 .hero-line:last-child .hero-word::after {

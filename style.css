@@ -1512,7 +1512,7 @@ h2 span {
     font-family: 'Manrope', sans-serif;
     font-size: clamp(58px, 8vw, 112px);
     line-height: .78;
-    letter-spacing: -.075em;
+    letter-spacing: -.055em;
     font-weight: 600;
     margin: 0;
 }
@@ -8670,4 +8670,15 @@ html body .hero h1 em {
     .footer-nav-toggle {
         font-size: 14px;
     }
+}
+
+/* CONTACT PAGE — Email NBMC button hover */
+.contact-page-hero .contact-hero-content .button.button-dark:hover {
+    background: #ffffff;
+    color: #090909;
+    border-color: #ffffff;
+}
+
+.contact-page-hero .contact-hero-content .button.button-dark:hover span {
+    color: #090909;
 }

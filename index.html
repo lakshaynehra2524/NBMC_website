@@ -393,193 +393,146 @@
   <main id="main">
 
     <!-- ==========================================================
-       HERO
+       HERO + INDIA ATLAS (interactive, data-driven map)
+       Geographic shapes: rendered from compiled atlas dataset (assets/nbmc-atlas-data.json) shipped in this repo
+       (visual reference). This does not assert political/territorial claims. For production boundaries use
+       licensed sources (e.g. DataMeet India Maps or Natural Earth Admin-1 filtered to India) with attribution.
   =========================================================== -->
-
-    <!-- ==========================================================
-       GLOBE JOURNEY — hero → globe → NBMC Analytics → introduction
-       One scroll-scrubbed, reversible timeline (home.js, module 4).
-       The globe canvas is a single sticky layer shared by the hero
-       and the story stage, so it stays the same object throughout.
-  =========================================================== -->
-
-    <div class="globe-journey" id="globe-journey">
-
-      <div class="story-globe-track" aria-hidden="true">
-        <div class="story-globe-layer">
-          <div class="story-globe-tint"></div>
-          <div class="story-globe-spot"></div>
-          <canvas class="story-globe-canvas"></canvas>
-
-          <!-- Static fallback when WebGL is unavailable -->
-          <svg class="story-globe-fallback" viewBox="0 0 200 200" focusable="false">
-            <circle cx="100" cy="100" r="98" fill="#fffdf7" stroke="#E43636" stroke-width="1.2" />
-            <ellipse cx="100" cy="100" rx="25" ry="98" fill="none" stroke="#E43636" stroke-width=".7" />
-            <ellipse cx="100" cy="100" rx="49" ry="98" fill="none" stroke="#E43636" stroke-width=".7" />
-            <ellipse cx="100" cy="100" rx="69" ry="98" fill="none" stroke="#E43636" stroke-width=".7" />
-            <ellipse cx="100" cy="100" rx="85" ry="98" fill="none" stroke="#E43636" stroke-width=".7" />
-            <line x1="2" y1="100" x2="198" y2="100" stroke="#E43636" stroke-width=".7" />
-            <line x1="15" y1="51" x2="185" y2="51" stroke="#E43636" stroke-width=".7" />
-            <line x1="15" y1="149" x2="185" y2="149" stroke="#E43636" stroke-width=".7" />
-            <line x1="51" y1="15" x2="149" y2="15" stroke="#E43636" stroke-width=".7" />
-            <line x1="51" y1="185" x2="149" y2="185" stroke="#E43636" stroke-width=".7" />
-          </svg>
-
-          <div class="story-globe-labels"></div>
-        </div>
-      </div>
+    <div class="india-journey" id="globe-journey">
 
       <section class="hero page-hero" id="analytics">
-
         <div class="hero-grid" aria-hidden="true"></div>
-
         <div class="hero-inner">
-
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
             RESEARCH · DATA · TECHNOLOGY
           </div>
-
           <h1>
             <span class="hero-line"><span class="hero-word">Data.</span></span>
             <span class="hero-line"><span class="hero-word">Technology.</span></span>
             <span class="hero-line"><span class="hero-word">Impact.</span></span>
           </h1>
-
           <div class="hero-bottom">
-
             <p class="hero-copy">
               We bring research, data and technology together to make
               complex realities easier to understand — and meaningful
               action easier to take.
             </p>
-
-            <a class="round-link" href="#analytics-intro" aria-label="Explore NBMC Analytics" data-magnetic="0.4">↘</a>
-
+            <a class="round-link" href="#india-experience" aria-label="Explore India insights" data-magnetic="0.4">↓</a>
           </div>
-
           <div class="hero-meta">
             <span>INDEPENDENT THINKING. INFORMED ACTION.</span>
             <span>01 / 03</span>
           </div>
-
         </div>
-
         <div class="hero-side-label">
           NBMC ANALYTICS <span>—</span> BUILT ON EVIDENCE
         </div>
-
       </section>
 
-
-      <!-- Globe interaction UI (positioned by globe.js; fixed, above the stage) -->
-      <div class="globe-ui">
-        <div class="globe-info" aria-hidden="true">
-          <span class="globe-info-tag">Country</span>
-          <strong class="globe-info-name"></strong>
-          <span class="globe-info-region"></span>
-        </div>
-
-        <div class="globe-controls" role="group" aria-label="Globe controls (arrow keys rotate)">
-          <button type="button" data-globe="in" aria-label="Zoom in">+</button>
-          <button type="button" data-globe="out" aria-label="Zoom out">&minus;</button>
-          <button type="button" data-globe="reset" class="globe-reset" aria-label="Reset globe view">Reset</button>
-        </div>
-
-        <p class="story-sr globe-live" aria-live="polite"></p>
-      </div>
-
-
-      <!-- ==========================================================
-       STORY — NBMC Analytics identity + introduction, around the globe
-       (replaces the old signal ribbon and the separate intro section)
-  =========================================================== -->
-
-      <section class="story" id="analytics-intro" data-locator="01 — NBMC Analytics" aria-labelledby="story-heading">
-
-        <div class="story-stage">
-
-          <div class="story-brand">
-            <!-- <p class="story-brand-kicker">Clarity through intelligence</p> -->
-
-            <p class="story-brand-word">
-              <span class="story-sr">NBMC Analytics</span>
-
-              <img src="assets/nbmc-logo.png" alt="NBMC Analytics" class="story-brand-logo" />
-            </p>
-          </div>
-
-          <div class="story-content">
-            <div class="story-content-inner">
-
-              <div class="story-heading-col">
-                <div class="section-kicker story-kicker">
-                  <span>01</span> / NBMC ANALYTICS
-                </div>
-
-                <h2 class="story-heading" id="story-heading">
-                  <span class="sh-line"><span class="sh-w"><span>Clarity</span></span> <span
-                      class="sh-w"><span>in</span></span> <span class="sh-w"><span>a</span></span></span>
-                  <span class="sh-line"><span class="sh-w"><span>world</span></span> <span
-                      class="sh-w"><span>of</span></span> <span
-                      class="sh-w sh-accent"><span>complexity.</span></span></span>
-                </h2>
-              </div>
-
-              <div class="story-copy">
-                <p class="large-copy story-statement" data-accent="change">
-                  The right information can change the way we see a problem —
-                  and what we do about it.
-                </p>
-
-                <p class="story-desc">
-                  NBMC works across research, data and technology to bring
-                  structure to complex information. We connect the dots, find
-                  the signal in the noise, and help turn insight into informed
-                  decisions.
-                </p>
-
-                <a class="text-link story-cta" href="#capabilities">
-                  Explore what we do <span>→</span>
-                </a>
-              </div>
-
+      <section class="india-map-section section-pad" id="india-experience" data-locator="01 — India insights" aria-labelledby="india-map-heading">
+        <div class="nbmc-atlas-wrap motion-reveal">
+          <div class="nbmc-atlas-head">
+            <div>
+              <div class="section-kicker"><span>01</span> / INDIA INSIGHTS</div>
+              <h2 id="india-map-heading" class="nbmc-atlas-title">Explore India by <span class="word-highlight">state &amp; seat.</span></h2>
+              <p class="nbmc-atlas-intro">Click a state on the map to view verified Lok Sabha seat outcomes by year (from the compiled NBMC TopAnalytica layer). Colours show the party with the most seats in that state for the selected year (not vote share).</p>
+              <p class="nbmc-atlas-geo-note">Geographic shapes are provided by the compiled atlas dataset (visual reference). This interactive explorer is for storytelling and analysis context; it does not assert political/territorial claims. For production boundaries use licensed sources (e.g. DataMeet India Maps or Natural Earth Admin-1 filtered to India) with attribution.</p>
+            </div>
+            <div class="nbmc-atlas-years" role="group" aria-label="Election year">
+              <button type="button" class="nbmc-atlas-year-btn is-active" data-atlas-year="2024" aria-pressed="true">2024</button>
+              <button type="button" class="nbmc-atlas-year-btn" data-atlas-year="2019" aria-pressed="false">2019</button>
+              <button type="button" class="nbmc-atlas-year-btn" data-atlas-year="2014" aria-pressed="false">2014</button>
+              <button type="button" class="nbmc-atlas-year-btn" data-atlas-year="2009" aria-pressed="false">2009</button>
             </div>
           </div>
-
+          <div class="nbmc-atlas-kpis" aria-live="polite">
+            <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-seats">—</b><span>Seats (mapped)</span></div>
+            <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-lead">—</b><span>Leading party</span></div>
+            <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-won">—</b><span>Seats</span></div>
+            <div class="nbmc-atlas-kpi"><b>272</b><span>Majority mark</span></div>
+          </div>
+          <div class="nbmc-atlas-layout">
+            <div class="nbmc-atlas-mapcol">
+              <div class="nbmc-atlas-mapcard" id="nbmcAtlasMapCard">
+                <svg class="nbmc-atlas-svg" id="nbmcAtlasSvg" viewBox="0 0 1000 1115" role="img" aria-label="Map of India coloured by leading party per state for selected year"></svg>
+                <div class="nbmc-atlas-tip" id="nbmcAtlasTip" hidden></div>
+              </div>
+              <div class="nbmc-atlas-natbar" id="nbmcAtlasNatbar" aria-hidden="true"></div>
+              <div class="nbmc-atlas-legend" id="nbmcAtlasLegend" aria-label="Party legend"></div>
+            </div>
+            <div class="nbmc-atlas-panel">
+              <h3 class="nbmc-atlas-panel-title" id="nbmcAtlasPTitle">India</h3>
+              <p class="nbmc-atlas-panel-sub" id="nbmcAtlasPSub">Hover a state for a quick summary. Click a state to list its seats for the selected year.</p>
+              <div class="nbmc-atlas-search">
+                <label class="sr-only" for="nbmcAtlasSearch">Search constituencies</label>
+                <input id="nbmcAtlasSearch" type="search" placeholder="Search a seat or state…" autocomplete="off">
+              </div>
+              <ul class="nbmc-atlas-rows" id="nbmcAtlasRows"></ul>
+            </div>
+          </div>
         </div>
-
       </section>
 
-
-      <!-- ==========================================================
-       CODA — closing statement before capabilities.
-       Inside the journey on purpose: the globe layer stays pinned
-       while the globe scrolls away, and the layer's bottom edge
-       is hidden beneath this opaque block when it releases.
-  =========================================================== -->
+      <section class="analytics-preview section-pad" id="analytics-preview" data-locator="02 — Analytics preview" aria-labelledby="analytics-preview-heading">
+        <div class="analytics-preview-inner">
+          <div class="analytics-preview-head motion-reveal">
+            <div class="section-kicker"><span>02</span> / ANALYTICS PREVIEW</div>
+            <h2 id="analytics-preview-heading">Evidence, presented with <span class="word-highlight">care.</span></h2>
+            <p class="analytics-preview-intro">A concise, verified snapshot from NBMC’s compiled election data layer. Full dashboards and deeper analysis will live on a dedicated Analytics page.</p>
+          </div>
+          <div class="analytics-preview-grid motion-stagger">
+            <article class="analytics-stat-card reveal">
+              <span class="analytics-stat-label">Lok Sabha seats (compiled layer)</span>
+              <strong class="analytics-stat-value">543</strong>
+              <span class="analytics-stat-note">Across 36 states/UTs (atlas context). Coverage notes apply.</span>
+            </article>
+            <article class="analytics-stat-card reveal">
+              <span class="analytics-stat-label">Parties in compiled layer</span>
+              <strong class="analytics-stat-value">66</strong>
+              <span class="analytics-stat-note">As published in the NBMC TopAnalytica data pack context.</span>
+            </article>
+            <article class="analytics-stat-card reveal">
+              <span class="analytics-stat-label">Seat changes 2019 → 2024</span>
+              <strong class="analytics-stat-value">212</strong>
+              <span class="analytics-stat-note">Of 533 seats with results in both years changed winning party (40%).</span>
+            </article>
+          </div>
+          <div class="analytics-preview-chart motion-reveal" aria-labelledby="analytics-chart-title">
+            <h3 class="analytics-chart-title" id="analytics-chart-title">2024 national (seats) — verified top parties</h3>
+            <div class="analytics-bars" role="img" aria-label="Bar chart of verified 2024 Lok Sabha seat totals for top parties: BJP 240, INC 99, SP 37, AITC 29, DMK 22, TDP 16, JD(U) 12">
+              <div class="analytics-bar-row"><span class="analytics-bar-name">BJP</span><span class="analytics-bar-track"><span class="analytics-bar-fill" style="width:100%"></span></span><span class="analytics-bar-val">240</span></div>
+              <div class="analytics-bar-row"><span class="analytics-bar-name">INC</span><span class="analytics-bar-track"><span class="analytics-bar-fill" style="width:41.25%"></span></span><span class="analytics-bar-val">99</span></div>
+              <div class="analytics-bar-row"><span class="analytics-bar-name">SP</span><span class="analytics-bar-track"><span class="analytics-bar-fill" style="width:15.42%"></span></span><span class="analytics-bar-val">37</span></div>
+              <div class="analytics-bar-row"><span class="analytics-bar-name">AITC</span><span class="analytics-bar-track"><span class="analytics-bar-fill" style="width:12.08%"></span></span><span class="analytics-bar-val">29</span></div>
+              <div class="analytics-bar-row"><span class="analytics-bar-name">DMK</span><span class="analytics-bar-track"><span class="analytics-bar-fill" style="width:9.17%"></span></span><span class="analytics-bar-val">22</span></div>
+              <div class="analytics-bar-row"><span class="analytics-bar-name">TDP</span><span class="analytics-bar-track"><span class="analytics-bar-fill" style="width:6.67%"></span></span><span class="analytics-bar-val">16</span></div>
+              <div class="analytics-bar-row"><span class="analytics-bar-name">JD(U)</span><span class="analytics-bar-track"><span class="analytics-bar-fill" style="width:5%"></span></span><span class="analytics-bar-val">12</span></div>
+            </div>
+            <p class="analytics-chart-note">Majority mark (context): 272. Years covered in compiled layer: 2009, 2014, 2019, 2024.</p>
+          </div>
+          <div class="analytics-preview-foot motion-reveal">
+            <p class="analytics-source">Source: Election Commission of India; compiled from public results (NBMC TopAnalytica data pack, prepared 4 Dec 2026). Values as published in the compiled layer; coverage varies by year in the source layer (e.g. declared seats differ across 2009/2014/2019 vs 2024). No vote share, turnout, or margins inferred. For production maps/boundaries use licensed sources (e.g. DataMeet India Maps or Natural Earth Admin-1 filtered to India) with attribution.</p>
+            <a class="text-link analytics-cta-link" href="analytics.html">Explore the full Analytics page <span>→</span></a>
+          </div>
+        </div>
+      </section>
 
       <section class="story-coda section-pad">
-
         <div class="intro-statement motion-reveal">
-
           <span class="statement-mark">“</span>
-
           <p>
             Multiple verticals.<br>
             <span class="word-highlight">One engine for change.</span>
           </p>
-
           <span class="statement-note">
             A connected approach to research, intelligence and impact.
           </span>
-
         </div>
-
       </section>
 
     </div>
-    <!-- /globe-journey -->
+    <!-- /india-journey -->
 
 
 
@@ -1155,8 +1108,7 @@
        (its Vanta globe init is skipped here: no #vanta-globe on this page) -->
   <script src="script.js"></script>
 
-  <!-- Homepage story globe (Three.js renderer, driven by home.js) -->
-  <script src="globe.js"></script>
+  <!-- Homepage story globe removed: replaced by India map experience (see home.js/home.css) -->
 
   <!-- Homepage interaction layer (progress, reveals, hero, globe story
        timeline, card spotlight, magnetic buttons, locator) -->

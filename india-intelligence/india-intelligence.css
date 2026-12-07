@@ -17,7 +17,7 @@ body.page-india-intel .skip-link {
   padding: 10px 16px;
   background: var(--black, #090909);
   color: var(--cream, #f6efd2);
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 12px;
   letter-spacing: 0.08em;
   border-radius: 999px;
@@ -62,7 +62,7 @@ body.page-india-intel button:focus-visible {
 }
 .ii-eyebrow {
   margin: 0 0 clamp(24px, 3.5vw, 40px);
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 11px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -70,7 +70,7 @@ body.page-india-intel button:focus-visible {
 }
 .ii-hero-title {
   margin: 0 0 clamp(24px, 3vw, 36px);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: 'Host Grotesk', Georgia, serif;
   font-weight: 400;
   font-size: clamp(3.25rem, 8.5vw, 6.5rem);
   line-height: 0.88;
@@ -89,7 +89,7 @@ body.page-india-intel button:focus-visible {
 .ii-hero-desc {
   margin: 0 auto;
   max-width: 48ch;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: clamp(1.05rem, 1.35vw, 1.28rem);
   line-height: 1.6;
   color: var(--ii-muted);
@@ -174,7 +174,7 @@ body.page-india-intel button:focus-visible {
   box-shadow: 0 24px 80px rgba(28, 28, 28, 0.06);
 }
 .ii-panel-kicker {
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -182,7 +182,7 @@ body.page-india-intel button:focus-visible {
   margin: 0 0 16px;
 }
 .ii-panel-state-name {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: 'Host Grotesk', Georgia, serif;
   font-weight: 400;
   font-size: clamp(2.1rem, 3.8vw, 3.15rem);
   line-height: 0.98;
@@ -191,7 +191,7 @@ body.page-india-intel button:focus-visible {
   margin: 0 0 12px;
 }
 .ii-panel-sub {
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: 13px;
   line-height: 1.55;
   color: var(--ii-muted);
@@ -215,7 +215,7 @@ body.page-india-intel button:focus-visible {
   border-bottom: 1px solid var(--ii-line);
 }
 .ii-stat-row dt {
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: 12px;
   line-height: 1.45;
   color: var(--ii-muted);
@@ -223,7 +223,7 @@ body.page-india-intel button:focus-visible {
   flex: 1;
 }
 .ii-stat-row dd {
-  font-family: "Manrope", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -240,13 +240,13 @@ body.page-india-intel button:focus-visible {
   gap: 12px 16px;
 }
 .ii-panel-year-tag {
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 11px;
   letter-spacing: 0.08em;
   color: rgba(28, 28, 28, 0.55);
 }
 .ii-panel-cta {
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -346,7 +346,7 @@ body.page-india-intel button:focus-visible {
   pointer-events: none;
   background: rgba(28, 28, 28, 0.96);
   color: #f6efd2;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: 12px;
   line-height: 1.45;
   padding: 10px 12px;
@@ -356,7 +356,7 @@ body.page-india-intel button:focus-visible {
   z-index: 30;
 }
 .ii-atlas-tip b {
-  font-family: "Manrope", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -386,7 +386,7 @@ body.page-india-intel button:focus-visible {
   }
 }
 .ii-year-heading {
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 10px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -422,7 +422,7 @@ body.page-india-intel button:focus-visible {
   border: 1px solid rgba(28, 28, 28, 0.22);
   background: transparent;
   color: var(--ii-ink);
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 12px;
   letter-spacing: 0.12em;
   padding: 12px 14px;
@@ -458,7 +458,7 @@ body.page-india-intel button:focus-visible {
   gap: 12px;
   margin-top: clamp(40px, 6vw, 80px);
   padding-bottom: 16px;
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;

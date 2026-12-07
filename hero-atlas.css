@@ -1,0 +1,849 @@
+/* =========================================================
+   NBMC HOME — HERO + INDIA ATLAS (scoped to .hx)
+   ---------------------------------------------------------
+   One scroll-driven scene:
+     1. Centered headline over a faint, ghosted map of India
+     2. On scroll the headline lifts away, the map comes into
+        focus and the India-insights details arrive around it
+   The atlas itself (data, click, search, years, legend) is
+   still driven by home.js through the same element IDs.
+   hero-atlas.js only adds the choreography + state highlight.
+
+   Modes (class set by hero-atlas.js on .hx)
+     (none)        no JS / reduced motion → everything stacked,
+                   fully visible, no scroll effects
+     .hx--sticky   desktop: pinned stage, details around the map
+     .hx--flow     tablet + mobile: map scene first, details
+                   stacked below it
+========================================================= */
+
+.page-home .hx {
+    --hx-hdr: 82px;
+    --hx-ink: #292929;
+    --hx-red: #E43636;
+    --hx-bg: #FAF9F5;
+    --hx-line: rgba(9, 9, 9, .12);
+    /* One knob for the map's colour mood: muted, warm, on-theme */
+    --hx-map-filter: saturate(.48) sepia(.2) contrast(.93) brightness(1.03);
+
+    position: relative;
+    background: var(--hx-bg);
+    color: var(--black);
+    isolation: isolate;
+}
+
+/* Hold the entrance animation until the intro hands over */
+html.intro-active .hx,
+html.intro-active .hx * {
+    animation-play-state: paused !important;
+}
+
+/* ---------------------------------------------------------
+   STATIC BASE (no JS / reduced motion): simple readable stack
+--------------------------------------------------------- */
+
+.page-home .hx-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(28px, 5vw, 44px);
+    padding: clamp(40px, 8vw, 72px) clamp(18px, 5vw, 40px) clamp(56px, 10vw, 96px);
+}
+
+.page-home .hx-stage>* {
+    width: 100%;
+    max-width: 820px;
+}
+
+.page-home .hx-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .75;
+    background-image:
+        linear-gradient(rgba(9, 9, 9, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(9, 9, 9, .045) 1px, transparent 1px);
+    background-size: 54px 54px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 0%, transparent 80%);
+    mask-image: radial-gradient(ellipse at 50% 42%, #000 0%, transparent 80%);
+}
+
+.page-home .hx-center {
+    order: 1;
+    max-width: none;
+}
+
+.page-home .hx-left {
+    order: 2;
+}
+
+.page-home .hx-foot {
+    order: 3;
+}
+
+.page-home .hx-right {
+    order: 4;
+}
+
+/* ---------------------------------------------------------
+   HEADLINE BLOCK (redesigned, centered)
+--------------------------------------------------------- */
+
+.page-home .hx-intro {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 0 28px;
+}
+
+/* soft cream scrim keeps the words crisp over the ghosted map */
+.page-home .hx-intro::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(120%, 980px);
+    height: 78%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(250, 249, 245, .82), rgba(250, 249, 245, .55) 55%, transparent 100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.page-home .hx-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 clamp(18px, 3vh, 30px);
+    padding: 8px 16px 8px 12px;
+    border: 1px solid var(--hx-line);
+    border-radius: 999px;
+    background: rgba(255, 253, 247, .72);
+    font-family: "DM Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    color: #3d3a34;
+}
+
+.page-home .hx-eyebrow .eyebrow-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--hx-red);
+}
+
+.page-home .hx-eyebrow .eyebrow-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--hx-red);
+    animation: hx-pulse 2.4s ease-out infinite;
+}
+
+@keyframes hx-pulse {
+    0% {
+        transform: scale(1);
+        opacity: .55;
+    }
+
+    80%,
+    100% {
+        transform: scale(3.2);
+        opacity: 0;
+    }
+}
+
+.page-home .hx-title {
+    margin: 0;
+    font-size: clamp(56px, min(13.5vw, 16.5vh), 150px);
+    font-size: clamp(56px, min(13.5vw, 16.5svh), 150px);
+    line-height: .86;
+    color: var(--hx-ink);
+    text-align: center;
+}
+
+.page-home .hx-line {
+    display: block;
+    overflow: hidden;
+    padding: 0 .06em .16em;
+    margin-bottom: -.08em;
+}
+
+.page-home .hx-word {
+    position: relative;
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(115%);
+    animation: hx-word-in 1.05s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.page-home .hx-line:nth-child(1) .hx-word {
+    color: var(--hx-ink);
+    animation-delay: .15s;
+}
+
+.page-home .hx-line:nth-child(2) .hx-word {
+    color: var(--hx-red);
+    animation-delay: .35s;
+}
+
+.page-home .hx-line:nth-child(3) .hx-word {
+    color: var(--hx-ink);
+    animation-delay: .55s;
+}
+
+/* underline under the last word, drawn after the words land */
+.page-home .hx-line:last-child .hx-word::after {
+    content: "";
+    position: absolute;
+    left: .04em;
+    right: .1em;
+    bottom: -.05em;
+    height: .035em;
+    z-index: -1;
+    background: currentColor;
+    opacity: .9;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    animation: hx-underline 1s 1.35s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+@keyframes hx-word-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hx-underline {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.page-home .hx-copy {
+    max-width: 44ch;
+    margin: clamp(18px, 3.2vh, 32px) 0 0;
+    font-size: clamp(14px, 1.15vw, 16px);
+    line-height: 1.7;
+    color: #45423b;
+}
+
+.page-home .hx-cue {
+    margin-top: clamp(16px, 3vh, 28px);
+    pointer-events: auto;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: rgba(255, 253, 247, .7);
+}
+
+.page-home .hx-cue::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--hx-red);
+    transform: scale(0);
+    transition: transform .45s cubic-bezier(.16, 1, .3, 1);
+    z-index: -1;
+}
+
+.page-home .hx-cue:hover {
+    background: transparent;
+    border-color: var(--hx-red);
+    color: #fff;
+    transform: none;
+}
+
+.page-home .hx-cue:hover::before {
+    transform: scale(1);
+}
+
+.page-home .hx-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(100%, 760px);
+    margin-top: clamp(28px, 5vh, 52px);
+    padding-top: 14px;
+    border-top: 1px solid rgba(0, 0, 0, .22);
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: .12em;
+}
+
+.page-home .hx-side {
+    display: none;
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: .12em;
+}
+
+.page-home .hx-side span {
+    color: var(--hx-red);
+    padding: 8px 0;
+}
+
+.page-home .hx-anchor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   ATLAS PIECES (same classes home.js writes into)
+--------------------------------------------------------- */
+
+.page-home .hx-head .section-kicker {
+    margin-bottom: 14px;
+}
+
+.page-home .hx .nbmc-atlas-title {
+    margin: 0 0 14px;
+    max-width: 16ch;
+    font-size: clamp(2rem, 3.2vw, 3.1rem);
+    line-height: .98;
+}
+
+.page-home .hx .nbmc-atlas-intro {
+    margin: 0;
+    max-width: 38ch;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.page-home .hx .nbmc-atlas-years {
+    margin-top: 22px;
+    background: rgba(9, 9, 9, .06);
+}
+
+.page-home .hx .nbmc-atlas-year-btn.is-active,
+.page-home .hx .nbmc-atlas-year-btn[aria-pressed="true"] {
+    background: var(--black);
+    color: var(--cream, #F6EFD2);
+}
+
+.page-home .hx .nbmc-atlas-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 22px 0 0;
+    border-top: 1px solid var(--hx-line);
+}
+
+.page-home .hx .nbmc-atlas-kpi {
+    padding: 14px 10px 14px 0;
+    border-bottom: 1px solid var(--hx-line);
+}
+
+.page-home .hx .nbmc-atlas-kpi:nth-child(even) {
+    padding-left: 14px;
+    border-left: 1px solid var(--hx-line);
+}
+
+.page-home .hx .nbmc-atlas-kpi b {
+    font-size: clamp(1.35rem, 2vw, 1.9rem);
+}
+
+.page-home .hx .nbmc-atlas-kpi span {
+    display: block;
+    margin-top: 3px;
+    font-size: 9px;
+}
+
+/* Map: muted, warm palette on the cream theme */
+.page-home .hx .nbmc-atlas-mapcol {
+    width: 100%;
+}
+
+.page-home .hx .nbmc-atlas-mapcard {
+    width: min(100%, 560px);
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.page-home .hx .nbmc-atlas-svg {
+    filter: var(--hx-map-filter);
+}
+
+.page-home .hx .nbmc-atlas-svg path.nbmc-atlas-st {
+    stroke: var(--hx-bg);
+    stroke-width: 1.1;
+    paint-order: stroke;
+    transition: opacity .2s ease, stroke .2s ease, stroke-width .2s ease;
+}
+
+.page-home .hx .nbmc-atlas-svg path.nbmc-atlas-st:hover,
+.page-home .hx .nbmc-atlas-svg path.nbmc-atlas-st:focus-visible {
+    filter: none;
+    stroke: var(--hx-ink);
+    stroke-width: 2;
+}
+
+.page-home .hx .nbmc-atlas-svg.has-selection path.nbmc-atlas-st:not(.is-selected) {
+    opacity: .5;
+}
+
+.page-home .hx .nbmc-atlas-svg.has-selection path.nbmc-atlas-st.is-dim:not(.is-selected) {
+    opacity: .18;
+}
+
+.page-home .hx .nbmc-atlas-svg path.nbmc-atlas-st.is-selected {
+    stroke: var(--hx-red);
+    stroke-width: 2.8;
+    opacity: 1;
+    filter: drop-shadow(0 6px 12px rgba(228, 54, 54, .35));
+}
+
+.page-home .hx .nbmc-atlas-tip {
+    border-radius: 8px;
+}
+
+.page-home .hx .nbmc-atlas-panel {
+    min-height: 0;
+    border-radius: 18px;
+    background: rgba(255, 253, 247, .9);
+    border-color: var(--hx-line);
+    box-shadow: 0 24px 70px rgba(9, 9, 9, .06);
+}
+
+.page-home .hx .nbmc-atlas-panel-title {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+}
+
+.page-home .hx .nbmc-atlas-rows {
+    max-height: min(46vh, 380px);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.page-home .hx-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.page-home .hx .nbmc-atlas-natbar {
+    width: min(100%, 640px);
+    margin: 0;
+}
+
+.page-home .hx .nbmc-atlas-legend {
+    justify-content: center;
+    margin: 0;
+}
+
+.page-home .hx .nbmc-atlas-chip {
+    background: rgba(255, 253, 247, .85);
+}
+
+.page-home .hx .nbmc-atlas-geo-note {
+    margin: 4px 0 0;
+    max-width: 112ch;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   ANIMATED MODES (class .hx--anim added by hero-atlas.js)
+--------------------------------------------------------- */
+
+.page-home .hx--anim .hx-center {
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.page-home .hx--anim .hx-intro {
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    padding: 24px clamp(16px, 5vw, 48px) 64px;
+    pointer-events: none;
+    opacity: calc(1 - var(--hx-t, 0));
+    transform: translate3d(0, calc(var(--hx-t, 0) * -46px), 0) scale(calc(1 - var(--hx-t, 0) * .05));
+    will-change: transform, opacity;
+}
+
+.page-home .hx--anim .hx-intro.is-gone {
+    visibility: hidden;
+}
+
+.page-home .hx--anim .hx-meta {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    margin: 0;
+    width: min(88%, 760px);
+    transform: translateX(-50%);
+}
+
+.page-home .hx--anim .hx-mapcol {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+}
+
+.page-home .hx--anim .nbmc-atlas-mapcard {
+    width: min(100%, 560px);
+}
+
+.page-home .hx--anim .nbmc-atlas-svg {
+    opacity: calc(.16 + var(--hx-m, 0) * .84);
+    transform: scale(calc(.84 + var(--hx-m, 0) * .16));
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+}
+
+.page-home .hx--anim:not(.is-live) .hx-mapcol {
+    pointer-events: none;
+}
+
+/* states settle in one by one when the map comes into focus */
+@keyframes hx-state-in {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+    }
+}
+
+.page-home .hx--anim.is-live .nbmc-atlas-svg path.nbmc-atlas-st {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hx-state-in .55s cubic-bezier(.16, 1, .3, 1) backwards;
+}
+
+.page-home .hx--anim.is-live .nbmc-atlas-svg path:nth-child(6n+2) {
+    animation-delay: .06s;
+}
+
+.page-home .hx--anim.is-live .nbmc-atlas-svg path:nth-child(6n+3) {
+    animation-delay: .12s;
+}
+
+.page-home .hx--anim.is-live .nbmc-atlas-svg path:nth-child(6n+4) {
+    animation-delay: .18s;
+}
+
+.page-home .hx--anim.is-live .nbmc-atlas-svg path:nth-child(6n+5) {
+    animation-delay: .24s;
+}
+
+.page-home .hx--anim.is-live .nbmc-atlas-svg path:nth-child(6n) {
+    animation-delay: .30s;
+}
+
+/* ---------------------------------------------------------
+   DESKTOP — pinned stage, details around the map
+--------------------------------------------------------- */
+
+.page-home .hx.hx--sticky {
+    height: 290vh;
+    height: 290svh;
+}
+
+.page-home .hx--sticky .hx-stage {
+    position: sticky;
+    top: var(--hx-hdr);
+    height: calc(100vh - var(--hx-hdr));
+    height: calc(100svh - var(--hx-hdr));
+    display: grid;
+    grid-template-columns: minmax(250px, 310px) minmax(0, 1fr) minmax(280px, 350px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "left center right"
+        "foot foot foot";
+    align-items: stretch;
+    gap: 0 clamp(20px, 3vw, 56px);
+    padding: 18px max(24px, 6.2vw) 12px;
+    overflow: hidden;
+}
+
+.page-home .hx--sticky .hx-stage>* {
+    max-width: none;
+    width: auto;
+}
+
+.page-home .hx--sticky .hx-grid {
+    -webkit-mask-image: radial-gradient(ellipse at 50% 46%, #000 0%, transparent 82%);
+    mask-image: radial-gradient(ellipse at 50% 46%, #000 0%, transparent 82%);
+}
+
+.page-home .hx--sticky .hx-left {
+    grid-area: left;
+    align-self: center;
+}
+
+.page-home .hx--sticky .hx-center {
+    grid-area: center;
+    position: static;
+    display: block;
+    min-height: 0;
+    order: 0;
+}
+
+.page-home .hx--sticky .hx-mapcol {
+    height: 100%;
+}
+
+.page-home .hx--sticky .nbmc-atlas-mapcard {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 1000 / 1115;
+}
+
+.page-home .hx--sticky .nbmc-atlas-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.page-home .hx--sticky .hx-right {
+    grid-area: right;
+    align-self: center;
+    min-height: 0;
+    max-height: 100%;
+    display: flex;
+}
+
+.page-home .hx--sticky .hx-right .nbmc-atlas-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    max-height: 100%;
+}
+
+.page-home .hx--sticky .hx-right .nbmc-atlas-rows {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+}
+
+.page-home .hx--sticky .hx-foot {
+    grid-area: foot;
+    padding-top: 10px;
+}
+
+.page-home .hx--sticky .hx-left,
+.page-home .hx--sticky .hx-right,
+.page-home .hx--sticky .hx-foot {
+    will-change: transform, opacity;
+}
+
+.page-home .hx--sticky .hx-left {
+    opacity: var(--hx-d, 0);
+    transform: translate3d(calc((1 - var(--hx-d, 0)) * -44px), 0, 0);
+}
+
+.page-home .hx--sticky .hx-right {
+    opacity: var(--hx-d, 0);
+    transform: translate3d(calc((1 - var(--hx-d, 0)) * 44px), 0, 0);
+}
+
+.page-home .hx--sticky .hx-foot {
+    opacity: var(--hx-d, 0);
+    transform: translate3d(0, calc((1 - var(--hx-d, 0)) * 26px), 0);
+}
+
+.page-home .hx--sticky:not(.is-details) .hx-left,
+.page-home .hx--sticky:not(.is-details) .hx-right,
+.page-home .hx--sticky:not(.is-details) .hx-foot {
+    pointer-events: none;
+}
+
+.page-home .hx--sticky .hx-side {
+    display: block;
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%);
+}
+
+/* the section anchor lands where the map is fully revealed */
+.page-home .hx--sticky .hx-anchor {
+    top: 62%;
+}
+
+/* ---------------------------------------------------------
+   TABLET + MOBILE — map scene first, details stacked below
+--------------------------------------------------------- */
+
+/* The scene (headline + map) is pinned for a short stretch so the map
+   can come into focus on screen, then released: details follow below. */
+.page-home .hx--flow .hx-center {
+    display: grid;
+    min-height: 0;
+    height: calc(100vh - var(--hx-hdr));
+    height: calc((100svh - var(--hx-hdr)) * 1.85);
+    place-items: stretch;
+}
+
+.page-home .hx--flow .hx-intro,
+.page-home .hx--flow .hx-mapcol {
+    grid-area: 1 / 1;
+    align-self: start;
+    position: sticky;
+    inset: auto;
+    top: var(--hx-hdr);
+    height: calc(100vh - var(--hx-hdr));
+    height: calc(100svh - var(--hx-hdr));
+}
+
+.page-home .hx--flow .hx-intro {
+    box-sizing: border-box;
+}
+
+.page-home .hx--flow .nbmc-atlas-mapcard {
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 1000 / 1115;
+    height: min(100%, calc(min(100vw, 480px) * 1.115));
+}
+
+.page-home .hx--flow .nbmc-atlas-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.page-home .hx--flow .hx-anchor {
+    top: calc((100vh - var(--hx-hdr)) * 1.4);
+    top: calc((100svh - var(--hx-hdr)) * 1.4);
+}
+
+.page-home .hx--flow .hx-stage {
+    padding-bottom: clamp(48px, 9vw, 88px);
+}
+
+@media (min-width: 651px) and (max-width: 1099px) {
+    .page-home .hx .nbmc-atlas-kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .page-home .hx .nbmc-atlas-kpi:nth-child(even) {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .page-home .hx .nbmc-atlas-kpi+.nbmc-atlas-kpi {
+        padding-left: 14px;
+        border-left: 1px solid var(--hx-line);
+    }
+
+    .page-home .hx .nbmc-atlas-title {
+        max-width: 22ch;
+    }
+
+    .page-home .hx .nbmc-atlas-intro {
+        max-width: 56ch;
+    }
+}
+
+@media (max-width: 650px) {
+    .page-home .hx-title {
+        font-size: clamp(54px, 18vw, 110px);
+    }
+
+    .page-home .hx-eyebrow {
+        font-size: 9.5px;
+        letter-spacing: .13em;
+        padding: 7px 13px 7px 10px;
+    }
+
+    .page-home .hx-copy {
+        font-size: 14.5px;
+        max-width: 32ch;
+    }
+
+    .page-home .hx--anim .hx-meta {
+        bottom: 12px;
+        font-size: 8px;
+        gap: 10px;
+    }
+
+    .page-home .hx--anim .hx-meta span:last-child {
+        display: none;
+    }
+
+    .page-home .hx--anim .hx-meta {
+        justify-content: center;
+    }
+
+    .page-home .hx .nbmc-atlas-title {
+        font-size: clamp(2rem, 9.5vw, 2.6rem);
+        max-width: 14ch;
+    }
+
+    .page-home .hx .nbmc-atlas-intro {
+        font-size: 14px;
+    }
+
+    .page-home .hx .nbmc-atlas-years {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .page-home .hx .nbmc-atlas-year-btn {
+        flex: 1;
+        min-height: 40px;
+    }
+
+    .page-home .hx .nbmc-atlas-kpi b {
+        font-size: 1.5rem;
+    }
+
+    .page-home .hx .nbmc-atlas-rows {
+        max-height: 340px;
+    }
+
+    .page-home .hx .nbmc-atlas-legend {
+        gap: 6px;
+    }
+
+    .page-home .hx .nbmc-atlas-geo-note {
+        text-align: left;
+    }
+}
+
+/* ---------------------------------------------------------
+   REDUCED MOTION — plain, fully visible stack
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .page-home .hx-word,
+    .page-home .hx-line:last-child .hx-word::after {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .page-home .hx-line:last-child .hx-word::after {
+        transform: scaleX(1);
+    }
+
+    .page-home .hx-eyebrow .eyebrow-dot::after {
+        animation: none;
+    }
+}

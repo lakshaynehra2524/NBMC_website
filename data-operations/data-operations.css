@@ -1,0 +1,65 @@
+/* Data operations page ? scoped styles (details to be added later) */
+
+.page-capability .capability-hero {
+  padding-top: calc(var(--header-h, 88px) + clamp(48px, 7vw, 96px));
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+
+.page-capability .capability-hero-inner {
+  max-width: 980px;
+}
+
+.page-capability .capability-hero .eyebrow {
+  margin-bottom: 20px;
+}
+
+.page-capability .capability-hero h1 {
+  margin: 0 0 20px;
+  max-width: 12ch;
+  line-height: 0.98;
+}
+
+.page-capability .capability-lead {
+  max-width: 38ch;
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.55;
+  color: #4f4a42;
+  margin: 0;
+}
+
+.page-capability .capability-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--black, #171717);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.28);
+  padding-bottom: 4px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.page-capability .capability-back:hover {
+  color: var(--red, #E50909);
+  border-color: var(--red, #E50909);
+}
+
+.page-capability .capability-body {
+  padding-top: 0;
+  padding-bottom: clamp(72px, 9vw, 120px);
+}
+
+.page-capability .capability-body-inner {
+  max-width: 980px;
+  border-top: 1px solid rgba(23, 23, 23, 0.14);
+  padding-top: 32px;
+}
+
+.page-capability .capability-placeholder {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #6a655d;
+}

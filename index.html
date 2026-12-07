@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Host+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet">
 
   <!-- Existing website stylesheet -->
@@ -24,8 +24,8 @@
 
   <!-- Homepage-only upgrade layer (scoped to body.page-home) -->
   <link rel="stylesheet" href="home.css">
-  <!-- Ballotix cinematic section (scoped to .bx) -->
-  <link rel="stylesheet" href="ballotix.css">
+  <!-- Ballotix teaser section (scoped to .bxt) — full experience lives on ballotix.html -->
+  <link rel="stylesheet" href="ballotix-teaser.css">
 
   <!-- Entrance intro -->
   <link rel="stylesheet" href="intro.css">
@@ -52,6 +52,61 @@
       }
     })();
   </script>
+
+  <!-- Mobile refinement: Ballotix teaser typography (this page only) -->
+  <style>
+    /* On phones the site-wide h2 rules were hitting .bxt-title: home.css turns
+       every .page-home h2 into 37-54px, and style.css forces -0.075em / 600
+       with !important. That turned the small blue caption into a squashed
+       four-line headline. Restore the teaser's own scale and rebalance the
+       mobile rhythm (logo, labels, spacing, tap target). */
+    @media (max-width: 650px) {
+      .page-home .bxt {
+        padding: clamp(84px, 20vw, 120px) 6vw;
+      }
+
+      .page-home .bxt .bxt-inner-wrap {
+        width: 100%;
+        gap: 0;
+      }
+
+      .page-home .bxt .bxt-line {
+        margin: 14px 0 0;
+        font-size: 22px;
+        line-height: 1.25;
+        letter-spacing: -.03em;
+      }
+
+      .page-home .bxt .bxt-logo {
+        width: min(76vw, 300px);
+        margin: 22px 0 0;
+      }
+
+      .page-home .bxt .bxt-tag {
+        margin-top: 14px;
+        font-size: 10px;
+        letter-spacing: .18em;
+        color: #6b6457;
+      }
+
+      .page-home .bxt .bxt-title {
+        max-width: 26ch;
+        margin: 12px 0 0;
+        font-size: 15px;
+        font-weight: 500 !important;
+        line-height: 1.45;
+        letter-spacing: .015em !important;
+        text-wrap: balance;
+      }
+
+      .page-home .bxt .bxt-btn {
+        margin-top: 24px;
+        min-height: 50px;
+        padding: 15px 28px;
+        font-size: 15px;
+      }
+    }
+  </style>
 
 </head>
 
@@ -735,160 +790,33 @@
 
     <!-- ==========================================================
      BALLOTIX — FOUR CAPABILITIES. ONE CONNECTED INTELLIGENCE.
-     Cinematic scroll stage (styles: ballotix.css, motion: ballotix.js).
+     Teaser only — the cinematic experience is on ballotix.html.
      Without JS or with reduced motion this renders as a static,
      fully readable presentation.
 =========================================================== -->
 
-    <section class="bx" id="ballotix" data-locator="04 — Ballotix" aria-labelledby="bxFinalTitle">
-
-      <div class="bx-track">
-
-        <div class="bx-stage">
-
-          <!-- Keys out the logo PNG white background on glass (asset unchanged) -->
-          <svg class="bx-defs" width="0" height="0" aria-hidden="true" focusable="false">
-            <filter id="bxLogoKey" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
-              <feColorMatrix in="SourceGraphic" type="matrix"
-                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1.25 -1.25 -1.25 0 3.75" result="key" />
-              <feComposite in="key" in2="SourceGraphic" operator="in" />
-            </filter>
-          </svg>
-
-          <!-- Atmosphere: soft light fields (red / yellow / blue) -->
-          <div class="bx-ambient" aria-hidden="true">
-            <span class="bx-light bx-light--red"></span>
-            <span class="bx-light bx-light--yellow"></span>
-            <span class="bx-light bx-light--blue"></span>
-          </div>
-
-          <div class="bx-world">
-
-            <!-- Orbital system: rings + the four capability chips -->
-            <div class="bx-orbit">
-              <svg class="bx-rings" viewBox="-100 -100 200 200" aria-hidden="true">
-                <circle class="bx-ring bx-ring--outer" r="96" />
-                <circle class="bx-ring bx-ring--dash" r="80" />
-                <circle class="bx-ring bx-ring--inner" r="64" />
-                <g class="bx-ring-ticks"></g>
-                <circle class="bx-ring-runner" r="1.6" cx="0" cy="-96" />
-              </svg>
-
-              <button class="bx-chip" type="button" data-bx-goto="0">
-                <span class="bx-chip-num">01</span>
-                <span class="bx-chip-name">Elections</span>
-                <span class="bx-chip-cap">Electoral intelligence</span>
-              </button>
-              <button class="bx-chip" type="button" data-bx-goto="2">
-                <span class="bx-chip-num">03</span>
-                <span class="bx-chip-name">Governance</span>
-                <span class="bx-chip-cap">Public systems</span>
-              </button>
-              <button class="bx-chip" type="button" data-bx-goto="3">
-                <span class="bx-chip-num">04</span>
-                <span class="bx-chip-name">Outreach</span>
-                <span class="bx-chip-cap">Connected engagement</span>
-              </button>
-              <button class="bx-chip" type="button" data-bx-goto="1">
-                <span class="bx-chip-num">02</span>
-                <span class="bx-chip-name">Sentiment</span>
-                <span class="bx-chip-cap">Public perspectives</span>
-              </button>
-            </div>
-
-            <!-- Capability visualisations (built by ballotix.js) -->
-            <div class="bx-vizzes" aria-hidden="true">
-              <div class="bx-viz" data-viz="0"><span class="bx-pane"></span><svg></svg></div>
-              <div class="bx-viz" data-viz="1"><span class="bx-pane"></span><svg></svg></div>
-              <div class="bx-viz" data-viz="2"><span class="bx-pane"></span><svg></svg></div>
-              <div class="bx-viz" data-viz="3"><span class="bx-pane"></span><svg></svg></div>
-            </div>
-
-            <!-- Four-way integration streams (built by ballotix.js) -->
-            <svg class="bx-streams" aria-hidden="true"></svg>
-
-          </div>
-
-          <!-- Intro line -->
-          <div class="bx-intro">
-            <span class="bx-mono bx-kicker">FROM BALLOT TO BEYOND</span>
-            <p class="bx-intro-line">Four capabilities.<br>One connected intelligence.</p>
-          </div>
-
-          <!-- Capability copy -->
-          <div class="bx-copies">
-            <article class="bx-copy" data-copy="0">
-              <span class="bx-mono bx-copy-label">01 / ELECTIONS</span>
-              <h3 class="bx-copy-title"><span>Elections</span></h3>
-              <p class="bx-copy-desc">Electoral intelligence.</p>
-              <p class="bx-copy-context">Understanding electoral landscapes through structured data, analysis and
-                intelligence.</p>
-            </article>
-            <article class="bx-copy" data-copy="1">
-              <span class="bx-mono bx-copy-label">02 / SENTIMENT</span>
-              <h3 class="bx-copy-title"><span>Sentiment</span></h3>
-              <p class="bx-copy-desc">Public perspectives.</p>
-              <p class="bx-copy-context">Understanding public sentiment and the perspectives shaping the landscape.</p>
-            </article>
-            <article class="bx-copy" data-copy="2">
-              <span class="bx-mono bx-copy-label">03 / GOVERNANCE</span>
-              <h3 class="bx-copy-title"><span>Governance</span></h3>
-              <p class="bx-copy-desc">Public systems.</p>
-              <p class="bx-copy-context">Connecting institutional understanding with the wider systems shaping
-                governance.</p>
-            </article>
-            <article class="bx-copy" data-copy="3">
-              <span class="bx-mono bx-copy-label">04 / OUTREACH</span>
-              <h3 class="bx-copy-title"><span>Outreach</span></h3>
-              <p class="bx-copy-desc">Connected engagement.</p>
-              <p class="bx-copy-context">Bringing insights and communication together through connected outreach.</p>
-            </article>
-          </div>
-
-          <!-- Final presentation surface -->
-          <div class="bx-final">
-            <div class="bx-final-glass">
-              <svg class="bx-final-edge" aria-hidden="true" preserveAspectRatio="none">
-                <rect class="bx-final-edge-rect" pathLength="1" />
-              </svg>
-            </div>
-            <div class="bx-final-copy">
-              <h2 class="bx-final-title" id="bxFinalTitle">One connected intelligence.</h2>
-              <p class="bx-final-line">Elections. Sentiment. Governance. Outreach.</p>
-            </div>
-          </div>
-
-          <!-- The protagonist: the original Ballotix logo -->
-          <div class="bx-logo">
-            <span class="bx-logo-plate" aria-hidden="true"></span>
-            <span class="bx-logo-pulse" aria-hidden="true"></span>
-            <span class="bx-logo-art">
-              <img class="bx-logo-img bx-logo-sym" src="assets/ballotix-logo.png" alt="" aria-hidden="true"
-                decoding="async">
-              <img class="bx-logo-img bx-logo-word" src="assets/ballotix-logo.png" alt="Ballotix" decoding="async">
-            </span>
-            <span class="bx-mono bx-logo-label">CONNECTED INTELLIGENCE</span>
-            <span class="bx-logo-core" aria-hidden="true"></span>
-          </div>
-
-          <!-- HUD -->
-          <div class="bx-hud" aria-hidden="true">
-            <span class="bx-mono bx-hud-count"><b class="bx-hud-num">00</b> / 04 <i
-                class="bx-hud-name">BALLOTIX</i></span>
-            <div class="bx-hud-rail">
-              <span class="bx-hud-tick" data-tick="0"></span>
-              <span class="bx-hud-tick" data-tick="1"></span>
-              <span class="bx-hud-tick" data-tick="2"></span>
-              <span class="bx-hud-tick" data-tick="3"></span>
-              <span class="bx-hud-tick bx-hud-tick--one" data-tick="4"></span>
-            </div>
-            <span class="bx-mono bx-hud-hint">SCROLL TO EXPLORE ↓</span>
-          </div>
-
-        </div>
-
+    <section class="bxt" id="ballotix" data-locator="04 — Ballotix" aria-labelledby="bxtTitle">
+      <div class="bxt-bg" aria-hidden="true">
+        <span class="bxt-glow"></span>
+        <svg class="bxt-rings" viewBox="0 0 800 800">
+          <circle class="bxt-inner" cx="400" cy="400" r="195" />
+          <g class="bxt-spin bxt-rev"><circle class="bxt-dash" cx="400" cy="400" r="270" /></g>
+          <g class="bxt-spin"><circle class="bxt-outer" cx="400" cy="400" r="300" /><circle class="bxt-ticks" cx="400" cy="400" r="300" /></g>
+          <g class="bxt-spin bxt-fast"><circle class="bxt-runner" cx="700" cy="400" r="5" /></g>
+          <circle class="bxt-node" cx="400" cy="100" r="6" />
+          <circle class="bxt-node bxt-n2" cx="100" cy="400" r="6" />
+          <circle class="bxt-node bxt-n3" cx="700" cy="400" r="6" />
+          <circle class="bxt-node bxt-n4" cx="400" cy="700" r="6" />
+        </svg>
       </div>
-
+      <div class="bxt-inner-wrap">
+        <span class="bxt-mono bxt-kicker">FROM BALLOT TO BEYOND</span>
+        <p class="bxt-line">Four capabilities.<br>One connected intelligence.</p>
+        <img class="bxt-logo" src="assets/ballotix-logo.png" alt="Ballotix" width="1255" height="270" decoding="async">
+        <span class="bxt-mono bxt-tag">CONNECTED INTELLIGENCE</span>
+        <h2 class="bxt-title" id="bxtTitle">Elections. Sentiment. Governance. Outreach.</h2>
+        <a class="bxt-btn" href="ballotix.html" data-magnetic="0.25">Explore Ballotix <span>→</span></a>
+      </div>
     </section>
 
 
@@ -1114,8 +1042,6 @@
        timeline, card spotlight, magnetic buttons, locator) -->
   <script src="home.js"></script>
 
-  <!-- Ballotix cinematic scroll stage -->
-  <script src="ballotix.js"></script>
 
 </body>
 

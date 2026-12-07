@@ -124,7 +124,7 @@ html.intro-active .hx * {
     border: 1px solid var(--hx-line);
     border-radius: 999px;
     background: rgba(255, 253, 247, .72);
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 10.5px;
     letter-spacing: .16em;
     color: #3d3a34;
@@ -275,14 +275,14 @@ html.intro-active .hx * {
     margin-top: clamp(28px, 5vh, 52px);
     padding-top: 14px;
     border-top: 1px solid rgba(0, 0, 0, .22);
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 9px;
     letter-spacing: .12em;
 }
 
 .page-home .hx-side {
     display: none;
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 9px;
     letter-spacing: .12em;
 }

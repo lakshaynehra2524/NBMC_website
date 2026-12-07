@@ -213,7 +213,7 @@ body.page-home {
 }
 .page-home .nbmc-atlas-title {
   margin: 16px 0 16px;
-  font-family: "Instrument Serif", serif;
+  font-family: 'Host Grotesk', serif;
   font-weight: 400;
   font-size: clamp(2.2rem, 4.5vw, 4.2rem);
   line-height: 0.98;
@@ -222,7 +222,7 @@ body.page-home {
   max-width: 18ch;
 }
 .page-home .nbmc-atlas-intro {
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.65;
   color: var(--muted);
@@ -230,7 +230,7 @@ body.page-home {
   margin: 0 0 12px;
 }
 .page-home .nbmc-atlas-geo-note {
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 10px;
   line-height: 1.75;
   letter-spacing: 0.03em;
@@ -249,7 +249,7 @@ body.page-home {
   border: 0; background: transparent;
   padding: 8px 14px;
   border-radius: 999px;
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -267,7 +267,7 @@ body.page-home {
   margin-bottom: clamp(20px, 2.5vw, 32px);
 }
 .page-home .nbmc-atlas-kpi b {
-  font-family: "Manrope", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: clamp(1.5rem, 2.8vw, 2.4rem);
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -276,7 +276,7 @@ body.page-home {
   line-height: 1.1;
 }
 .page-home .nbmc-atlas-kpi span {
-  font-family: "DM Mono", monospace;
+  font-family: 'Host Grotesk', monospace;
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -318,7 +318,7 @@ body.page-home {
   pointer-events: none;
   background: var(--black);
   color: var(--cream, #F6EFD2);
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: 12px;
   line-height: 1.45;
   padding: 10px 12px;
@@ -327,7 +327,7 @@ body.page-home {
   max-width: min(260px, 80vw);
   z-index: 10;
 }
-.page-home .nbmc-atlas-tip b { font-family: "Manrope", sans-serif; font-size: 13px; }
+.page-home .nbmc-atlas-tip b { font-family: 'Host Grotesk', sans-serif; font-size: 13px; }
 .page-home .nbmc-atlas-tip .nbmc-tip-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 .page-home .nbmc-atlas-natbar {
   display: flex; height: 10px; border-radius: 999px; overflow: hidden;
@@ -342,7 +342,7 @@ body.page-home {
   border: 1px solid rgba(9,9,9,0.12);
   border-radius: 999px;
   padding: 4px 10px;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: 11px;
   background: var(--white);
   cursor: pointer;
@@ -358,14 +358,14 @@ body.page-home {
   min-height: 320px;
 }
 .page-home .nbmc-atlas-panel-title {
-  font-family: "Instrument Serif", serif;
+  font-family: 'Host Grotesk', serif;
   font-weight: 400;
   font-size: clamp(1.6rem, 2.5vw, 2.2rem);
   margin: 0 0 6px;
   color: var(--black);
 }
 .page-home .nbmc-atlas-panel-sub {
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: 13px;
   line-height: 1.5;
   color: var(--muted);
@@ -376,7 +376,7 @@ body.page-home {
   border: 1px solid rgba(9,9,9,0.15);
   border-radius: 10px;
   padding: 10px 12px;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: 13px;
   background: #fffdf7;
 }
@@ -388,7 +388,7 @@ body.page-home {
 .page-home .nbmc-atlas-rows li {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
   padding: 8px 0; border-bottom: 1px solid rgba(9,9,9,0.08);
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-size: 13px;
 }
 .page-home .nbmc-atlas-rows li:last-child { border-bottom: 0; }
@@ -404,25 +404,25 @@ body.page-home {
 .page-home .analytics-preview { background: var(--cream, #F6EFD2); }
 .page-home .analytics-preview-inner { max-width: 1400px; margin: 0 auto; }
 .page-home .analytics-preview-head { max-width: 720px; margin-bottom: clamp(32px, 4vw, 56px); }
-.page-home .analytics-preview-head h2 { margin: 16px 0 20px; font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 4.2rem); line-height: 0.98; letter-spacing: -0.03em; }
-.page-home .analytics-preview-intro { font-family: "DM Sans", sans-serif; font-size: 1.05rem; line-height: 1.65; color: var(--muted); margin: 0; }
+.page-home .analytics-preview-head h2 { margin: 16px 0 20px; font-family: 'Host Grotesk', serif; font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 4.2rem); line-height: 0.98; letter-spacing: -0.03em; }
+.page-home .analytics-preview-intro { font-family: 'Host Grotesk', sans-serif; font-size: 1.05rem; line-height: 1.65; color: var(--muted); margin: 0; }
 .page-home .analytics-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.5vw, 28px); margin-bottom: clamp(40px, 5vw, 64px); }
 .page-home .analytics-stat-card { position: relative; padding: clamp(20px, 2.5vw, 32px); background: rgba(255,253,247,0.7); border: 1px solid rgba(9,9,9,0.1); border-radius: 16px; overflow: hidden; }
-.page-home .analytics-stat-label { display: block; font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-.page-home .analytics-stat-value { display: block; font-family: "Manrope", sans-serif; font-size: clamp(2.4rem, 4vw, 3.8rem); font-weight: 800; letter-spacing: -0.04em; color: var(--black); line-height: 1; margin-bottom: 12px; }
-.page-home .analytics-stat-note { font-family: "DM Sans", sans-serif; font-size: 13px; line-height: 1.5; color: rgba(9,9,9,0.65); }
+.page-home .analytics-stat-label { display: block; font-family: 'Host Grotesk', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.page-home .analytics-stat-value { display: block; font-family: 'Host Grotesk', sans-serif; font-size: clamp(2.4rem, 4vw, 3.8rem); font-weight: 800; letter-spacing: -0.04em; color: var(--black); line-height: 1; margin-bottom: 12px; }
+.page-home .analytics-stat-note { font-family: 'Host Grotesk', sans-serif; font-size: 13px; line-height: 1.5; color: rgba(9,9,9,0.65); }
 .page-home .analytics-preview-chart { padding: clamp(24px, 3vw, 40px); background: var(--white); border: 1px solid rgba(9,9,9,0.1); border-radius: 20px; margin-bottom: clamp(28px, 4vw, 48px); }
-.page-home .analytics-chart-title { font-family: "Manrope", sans-serif; font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px; color: var(--black); }
+.page-home .analytics-chart-title { font-family: 'Host Grotesk', sans-serif; font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px; color: var(--black); }
 .page-home .analytics-bars { display: flex; flex-direction: column; gap: 14px; }
 .page-home .analytics-bar-row { display: grid; grid-template-columns: 72px 1fr 48px; align-items: center; gap: 16px; font-family: "DM Sans", sans-serif; font-size: 13px; }
 .page-home .analytics-bar-name { font-weight: 600; color: var(--black); }
 .page-home .analytics-bar-track { height: 10px; background: rgba(9,9,9,0.08); border-radius: 999px; overflow: hidden; }
 .page-home .analytics-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, #E43636, #b52d2d); border-radius: 999px; }
 .page-home .analytics-bar-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
-.page-home .analytics-chart-note { margin: 20px 0 0; font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: 0.04em; color: rgba(9,9,9,0.55); }
+.page-home .analytics-chart-note { margin: 20px 0 0; font-family: 'Host Grotesk', monospace; font-size: 11px; letter-spacing: 0.04em; color: rgba(9,9,9,0.55); }
 .page-home .analytics-preview-foot { max-width: 900px; }
-.page-home .analytics-source { font-family: "DM Mono", monospace; font-size: 10px; line-height: 1.8; letter-spacing: 0.03em; color: rgba(9,9,9,0.6); margin: 0 0 20px; }
-.page-home .analytics-cta-link { font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.page-home .analytics-source { font-family: 'Host Grotesk', monospace; font-size: 10px; line-height: 1.8; letter-spacing: 0.03em; color: rgba(9,9,9,0.6); margin: 0 0 20px; }
+.page-home .analytics-cta-link { font-family: 'Host Grotesk', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 
 @media (max-width: 900px) {
   .page-home .india-map-wrap { grid-template-columns: 1fr; }
@@ -558,7 +558,7 @@ body.page-home {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: "DM Mono", monospace !important;
+    font-family: 'Host Grotesk', monospace !important;
     font-size: 10px;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -593,7 +593,7 @@ body.page-home {
 
 .page-home .section-locator-label {
     display: inline-block;
-    font-family: "DM Mono", monospace !important;
+    font-family: 'Host Grotesk', monospace !important;
     transition: opacity .25s ease, transform .25s ease;
 }
 
@@ -1050,7 +1050,7 @@ body.page-home {
     overflow: hidden;
     margin: 0 auto 20px;
 
-    font-family: "Manrope", sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(25px, 5vw, 50px);
     font-weight: 600;
     line-height: 1.08;

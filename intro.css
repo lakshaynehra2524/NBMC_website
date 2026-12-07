@@ -158,7 +158,7 @@ html.intro-leaving .site-header .brand img {
     display: flex;
     align-items: center;
     gap: 14px;
-    font-family: "DM Mono", monospace !important;
+    font-family: 'Host Grotesk', monospace !important;
     font-size: 10px;
     letter-spacing: .22em;
     color: rgba(9, 9, 9, .55);
@@ -166,7 +166,7 @@ html.intro-leaving .site-header .brand img {
 }
 
 .nbmc-intro-caption span {
-    font-family: "DM Mono", monospace !important;
+    font-family: 'Host Grotesk', monospace !important;
 }
 
 .nbmc-intro-caption-sep {
@@ -184,7 +184,7 @@ html.intro-leaving .site-header .brand img {
     border: 0;
     background: none;
     color: rgba(9, 9, 9, .5);
-    font-family: "DM Mono", monospace !important;
+    font-family: 'Host Grotesk', monospace !important;
     font-size: 10px;
     letter-spacing: .18em;
     text-transform: uppercase;

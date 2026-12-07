@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="home.css">
   <!-- Ballotix teaser section (scoped to .bxt) — full experience lives on ballotix.html -->
   <link rel="stylesheet" href="ballotix/ballotix-teaser.css">
+  <!-- Hero + India atlas scene (scoped to .hx) -->
+  <link rel="stylesheet" href="hero-atlas.css">
 
   <!-- Entrance intro -->
   <link rel="stylesheet" href="intro.css">
@@ -455,44 +457,19 @@
   =========================================================== -->
     <div class="india-journey" id="globe-journey">
 
-      <section class="hero page-hero" id="analytics">
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            RESEARCH · DATA · TECHNOLOGY
-          </div>
-          <h1>
-            <span class="hero-line"><span class="hero-word">Data.</span></span>
-            <span class="hero-line"><span class="hero-word">Technology.</span></span>
-            <span class="hero-line"><span class="hero-word">Impact.</span></span>
-          </h1>
-          <div class="hero-bottom">
-            <p class="hero-copy">
-              We bring research, data and technology together to make
-              complex realities easier to understand — and meaningful
-              action easier to take.
-            </p>
-            <a class="round-link" href="#india-experience" aria-label="Explore India insights" data-magnetic="0.4">↓</a>
-          </div>
-          <div class="hero-meta">
-            <span>INDEPENDENT THINKING. INFORMED ACTION.</span>
-            <span>01 / 03</span>
-          </div>
-        </div>
-        <div class="hero-side-label">
-          NBMC ANALYTICS <span>—</span> BUILT ON EVIDENCE
-        </div>
-      </section>
+      <section class="hx" id="analytics" aria-labelledby="hx-title">
+        <!-- Anchor target for the "Explore India insights" arrow; also feeds the section locator -->
+        <span class="hx-anchor" id="india-experience" data-locator="01 — India insights" aria-hidden="true"></span>
 
-      <section class="india-map-section section-pad" id="india-experience" data-locator="01 — India insights" aria-labelledby="india-map-heading">
-        <div class="nbmc-atlas-wrap motion-reveal">
-          <div class="nbmc-atlas-head">
-            <div>
+        <div class="hx-stage">
+          <div class="hx-grid" aria-hidden="true"></div>
+
+          <!-- Left: India insights heading, years, KPIs -->
+          <div class="hx-left">
+            <div class="hx-head">
               <div class="section-kicker"><span>01</span> / INDIA INSIGHTS</div>
               <h2 id="india-map-heading" class="nbmc-atlas-title">Explore India by <span class="word-highlight">state &amp; seat.</span></h2>
               <p class="nbmc-atlas-intro">Click a state on the map to view verified Lok Sabha seat outcomes by year . Colours show the party with the most seats in that state for the selected year .</p>
-              <p class="nbmc-atlas-geo-note">Geographic shapes are provided by the compiled atlas dataset . This interactive explorer is for storytelling and analysis context; it does not assert political/territorial claims. For production boundaries use licensed sources (e.g. DataMeet India Maps or Natural Earth Admin-1 filtered to India) with attribution.</p>
             </div>
             <div class="nbmc-atlas-years" role="group" aria-label="Election year">
               <button type="button" class="nbmc-atlas-year-btn is-active" data-atlas-year="2024" aria-pressed="true">2024</button>
@@ -500,22 +477,51 @@
               <button type="button" class="nbmc-atlas-year-btn" data-atlas-year="2014" aria-pressed="false">2014</button>
               <button type="button" class="nbmc-atlas-year-btn" data-atlas-year="2009" aria-pressed="false">2009</button>
             </div>
+            <div class="nbmc-atlas-kpis" aria-live="polite">
+              <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-seats">—</b><span>Seats (mapped)</span></div>
+              <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-lead">—</b><span>Leading party</span></div>
+              <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-won">—</b><span>Seats</span></div>
+              <div class="nbmc-atlas-kpi"><b>272</b><span>Majority mark</span></div>
+            </div>
           </div>
-          <div class="nbmc-atlas-kpis" aria-live="polite">
-            <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-seats">—</b><span>Seats (mapped)</span></div>
-            <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-lead">—</b><span>Leading party</span></div>
-            <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-won">—</b><span>Seats</span></div>
-            <div class="nbmc-atlas-kpi"><b>272</b><span>Majority mark</span></div>
-          </div>
-          <div class="nbmc-atlas-layout">
-            <div class="nbmc-atlas-mapcol">
+
+          <!-- Centre: headline floats over the ghosted map -->
+          <div class="hx-center">
+            <div class="hx-intro">
+              <div class="hx-eyebrow eyebrow">
+                <span class="eyebrow-dot"></span>
+                RESEARCH · DATA · TECHNOLOGY
+              </div>
+              <h1 class="hx-title" id="hx-title">
+                <span class="hx-line"><span class="hx-word">Data.</span></span>
+                <span class="hx-line"><span class="hx-word">Technology.</span></span>
+                <span class="hx-line"><span class="hx-word">Impact.</span></span>
+              </h1>
+              <p class="hx-copy">
+                We bring research, data and technology together to make
+                complex realities easier to understand — and meaningful
+                action easier to take.
+              </p>
+              <a class="round-link hx-cue" href="#india-experience" aria-label="Explore India insights" data-magnetic="0.4">↓</a>
+              <div class="hx-meta">
+                <span>INDEPENDENT THINKING. INFORMED ACTION.</span>
+                <span>01 / 03</span>
+              </div>
+              <div class="hx-side" aria-hidden="true">
+                NBMC ANALYTICS <span>—</span> BUILT ON EVIDENCE
+              </div>
+            </div>
+
+            <div class="hx-mapcol nbmc-atlas-mapcol">
               <div class="nbmc-atlas-mapcard" id="nbmcAtlasMapCard">
                 <svg class="nbmc-atlas-svg" id="nbmcAtlasSvg" viewBox="0 0 1000 1115" role="img" aria-label="Map of India coloured by leading party per state for selected year"></svg>
                 <div class="nbmc-atlas-tip" id="nbmcAtlasTip" hidden></div>
               </div>
-              <div class="nbmc-atlas-natbar" id="nbmcAtlasNatbar" aria-hidden="true"></div>
-              <div class="nbmc-atlas-legend" id="nbmcAtlasLegend" aria-label="Party legend"></div>
             </div>
+          </div>
+
+          <!-- Right: state / seat details -->
+          <aside class="hx-right">
             <div class="nbmc-atlas-panel">
               <h3 class="nbmc-atlas-panel-title" id="nbmcAtlasPTitle">India</h3>
               <p class="nbmc-atlas-panel-sub" id="nbmcAtlasPSub">Hover a state for a quick summary. Click a state to list its seats for the selected year.</p>
@@ -525,6 +531,13 @@
               </div>
               <ul class="nbmc-atlas-rows" id="nbmcAtlasRows"></ul>
             </div>
+          </aside>
+
+          <!-- Bottom: national split + party legend + data note -->
+          <div class="hx-foot">
+            <div class="nbmc-atlas-natbar" id="nbmcAtlasNatbar" aria-hidden="true"></div>
+            <div class="nbmc-atlas-legend" id="nbmcAtlasLegend" aria-label="Party legend"></div>
+            <p class="nbmc-atlas-geo-note">Geographic shapes are provided by the compiled atlas dataset . This interactive explorer is for storytelling and analysis context; it does not assert political/territorial claims. For production boundaries use licensed sources (e.g. DataMeet India Maps or Natural Earth Admin-1 filtered to India) with attribution.</p>
           </div>
         </div>
       </section>
@@ -1041,6 +1054,9 @@
   <!-- Homepage interaction layer (progress, reveals, hero, globe story
        timeline, card spotlight, magnetic buttons, locator) -->
   <script src="home.js"></script>
+
+  <!-- Hero + India atlas scroll scene (choreography only; atlas logic stays in home.js) -->
+  <script src="hero-atlas.js"></script>
 
 
 </body>

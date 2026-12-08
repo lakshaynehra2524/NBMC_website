@@ -323,7 +323,7 @@
         const w = p.y && p.y[year];
         if (!w) return "";
         const cname = (p.c && p.c[year]) || "";
-        return `<li><div><span class="nm">${esc(p.s)}</span>${cname ? `<span class="cd">${esc(cname)}</span>` : ""}</div><span class="pt"><i style="background:${col(w)}"></i>${esc(w)}</span></li>`;
+        return `<li><div><span class="nm">${esc(p.s)}</span>${cname ? `<span class="cd">${esc(cname)}</span>` : ""}</div><span class="pt"><i style="background:${col(w)}"></i><span class="party-label" style="color:${col(w)}">${esc(w)}</span></span></li>`;
       }).join("");
     }
 
@@ -345,7 +345,7 @@
         rowsEl.innerHTML = list.map((s0) => {
           const r = s0.years && s0.years[year];
           if (!r || !r.total) return "";
-          return `<li><button type="button" data-slug="${esc(s0.slug)}"><span class="nm">${esc(s0.name)}</span><span class="pt"><i style="background:${col(r.winner)}"></i>${esc(r.winner)} ${r.winnerSeats}<span style="color:var(--muted);font-weight:400;">/${r.total}</span></span></button></li>`;
+          return `<li><button type="button" data-slug="${esc(s0.slug)}"><span class="nm">${esc(s0.name)}</span><span class="pt"><i style="background:${col(r.winner)}"></i><span class="party-label" style="color:${col(r.winner)}">${esc(r.winner)}</span> ${r.winnerSeats}<span style="color:var(--muted);font-weight:400;">/${r.total}</span></span></button></li>`;
         }).join("");
       }
     }
@@ -363,7 +363,7 @@
       }
       const ru = r.parties && r.parties[1];
       if (pSub) {
-        pSub.innerHTML = `<b style="color:${col(r.winner)}">${esc(r.winner)}</b> won ${r.winnerSeats} of ${r.total} seats in ${year}${ru ? " · runner-up " + esc(ru[0]) + " " + ru[1] : ""}`;
+        pSub.innerHTML = `<b style="color:${col(r.winner)}">${esc(r.winner)}</b> won ${r.winnerSeats} of ${r.total} seats in ${year}${ru ? " · runner-up " + `<span class="party-label" style="color:${col(ru[0])}">${esc(ru[0])}</span>` + " " + ru[1] : ""}`;
       }
       const list = (D.pcs || []).filter((p) => p.st === slug && p.y && p.y[year]).sort((a, b) => (a.s || "").localeCompare(b.s || ""));
       renderRows(list);
@@ -403,14 +403,17 @@
       });
       const ranking = Object.keys(nat).sort((a, b) => nat[b] - nat[a]);
       if (kSeats) kSeats.textContent = String(total || "—");
-      if (kLead) kLead.textContent = ranking[0] || "—";
+      if (kLead) {
+        kLead.textContent = ranking[0] || "—";
+        kLead.style.color = ranking[0] ? col(ranking[0]) : "";
+      }
       if (kWon) kWon.textContent = ranking[0] ? String(nat[ranking[0]]) : "—";
       if (natbar) {
         natbar.innerHTML = ranking.slice(0, 8).map((p) => `<i style="flex:${nat[p]};background:${col(p)}" title="${esc(p)} ${nat[p]}"></i>`).join("");
       }
       if (legendEl) {
         const chips = ranking.slice(0, 10).map((p) =>
-          `<button type="button" class="nbmc-atlas-chip${focusParty === p ? " is-on" : ""}" data-ap="${esc(p)}" aria-pressed="${focusParty === p}"><i style="background:${col(p)}"></i>${esc(p)} <b>${nat[p]}</b></button>`
+          `<button type="button" class="nbmc-atlas-chip${focusParty === p ? " is-on" : ""}" data-ap="${esc(p)}" aria-pressed="${focusParty === p}"><i style="background:${col(p)}"></i><span class="party-label" style="color:${col(p)}">${esc(p)}</span> <b>${nat[p]}</b></button>`
         ).join("");
         const more = ranking.length > 10 ? `<span class="nbmc-atlas-chip" style="cursor:default">+${ranking.length - 10} more</span>` : "";
         legendEl.innerHTML = chips + more;
@@ -484,7 +487,7 @@
         rowsEl.innerHTML = list.slice(0, 60).map((p) => {
           const w = p.y && p.y[year];
           const stateName = (D.states || []).find((s0) => s0.slug === p.st)?.name || p.st || "";
-          return `<li><div><span class="nm">${esc(p.s)}</span><span class="cd">${esc(stateName)}${w ? " · " + esc(w) : " · no " + year + " result"}</span></div>${w ? `<span class="pt"><i style="background:${col(w)}"></i>${esc(w)}</span>` : ""}</li>`;
+          return `<li><div><span class="nm">${esc(p.s)}</span><span class="cd">${esc(stateName)}${w ? " · " + esc(w) : " · no " + year + " result"}</span></div>${w ? `<span class="pt"><i style="background:${col(w)}"></i><span class="party-label" style="color:${col(w)}">${esc(w)}</span></span>` : ""}</li>`;
         }).join("") || '<li class="nbmc-atlas-empty">No match.</li>';
       });
     }

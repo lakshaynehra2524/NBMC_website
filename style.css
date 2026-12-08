@@ -8305,13 +8305,15 @@ html body .hero h1 em {
 ========================================= */
 
 .page-contact {
-    width: 100vw;
+    /* Stay within the viewport so pages with visible overflow
+       (e.g. careers.html) never get a horizontal scrollbar. */
+    width: 100%;
     max-width: none;
     box-sizing: border-box;
 
     position: relative;
-    left: 50%;
-    margin-left: -50vw;
+    left: 0;
+    margin-left: 0;
 
     min-height: 100vh;
     min-height: 100svh;
@@ -8681,4 +8683,87 @@ html body .hero h1 em {
 
 .contact-page-hero .contact-hero-content .button.button-dark:hover span {
     color: #090909;
+}
+/* =========================================
+   CAPABILITY PAGE FOOTER
+   data-operations.html + research-intelligence.html use a
+   simpler footer markup (.footer-brand + .footer-col) that the
+   editorial footer rules do not cover. Scope the layout here.
+========================================= */
+
+.footer-capability .footer-main {
+    grid-template-columns: minmax(180px, 1.2fr) repeat(3, minmax(0, 1fr));
+    align-items: start;
+}
+
+.footer-capability .footer-brand {
+    width: 170px;
+    max-width: 100%;
+    margin-bottom: 0;
+    align-self: start;
+}
+
+.footer-capability .footer-brand img {
+    width: 100%;
+    height: auto;
+}
+
+.footer-capability .footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.footer-capability .footer-label {
+    margin: 0 0 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--footer-red);
+}
+
+.footer-capability .footer-col a {
+    display: block;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.footer-capability .footer-location {
+    margin: 0;
+    font-size: 12px;
+    color: var(--footer-muted);
+}
+
+/* Tablet: logo on its own row, three link groups beneath */
+@media (max-width: 900px) {
+    .footer-capability .footer-main {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 30px;
+    }
+
+    .footer-capability .footer-brand {
+        grid-column: 1 / -1;
+        width: 160px;
+    }
+
+    .footer-capability .footer-col a {
+        font-size: 13px;
+    }
+}
+
+/* Mobile: the shared footer becomes a single column */
+@media (max-width: 700px) {
+    .footer-capability .footer-col {
+        padding-bottom: 20px;
+    }
+
+    .footer-capability .footer-col + .footer-col {
+        border-top: 1px solid rgba(226, 117, 102, .22);
+        padding-top: 16px;
+    }
 }

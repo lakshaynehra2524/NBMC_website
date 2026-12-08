@@ -1116,7 +1116,8 @@ body.page-home {
 .page-home .capabilities-supporting-heading::before {
     content: "";
     display: block;
-    width: 800px;
+    /* Clamp the fixed 800px rule on tablet widths */
+    width: min(800px, 100%);
     height: 1px;
     margin: 0 auto 36px;
     background: black;

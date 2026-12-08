@@ -252,3 +252,30 @@
       if (panelSub) panelSub.textContent = "Could not load assets/nbmc-atlas-data.json. Serve the site over HTTP (not file://).";
     });
 })();
+
+/* =========================================
+   MOBILE MENU
+   The shared script.js only manages .nav; this page uses
+   .mobile-menu, so wire the hamburger here.
+========================================= */
+(function () {
+  var toggle = document.getElementById("menu-toggle");
+  var menu = document.getElementById("mobile-menu");
+  if (!toggle || !menu) return;
+
+  function closeMenu() {
+    menu.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open menu");
+  }
+
+  toggle.addEventListener("click", function () {
+    var isOpen = menu.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+  });
+
+  menu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+  });
+})();

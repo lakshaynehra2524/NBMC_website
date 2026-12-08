@@ -31,7 +31,7 @@
 }
 
 .bx .bx-mono {
-    font-family: 'DM Mono', monospace !important;
+    font-family: 'Host Grotesk', monospace !important;
     font-weight: 500;
     font-size: 10.5px;
     letter-spacing: .16em;
@@ -368,7 +368,7 @@
 }
 
 .bx-chip-num {
-    font-family: 'DM Mono', monospace !important;
+    font-family: 'Host Grotesk', monospace !important;
     font-size: 9.5px;
     letter-spacing: .16em;
     color: var(--bx-red);
@@ -528,7 +528,7 @@
 }
 
 .bx-viz text {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 10px;
     letter-spacing: .14em;
     fill: #57524a;
@@ -536,7 +536,7 @@
 
 .bx-viz .tag text {
     fill: var(--bx-ink);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: 12.5px;
     letter-spacing: -.01em;
     font-weight: 500;

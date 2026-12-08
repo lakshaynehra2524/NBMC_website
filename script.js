@@ -3,6 +3,7 @@ const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 
 menuButton?.addEventListener("click", () => {
+    if (!nav) return;
     const isOpen = nav.classList.toggle("nav-open");
     menuButton.setAttribute("aria-expanded", String(isOpen));
     menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");

@@ -1770,7 +1770,9 @@ window.addEventListener("beforeunload", () => {
         if (emptyMessage) emptyMessage.hidden = true;
 
         try {
-            const response = await fetch(`${API_BASE_URL}/public/jobs/`);
+            const response = await fetch(
+                `${API_BASE_URL}/public/nbmc/jobs/`
+            );
 
             if (!response.ok) {
                 throw new Error(`Server returned ${response.status}`);
@@ -2149,32 +2151,32 @@ document.addEventListener("input", function (event) {
 /* =========================================================
    NBMC — CONTACT ENQUIRY FORM SUBMISSION
 ========================================================= */
- 
+
 (() => {
     const form = document.querySelector("#nbmc-enquiry-form");
- 
+
     if (!form) return;
- 
+
     const API_BASE_URL = "https://talentdesk-snic.onrender.com";
- 
+
     const submitButton = form.querySelector(".enquiry-submit");
     const buttonText = submitButton.querySelector("span:first-child");
- 
+
     // Create an accessible response message.
     const responseMessage = document.createElement("p");
     responseMessage.className = "enquiry-response";
     responseMessage.setAttribute("role", "status");
     responseMessage.setAttribute("aria-live", "polite");
- 
+
     submitButton.insertAdjacentElement("afterend", responseMessage);
- 
+
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
- 
+
         if (!form.reportValidity()) return;
- 
+
         const formData = new FormData(form);
- 
+
         const enquiry = {
             name: formData.get("name").trim(),
             email: formData.get("email").trim(),
@@ -2182,15 +2184,15 @@ document.addEventListener("input", function (event) {
             category: formData.get("category"),
             message: formData.get("message").trim(),
         };
- 
+
         submitButton.disabled = true;
         buttonText.textContent = "Sending...";
         responseMessage.textContent = "";
         responseMessage.className = "enquiry-response";
- 
+
         try {
             const response = await fetch(
-                `${API_BASE_URL}/public/enquiries/`,
+                `${API_BASE_URL}/public/nbmc/enquiries/`,
                 {
                     method: "POST",
                     headers: {
@@ -2199,30 +2201,30 @@ document.addEventListener("input", function (event) {
                     body: JSON.stringify(enquiry),
                 }
             );
- 
+
             const result = await response.json();
- 
+
             if (!response.ok) {
                 throw new Error(
                     result.detail || "Unable to submit your enquiry."
                 );
             }
- 
+
             form.reset();
- 
+
             responseMessage.textContent =
                 "Thank you! Your enquiry has been submitted successfully.";
- 
+
             responseMessage.classList.add("success");
- 
+
         } catch (error) {
             console.error("Enquiry submission error:", error);
- 
+
             responseMessage.textContent =
                 error.message || "Something went wrong. Please try again.";
- 
+
             responseMessage.classList.add("error");
- 
+
         } finally {
             submitButton.disabled = false;
             buttonText.textContent = "Send enquiry";

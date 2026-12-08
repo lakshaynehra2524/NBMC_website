@@ -63,3 +63,219 @@
   line-height: 1.7;
   color: #6a655d;
 }
+
+/* ---------------------------------------------------------
+   ANALYTICS PREVIEW (moved from the homepage)
+--------------------------------------------------------- */
+
+.page-capability-analytics .analytics-preview {
+  background: var(--cream, #F6EFD2);
+}
+
+.page-capability-analytics .analytics-preview-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-capability-analytics .analytics-preview-head {
+  max-width: 720px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.page-capability-analytics .analytics-preview-head h2 {
+  margin: 16px 0 20px;
+  font-family: 'Host Grotesk', serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.5vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.page-capability-analytics .analytics-preview-intro {
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.page-capability-analytics .analytics-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.5vw, 28px);
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.page-capability-analytics .analytics-stat-card {
+  position: relative;
+  padding: clamp(20px, 2.5vw, 32px);
+  background: rgba(255, 253, 247, 0.7);
+  border: 1px solid rgba(9, 9, 9, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.page-capability-analytics .analytics-stat-label {
+  display: block;
+  font-family: 'Host Grotesk', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.page-capability-analytics .analytics-stat-value {
+  display: block;
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.page-capability-analytics .analytics-stat-note {
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(9, 9, 9, 0.65);
+}
+
+.page-capability-analytics .analytics-preview-chart {
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--white);
+  border: 1px solid rgba(9, 9, 9, 0.1);
+  border-radius: 20px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.page-capability-analytics .analytics-chart-title {
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px;
+  color: var(--black);
+}
+
+.page-capability-analytics .analytics-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-capability-analytics .analytics-bar-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 48px;
+  align-items: center;
+  gap: 16px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+}
+
+.page-capability-analytics .analytics-bar-name {
+  font-weight: 600;
+  color: var(--black);
+}
+
+.page-capability-analytics .analytics-bar-track {
+  height: 10px;
+  background: rgba(9, 9, 9, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.page-capability-analytics .analytics-bar-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #E43636, #b52d2d);
+  border-radius: 999px;
+}
+
+.page-capability-analytics .analytics-bar-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.page-capability-analytics .analytics-chart-note {
+  margin: 20px 0 0;
+  font-family: 'Host Grotesk', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(9, 9, 9, 0.55);
+}
+
+.page-capability-analytics .analytics-preview-foot {
+  max-width: 900px;
+}
+
+.page-capability-analytics .analytics-source {
+  font-family: 'Host Grotesk', monospace;
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  color: rgba(9, 9, 9, 0.6);
+  margin: 0 0 20px;
+}
+
+.page-capability-analytics .analytics-cta-link {
+  font-family: 'Host Grotesk', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .page-capability-analytics .analytics-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-capability-analytics .analytics-bar-row {
+    grid-template-columns: 56px 1fr 40px;
+    gap: 10px;
+  }
+}
+
+/* ---------------------------------------------------------
+   FOOTER — match the homepage footer breakpoints
+   (mirrors the .page-home footer rules in home.css)
+--------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .page-capability-analytics .footer-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px 24px;
+  }
+}
+
+@media (max-width: 650px) {
+  .page-capability-analytics .footer {
+    padding: 32px 6vw 24px;
+  }
+
+  .page-capability-analytics .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+
+  .page-capability-analytics .footer-brand-column {
+    grid-column: 1 / -1;
+  }
+
+  .page-capability-analytics .footer-description {
+    max-width: 32ch;
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 380px) {
+  .page-capability-analytics .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 14px;
+  }
+}

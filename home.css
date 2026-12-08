@@ -24,7 +24,7 @@ body.page-home {
     padding: 10px 16px;
     background: var(--black);
     color: var(--cream);
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 12px;
     letter-spacing: .08em;
     border-radius: 999px;

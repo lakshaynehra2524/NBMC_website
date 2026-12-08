@@ -183,7 +183,7 @@ a {
 }
 
 .hero h1 {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-weight: 600;
     letter-spacing: -.085em;
     font-size: clamp(74px, 10.4vw, 154px);
@@ -320,7 +320,7 @@ a {
 }
 
 h2 {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-weight: 600;
     letter-spacing: -.065em;
     font-size: clamp(44px, 6vw, 82px);
@@ -389,7 +389,7 @@ h2 span {
 
 .intro-statement p {
     margin: 0;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(28px, 4vw, 50px);
     line-height: 1.13;
     letter-spacing: -.055em
@@ -796,7 +796,7 @@ h2 span {
     border-bottom: 1px solid var(--black);
     padding: 17px 0;
     margin-top: 30px;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(18px, 2vw, 26px);
     letter-spacing: -.04em
 }
@@ -1162,7 +1162,7 @@ h2 span {
 
         margin: 0;
 
-        font-family: 'Manrope', sans-serif;
+        font-family: 'Host Grotesk', sans-serif;
         font-size: clamp(32px, 4.2vw, 54px);
         font-weight: 500;
 
@@ -1184,7 +1184,7 @@ h2 span {
 
         margin-top: 20px;
 
-        font-family: 'Inter', sans-serif;
+        font-family: 'Host Grotesk', sans-serif;
         font-size: 12px;
         line-height: 1.7;
         letter-spacing: 0.01em;
@@ -1509,7 +1509,7 @@ h2 span {
 }
 
 .careers-page-hero h1 {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(58px, 8vw, 112px);
     line-height: .78;
     letter-spacing: -.055em;
@@ -1613,7 +1613,7 @@ h2 span {
 .contact-page-hero h1 {
     position: relative;
     z-index: 1;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(60px, 9vw, 128px);
     font-weight: 600;
     line-height: .95;
@@ -1905,7 +1905,7 @@ h2 span {
 
     /* Default body font */
     body {
-        font-family: 'Inter', sans-serif;
+        font-family: 'Host Grotesk', sans-serif;
         font-weight: 400;
         letter-spacing: -0.015em;
     }
@@ -1917,7 +1917,7 @@ h2 span {
     .hero h1,
     .careers-page-hero h1,
     .contact-page-hero h1 {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Host Grotesk', sans-serif;
     }
 
     /* Section headlines */
@@ -1943,7 +1943,7 @@ h2 span {
     .nav-cta,
     .button,
     .text-link {
-        font-family: 'Inter', sans-serif;
+        font-family: 'Host Grotesk', sans-serif;
     }
 
     /* Labels and technical metadata */
@@ -1971,7 +1971,7 @@ h2 span {
     .ballotix-copy,
     .careers-right,
     .contact-intro {
-        font-family: 'Inter', sans-serif;
+        font-family: 'Host Grotesk', sans-serif;
         font-weight: 400;
         letter-spacing: -0.025em;
     }
@@ -2091,7 +2091,7 @@ h2 span {
 }
 
 .ballotix-story-content h2 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(54px, 7vw, 100px);
     font-weight: 500;
     line-height: .98;
@@ -2101,7 +2101,7 @@ h2 span {
 
 .ballotix-story-content p {
     max-width: 400px;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(17px, 1.5vw, 21px);
     line-height: 1.7;
     letter-spacing: -.03em;
@@ -2241,7 +2241,7 @@ h2 span {
     justify-content: center;
     text-align: left;
     cursor: pointer;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
 
     transition:
         background .7s ease,
@@ -4800,7 +4800,7 @@ html body .hero h1 .hero-word {
 }
 
 html body .hero h1 em {
-    font-family: "Instrument Serif", serif !important;
+    font-family: 'Host Grotesk', serif !important;
     font-style: normal;
     font-weight: 400 !important;
     letter-spacing: -0.045em !important;
@@ -5606,7 +5606,7 @@ html body .hero h1 em {
     flex-wrap: wrap;
     gap: 20px;
 
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: -0.50em;
@@ -5841,7 +5841,7 @@ html body .hero h1 em {
 
     text-align: center;
 
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(58px, 10.5vw, 150px);
     font-weight: 800;
     line-height: 0.95;
@@ -5893,7 +5893,7 @@ html body .hero h1 em {
 
     width: max-content;
 
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(64px, 12vw, 172px);
     font-weight: 800;
     line-height: 0.95;
@@ -6228,7 +6228,7 @@ html body .hero h1 em {
     margin: 0;
     padding: 10px 0;
 
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(46px, 7.8vw, 104px);
     font-weight: 800;
     line-height: 1;
@@ -6305,7 +6305,7 @@ html body .hero h1 em {
     margin: 0;
     padding: 10px 0;
 
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(48px, 8.5vw, 112px);
     font-weight: 800;
     line-height: 1;
@@ -7591,7 +7591,7 @@ html body .hero h1 em {
     padding-bottom: 16px;
     border-bottom: 1px solid rgba(255, 245, 225, .24);
     color: rgba(255, 253, 247, .92);
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 10px;
     letter-spacing: .14em;
 }
@@ -7623,7 +7623,7 @@ html body .hero h1 em {
 .enquiry-copy h2 {
     max-width: 560px;
     color: var(--enquiry-white);
-    font-family: "Manrope", sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(42px, 4.3vw, 70px);
     font-weight: 500;
     line-height: .98;
@@ -7701,7 +7701,7 @@ html body .hero h1 em {
 .enquiry-form-label {
     margin: 0 0 3px;
     color: rgba(255, 253, 247, .92);
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 10px;
     letter-spacing: .13em;
 }

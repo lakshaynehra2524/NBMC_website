@@ -110,7 +110,7 @@ html.intro-active .hx * {
     align-items: center;
     gap: 10px;
     margin: 0 0 clamp(16px, 2.6vh, 28px);
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 11px;
     letter-spacing: .16em;
     color: #3d3a34;
@@ -270,14 +270,14 @@ html.intro-active .hx * {
     margin-top: clamp(24px, 4.5vh, 48px);
     padding-top: 14px;
     border-top: 1px solid rgba(0, 0, 0, .22);
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 9px;
     letter-spacing: .12em;
 }
 
 .page-home .hx-side {
     display: none;
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 9px;
     letter-spacing: .12em;
 }
@@ -920,7 +920,7 @@ html.intro-active .hx * {
     gap: 8px;
     opacity: 0;
     white-space: nowrap;
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 10px;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -989,7 +989,7 @@ html.intro-active .hx * {
 }
 
 .globe-info-tag {
-    font-family: "DM Mono", monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 9px;
     letter-spacing: .16em;
     text-transform: uppercase;

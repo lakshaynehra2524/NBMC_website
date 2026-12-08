@@ -202,640 +202,235 @@ body.page-home {
 }
 
 /* ---------------------------------------------------------
-   03. GLOBE JOURNEY — hero → globe → NBMC Analytics → intro
-   Base rules = static composition (no JS / reduced motion).
-   .globe-journey.is-live = pinned, scroll-scrubbed version.
-   home.js writes --k (0 → 1) per element; globe.js renders.
+   03. INDIA MAP EXPERIENCE (interactive atlas)
 --------------------------------------------------------- */
-
-.page-home .globe-journey {
-    position: relative;
-    background: #FAF9F5;
+.page-home .india-journey { position: relative; }
+.page-home .india-map-section { background: var(--white); }
+.page-home .nbmc-atlas-wrap { max-width: 1400px; margin: 0 auto; }
+.page-home .nbmc-atlas-head {
+  display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start; justify-content: space-between;
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
-
-/* The globe now lives in the shared layer behind the hero */
-.page-home .globe-journey .hero {
-    background: transparent;
+.page-home .nbmc-atlas-title {
+  margin: 16px 0 16px;
+  font-family: 'Host Grotesk', serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.5vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  max-width: 18ch;
 }
-
-.page-home .globe-journey .hero::after {
-    display: none;
+.page-home .nbmc-atlas-intro {
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0 0 12px;
 }
-
-/* --- Globe layer ---------------------------------------
-   The track spans the whole journey without taking space;
-   the layer sticks inside it and releases exactly when the
-   journey's bottom edge reaches the bottom of the viewport. */
-
-.page-home .story-globe-track {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
+.page-home .nbmc-atlas-geo-note {
+  font-family: 'Host Grotesk', monospace;
+  font-size: 10px;
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+  color: rgba(9,9,9,0.55);
+  max-width: 72ch;
+  margin: 0;
 }
-
-.page-home .story-globe-layer {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: calc(100svh - 82px);
-    overflow: hidden;
-    pointer-events: none;
+.page-home .nbmc-atlas-years {
+  display: flex; gap: 4px; flex-wrap: wrap;
+  background: rgba(9,9,9,0.06);
+  padding: 4px;
+  border-radius: 999px;
+  align-self: flex-start;
 }
-
-.page-home .globe-journey.is-live .story-globe-layer {
-    position: sticky;
-    height: 100vh;
-    height: 100lvh;
+.page-home .nbmc-atlas-year-btn {
+  border: 0; background: transparent;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: 'Host Grotesk', monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
 }
-
-.page-home .story-globe-tint {
-    position: absolute;
-    inset: 0;
-    background: var(--cream);
-    opacity: var(--tint, 0);
+.page-home .nbmc-atlas-year-btn:hover { color: var(--black); }
+.page-home .nbmc-atlas-year-btn.is-active,
+.page-home .nbmc-atlas-year-btn[aria-pressed="true"] {
+  background: var(--black);
+  color: var(--cream, #F6EFD2);
 }
-
-/* Cursor spotlight: a restrained red/white lens that follows the pointer,
-   masked to the area around the globe (globe.js writes --cx/--cy/--spot,
-   home.js writes --gx/--gy/--gr) */
-.page-home .story-globe-spot {
-    position: absolute;
-    inset: 0;
-    opacity: var(--spot, 0);
-    background:
-        radial-gradient(220px circle at var(--cx, 50%) var(--cy, 50%),
-            rgba(255, 253, 247, .75),
-            rgba(228, 54, 54, .10) 45%,
-            transparent 72%);
-    -webkit-mask-image: radial-gradient(circle calc(var(--gr, 200) * 1.9px) at calc(var(--gx, 0) * 1px) calc(var(--gy, 0) * 1px), #000 55%, transparent 100%);
-    mask-image: radial-gradient(circle calc(var(--gr, 200) * 1.9px) at calc(var(--gx, 0) * 1px) calc(var(--gy, 0) * 1px), #000 55%, transparent 100%);
-    will-change: opacity;
+.page-home .nbmc-atlas-kpis {
+  display: flex; flex-wrap: wrap; gap: clamp(16px, 3vw, 40px);
+  margin-bottom: clamp(20px, 2.5vw, 32px);
 }
-
-@media (hover: none),
-(prefers-reduced-motion: reduce) {
-    .page-home .story-globe-spot {
-        display: none;
-    }
+.page-home .nbmc-atlas-kpi b {
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  display: block;
+  line-height: 1.1;
 }
-
-.page-home .story-globe-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
+.page-home .nbmc-atlas-kpi span {
+  font-family: 'Host Grotesk', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-
-.page-home .story-globe-fallback {
-    display: none;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 200px;
-    height: 200px;
-    overflow: visible;
-    transform-origin: 0 0;
-    transform:
-        translate(calc(var(--gx, 0) * 1px - var(--gr, 100) * 1px),
-            calc(var(--gy, 0) * 1px - var(--gr, 100) * 1px)) scale(calc(var(--gr, 100) / 100));
-    opacity: var(--go, 1);
+.page-home .nbmc-atlas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
 }
-
-.page-home .story-globe-layer.is-fallback .story-globe-canvas {
-    display: none;
+@media (max-width: 960px) {
+  .page-home .nbmc-atlas-layout { grid-template-columns: 1fr; }
 }
-
-.page-home .story-globe-layer.is-fallback .story-globe-fallback {
-    display: block;
+.page-home .nbmc-atlas-mapcard {
+  position: relative;
+  background: var(--white);
+  border: 1px solid rgba(9,9,9,0.1);
+  border-radius: 16px;
+  padding: 12px;
 }
-
-/* Node labels (positioned per frame by globe.js) */
-.page-home .story-globe-labels {
-    position: absolute;
-    inset: 0;
-    visibility: hidden;
+.page-home .nbmc-atlas-svg { width: 100%; height: auto; display: block; }
+.page-home .nbmc-atlas-svg path.nbmc-atlas-st {
+  cursor: pointer;
+  stroke: #fff;
+  stroke-width: 1.2;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+  outline: none;
 }
-
-.page-home .sg-label {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 9px 5px 7px;
-    background: rgba(255, 253, 247, .9);
-    border: 1px solid rgba(228, 54, 54, .32);
-    border-radius: 999px;
-    font-family: "DM Mono", monospace !important;
-    font-size: 10px;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--black);
-    opacity: 0;
-    will-change: transform, opacity;
+.page-home .nbmc-atlas-svg path.nbmc-atlas-st:hover,
+.page-home .nbmc-atlas-svg path.nbmc-atlas-st:focus-visible {
+  filter: brightness(1.06);
+  stroke: var(--black);
+  stroke-width: 2;
 }
-
-.page-home .sg-label i {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--red);
-    flex-shrink: 0;
+.page-home .nbmc-atlas-svg path.nbmc-atlas-st.is-dim { opacity: 0.22; }
+.page-home .nbmc-atlas-tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--black);
+  color: var(--cream, #F6EFD2);
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+  max-width: min(260px, 80vw);
+  z-index: 10;
 }
-
-.page-home .sg-label.is-hub {
-    background: var(--black);
-    border-color: var(--black);
-    color: var(--cream);
+.page-home .nbmc-atlas-tip b { font-family: 'Host Grotesk', sans-serif; font-size: 13px; }
+.page-home .nbmc-atlas-tip .nbmc-tip-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.page-home .nbmc-atlas-natbar {
+  display: flex; height: 10px; border-radius: 999px; overflow: hidden;
+  margin-top: 14px; background: rgba(9,9,9,0.08);
 }
-
-/* --- Globe interaction UI ------------------------------- */
-
-/* Horizontal swipes on the journey rotate the globe; vertical swipes
-   still scroll and pinch still zooms the page (accessibility). */
-.page-home .globe-journey.is-live {
-    touch-action: pan-y pinch-zoom;
+.page-home .nbmc-atlas-natbar i { height: 100%; display: block; }
+.page-home .nbmc-atlas-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 12px;
 }
-
-.page-home .globe-ui {
-    position: fixed;
-    inset: 0;
-    z-index: 15;
-    pointer-events: none;
+.page-home .nbmc-atlas-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid rgba(9,9,9,0.12);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 11px;
+  background: var(--white);
+  cursor: pointer;
+  color: var(--black);
 }
-
-.page-home .globe-info,
-.page-home .globe-controls {
-    position: absolute;
-    left: 0;
-    top: 0;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .25s ease, visibility 0s linear .25s;
-    will-change: transform, opacity;
+.page-home .nbmc-atlas-chip i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.page-home .nbmc-atlas-chip.is-on { border-color: var(--black); box-shadow: inset 0 0 0 1px var(--black); }
+.page-home .nbmc-atlas-panel {
+  background: var(--white);
+  border: 1px solid rgba(9,9,9,0.1);
+  border-radius: 16px;
+  padding: clamp(16px, 2.5vw, 24px);
+  min-height: 320px;
 }
-
-.page-home .globe-info.is-on,
-.page-home .globe-controls.is-on {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity .25s ease;
+.page-home .nbmc-atlas-panel-title {
+  font-family: 'Host Grotesk', serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  margin: 0 0 6px;
+  color: var(--black);
 }
-
-.page-home .globe-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 150px;
-    max-width: 260px;
-    padding: 10px 14px 11px;
-    background: rgba(255, 253, 247, .94);
-    border: 1px solid rgba(228, 54, 54, .28);
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(9, 9, 9, .08);
-    backdrop-filter: blur(6px);
+.page-home .nbmc-atlas-panel-sub {
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 14px;
 }
-
-.page-home .globe-info.is-selected {
-    border-color: var(--red);
+.page-home .nbmc-atlas-search input {
+  width: 100%;
+  border: 1px solid rgba(9,9,9,0.15);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 13px;
+  background: #fffdf7;
 }
-
-.page-home .globe-info-tag {
-    font-family: "DM Mono", monospace !important;
-    font-size: 9px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--red);
+.page-home .nbmc-atlas-search input:focus { outline: 2px solid var(--black); outline-offset: 1px; }
+.page-home .nbmc-atlas-rows {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  max-height: min(50vh, 420px); overflow: auto;
 }
-
-.page-home .globe-info-name {
-    font-family: "Manrope", sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -.02em;
-    line-height: 1.2;
-    color: var(--black);
+.page-home .nbmc-atlas-rows li {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid rgba(9,9,9,0.08);
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 13px;
 }
+.page-home .nbmc-atlas-rows li:last-child { border-bottom: 0; }
+.page-home .nbmc-atlas-rows .nm { font-weight: 600; color: var(--black); }
+.page-home .nbmc-atlas-rows .cd { color: var(--muted); font-size: 11px; display: block; margin-top: 2px; }
+.page-home .nbmc-atlas-rows .pt { white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; flex-shrink: 0; }
+.page-home .nbmc-atlas-rows .pt i { width: 8px; height: 8px; border-radius: 50%; }
+.page-home .nbmc-atlas-rows button { all: unset; cursor: pointer; display: block; width: 100%; }
+.page-home .nbmc-atlas-rows button:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; border-radius: 4px; }
+.page-home .nbmc-atlas-empty { font-size: 13px; color: var(--muted); padding: 16px 0; }
 
-.page-home .globe-info-region {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.page-home .globe-controls {
-    display: flex;
-    gap: 6px;
-}
-
-.page-home .globe-controls.is-on {
-    pointer-events: auto;
-}
-
-.page-home .globe-controls button {
-    min-width: 34px;
-    height: 34px;
-    padding: 0 10px;
-    border: 1px solid rgba(9, 9, 9, .18);
-    border-radius: 999px;
-    background: rgba(255, 253, 247, .9);
-    color: var(--black);
-    font-family: "DM Mono", monospace !important;
-    font-size: 13px;
-    line-height: 1;
-    transition: border-color .2s ease, color .2s ease, background .2s ease;
-}
-
-.page-home .globe-controls .globe-reset {
-    font-size: 10px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-}
-
-.page-home .globe-controls button:hover {
-    border-color: var(--red);
-    color: var(--red);
-}
+/* Analytics preview */
+.page-home .analytics-preview { background: var(--cream, #F6EFD2); }
+.page-home .analytics-preview-inner { max-width: 1400px; margin: 0 auto; }
+.page-home .analytics-preview-head { max-width: 720px; margin-bottom: clamp(32px, 4vw, 56px); }
+.page-home .analytics-preview-head h2 { margin: 16px 0 20px; font-family: 'Host Grotesk', serif; font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 4.2rem); line-height: 0.98; letter-spacing: -0.03em; }
+.page-home .analytics-preview-intro { font-family: 'Host Grotesk', sans-serif; font-size: 1.05rem; line-height: 1.65; color: var(--muted); margin: 0; }
+.page-home .analytics-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.5vw, 28px); margin-bottom: clamp(40px, 5vw, 64px); }
+.page-home .analytics-stat-card { position: relative; padding: clamp(20px, 2.5vw, 32px); background: rgba(255,253,247,0.7); border: 1px solid rgba(9,9,9,0.1); border-radius: 16px; overflow: hidden; }
+.page-home .analytics-stat-label { display: block; font-family: 'Host Grotesk', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.page-home .analytics-stat-value { display: block; font-family: 'Host Grotesk', sans-serif; font-size: clamp(2.4rem, 4vw, 3.8rem); font-weight: 800; letter-spacing: -0.04em; color: var(--black); line-height: 1; margin-bottom: 12px; }
+.page-home .analytics-stat-note { font-family: 'Host Grotesk', sans-serif; font-size: 13px; line-height: 1.5; color: rgba(9,9,9,0.65); }
+.page-home .analytics-preview-chart { padding: clamp(24px, 3vw, 40px); background: var(--white); border: 1px solid rgba(9,9,9,0.1); border-radius: 20px; margin-bottom: clamp(28px, 4vw, 48px); }
+.page-home .analytics-chart-title { font-family: 'Host Grotesk', sans-serif; font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px; color: var(--black); }
+.page-home .analytics-bars { display: flex; flex-direction: column; gap: 14px; }
+.page-home .analytics-bar-row { display: grid; grid-template-columns: 72px 1fr 48px; align-items: center; gap: 16px; font-family: "DM Sans", sans-serif; font-size: 13px; }
+.page-home .analytics-bar-name { font-weight: 600; color: var(--black); }
+.page-home .analytics-bar-track { height: 10px; background: rgba(9,9,9,0.08); border-radius: 999px; overflow: hidden; }
+.page-home .analytics-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, #E43636, #b52d2d); border-radius: 999px; }
+.page-home .analytics-bar-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.page-home .analytics-chart-note { margin: 20px 0 0; font-family: 'Host Grotesk', monospace; font-size: 11px; letter-spacing: 0.04em; color: rgba(9,9,9,0.55); }
+.page-home .analytics-preview-foot { max-width: 900px; }
+.page-home .analytics-source { font-family: 'Host Grotesk', monospace; font-size: 10px; line-height: 1.8; letter-spacing: 0.03em; color: rgba(9,9,9,0.6); margin: 0 0 20px; }
+.page-home .analytics-cta-link { font-family: 'Host Grotesk', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 
 @media (max-width: 900px) {
-    .page-home .globe-controls {
-        flex-direction: column;
-    }
-
-    .page-home .globe-controls .globe-reset {
-        padding: 0;
-        font-size: 0;
-    }
-
-    /* compact reset icon in the vertical column */
-    .page-home .globe-controls .globe-reset::before {
-        content: "↺";
-        font-size: 15px;
-    }
+  .page-home .india-map-wrap { grid-template-columns: 1fr; }
+  .page-home .india-map-stage { max-width: 480px; }
+  .page-home .analytics-preview-grid { grid-template-columns: 1fr; }
 }
-
-/* Cursor states on the existing custom ring (script.js) */
-@media (hover: hover) and (pointer: fine) {
-    body.page-home.globe-cur-pointer .nbmc-cursor-ring {
-        width: 46px;
-        height: 46px;
-        background: rgba(232, 59, 59, .08);
-        border-color: #e83b3b;
-    }
-
-    body.page-home.globe-cur-grab .nbmc-cursor-ring {
-        width: 42px;
-        height: 42px;
-        border-style: dashed;
-        border-color: #e83b3b;
-    }
-
-    body.page-home.globe-cur-grabbing .nbmc-cursor-ring {
-        width: 26px;
-        height: 26px;
-        background: rgba(232, 59, 59, .2);
-        border-color: #e83b3b;
-    }
-}
-
-/* --- Story section: static composition ------------------ */
-
-.page-home .story {
-    position: relative;
-    z-index: 1;
-    background: var(--cream);
-}
-
-.page-home .globe-journey.is-live .story {
-    background: transparent;
-}
-
-.page-home .story-stage {
-    padding: 120px clamp(24px, 8vw, 150px) 40px;
-}
-
-.page-home .story-sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-}
-
-.page-home .story-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin-bottom: 110px;
-}
-
-.page-home .story-brand-kicker {
-    margin: 0 0 26px;
-    font-family: "DM Mono", monospace !important;
-    font-size: 11px;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: var(--black);
-    opacity: var(--k, 1);
-    transform: translate3d(0, calc((1 - var(--k, 1)) * 12px), 0);
-}
-
-.page-home .story-brand-word {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.page-home .story-brand-nbmc {
-    display: block;
-    overflow: hidden;
-    padding: .04em .08em .02em;
-    font-family: "Manrope", sans-serif;
-    font-weight: 700;
-    font-size: clamp(88px, 16vw, 280px);
-    line-height: .84;
-    letter-spacing: -.07em;
-    color: var(--black);
-}
-
-.page-home .sb-l {
-    display: inline-block;
-    transform: translate3d(0, calc((1 - var(--k, 1)) * 108%), 0);
-    will-change: transform;
-}
-
-.page-home .story-brand-sub {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(12px, 1.6vw, 22px);
-    margin-top: .9em;
-    font-size: clamp(13px, 1.5vw, 21px);
-}
-
-.page-home .sb-analytics {
-    font-family: "DM Mono", monospace !important;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: var(--ls, .34em);
-    margin-right: calc(var(--ls, .34em) * -1);
-    color: var(--red);
-    opacity: var(--k, 1);
-}
-
-.page-home .sb-rule {
-    display: block;
-    width: clamp(36px, 7vw, 130px);
-    height: 1px;
-    background: var(--red);
-    transform: scaleX(var(--k, 1));
-}
-
-.page-home .sb-rule-left {
-    transform-origin: 100% 50%;
-}
-
-.page-home .sb-rule-right {
-    transform-origin: 0 50%;
-}
-
-.page-home .story-content-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-    column-gap: 9%;
-    row-gap: 40px;
-    align-items: center;
-}
-
-.page-home .story-heading-col {
-    grid-column: 1;
-}
-
-.page-home .story-copy {
-    grid-column: 2;
-    max-width: 440px;
-}
-
-.page-home .story-kicker {
-    margin-bottom: 28px;
-    opacity: var(--k, 1);
-}
-
-.page-home .story-heading {
-    font-size: clamp(40px, 4.6vw, 80px);
-    line-height: 1;
-}
-
-.page-home .story-heading span {
-    color: inherit;
-}
-
-.page-home .story-heading .sh-accent {
-    color: var(--red);
-}
-
-.page-home .sh-line {
-    display: block;
-}
-
-/* Each word is its own mask, so wrapped lines never leak a word early */
-.page-home .sh-w {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: top;
-    padding-bottom: .12em;
-    margin-bottom: -.12em;
-}
-
-.page-home .sh-w>span {
-    display: inline-block;
-    transform: translate3d(0, calc((1 - var(--k, 1)) * 112%), 0);
-}
-
-.page-home .story-statement {
-    opacity: var(--k, 1);
-    transform: translate3d(calc((1 - var(--k, 1)) * 44px), 0, 0);
-}
-
-.page-home .story-desc {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
-    margin: 0;
-    opacity: var(--k, 1);
-    transform: translate3d(0, calc((1 - var(--k, 1)) * 24px), 0);
-}
-
-.page-home .story-cta {
-    opacity: var(--k, 1);
-    transform: translate3d(0, calc((1 - var(--k, 1)) * 18px), 0);
-}
-
-/* --- Story section: pinned, scroll-scrubbed ------------- */
-
-.page-home .globe-journey.is-live .story {
-    height: 300vh;
-}
-
-.page-home .globe-journey.is-live .story-stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
-    padding: 0;
-    overflow: hidden;
-}
-
-.page-home .globe-journey.is-live .story-brand {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: var(--hdr, 82px);
-    bottom: 0;
-    justify-content: center;
-    margin: 0;
-    padding: 0 16px;
-    pointer-events: none;
-    opacity: calc(1 - var(--out, 0));
-    transform:
-        translate3d(0, calc(var(--out, 0) * -16vh), 0) scale(calc(1 - var(--out, 0) * .38));
-    will-change: transform, opacity;
-}
-
-.page-home .globe-journey.is-live .story-content {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: var(--hdr, 82px);
-    bottom: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 0 clamp(24px, 8vw, 150px);
-    pointer-events: none;
-}
-
-.page-home .globe-journey.is-live .story-content-inner {
-    margin-block: auto;
-    padding-block: 24px;
-    grid-template-columns: minmax(0, 1fr) var(--story-globe-slot, 360px) minmax(0, 1fr);
-    column-gap: 0;
-    transform: translate3d(0, calc(var(--shift, 0) * -1px), 0);
-    will-change: transform;
-}
-
-.page-home .globe-journey.is-live .story-copy {
-    grid-column: 3;
-    justify-self: start;
-}
-
-.page-home .globe-journey.is-live .story-cta {
-    pointer-events: none;
-}
-
-.page-home .globe-journey.is-live .story-cta.is-on {
-    pointer-events: auto;
-}
-
-/* The scrubbed statement words use the existing .scrub-word styles,
-   but follow the timeline directly instead of easing on their own */
-.page-home .globe-journey.is-live .story-statement .scrub-word {
-    transition-duration: .18s;
-}
-
-/* --- Coda — closing statement before capabilities ------- */
-
-.page-home .story-coda {
-    position: relative;
-    z-index: 1;
-    background: var(--cream);
-    padding-top: 30px;
-}
-
-.page-home .story-coda .intro-statement {
-    margin-top: 0;
-    background: var(--white);
-}
-
-/* --- Tablet / phone: stacked composition ---------------- */
-
-@media (max-width: 900px) {
-    .page-home .story-content-inner {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .page-home .story-copy {
-        grid-column: 1;
-        max-width: 560px;
-    }
-
-    .page-home .globe-journey.is-live .story {
-        height: 270vh;
-    }
-
-    .page-home .globe-journey.is-live .story-content {
-        top: var(--story-text-top, 50vh);
-    }
-
-    .page-home .globe-journey.is-live .story-content-inner {
-        margin-block: 0 auto;
-        padding-block: 0 32px;
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 18px;
-    }
-
-    .page-home .globe-journey.is-live .story-copy {
-        grid-column: 1;
-    }
-
-    .page-home .globe-journey.is-live .story-kicker {
-        margin-bottom: 14px;
-    }
-
-    .page-home .story-heading {
-        font-size: clamp(34px, 7.4vw, 56px);
-    }
-}
-
-@media (max-width: 650px) {
-    .page-home .globe-journey.is-live .story {
-        height: 250vh;
-    }
-
-    .page-home .story-globe-labels {
-        display: none;
-    }
-
-    .page-home .story-stage {
-        padding-top: 80px;
-    }
-
-    .page-home .story-brand {
-        margin-bottom: 70px;
-    }
-
-    .page-home .globe-journey.is-live .story-statement {
-        font-size: 18px;
-        margin-bottom: 14px;
-    }
-
-    .page-home .story-desc {
-        font-size: 13.5px;
-        line-height: 1.75;
-    }
-
-    .page-home .story-cta {
-        margin-top: 12px;
-    }
+@media (max-width: 600px) {
+  .page-home .analytics-bar-row { grid-template-columns: 56px 1fr 40px; gap: 10px; }
 }
 
 /* ---------------------------------------------------------
@@ -963,7 +558,7 @@ body.page-home {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: "DM Mono", monospace !important;
+    font-family: 'Host Grotesk', monospace !important;
     font-size: 10px;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -998,7 +593,7 @@ body.page-home {
 
 .page-home .section-locator-label {
     display: inline-block;
-    font-family: "DM Mono", monospace !important;
+    font-family: 'Host Grotesk', monospace !important;
     transition: opacity .25s ease, transform .25s ease;
 }
 
@@ -1455,7 +1050,7 @@ body.page-home {
     overflow: hidden;
     margin: 0 auto 20px;
 
-    font-family: "Manrope", sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: clamp(25px, 5vw, 50px);
     font-weight: 600;
     line-height: 1.08;
@@ -2476,31 +2071,6 @@ body.page-home {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .page-home .globe-journey.is-live .story,
-    .page-home .globe-journey.is-live .story-stage {
-        height: auto;
-        min-height: 0;
-    }
-
-    .page-home .globe-journey.is-live .story-stage {
-        position: relative;
-        padding: 72px 6vw 48px;
-        overflow: visible;
-    }
-
-    .page-home .globe-journey.is-live .story-brand,
-    .page-home .globe-journey.is-live .story-content {
-        position: relative;
-        inset: auto;
-        opacity: 1;
-        transform: none;
-    }
-
-    .page-home .globe-journey.is-live .story-brand {
-        margin-bottom: 48px;
-    }
-
-    .page-home .globe-journey.is-live .story-content-inner {
-        grid-template-columns: minmax(0, 1fr);
-    }
+  .page-home .india-ping { animation: none !important; opacity: 0.35; }
+  .page-home .hero-inner { transform: none !important; opacity: 1 !important; }
 }

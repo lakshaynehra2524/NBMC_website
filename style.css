@@ -66,7 +66,7 @@ a {
 
 .brand-fallback {
     display: none;
-    font-family: Manrope, sans-serif;
+    font-family: 'Host Grotesk', sans-serif;
     font-size: 26px;
     font-weight: 800;
     letter-spacing: -.08em
@@ -163,7 +163,7 @@ a {
 .careers-bottom,
 .contact-bottom,
 .footer>span {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 10px;
     letter-spacing: .11em
 }
@@ -457,7 +457,7 @@ h2 span {
 
 .capability-num {
     color: var(--red);
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 11px
 }
 
@@ -524,7 +524,7 @@ h2 span {
     align-items: center;
     justify-content: space-between;
     color: var(--red);
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 10px
 }
 
@@ -643,7 +643,7 @@ h2 span {
 }
 
 .orbit-node span {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     color: var(--red);
     font-size: 9px
 }
@@ -1570,7 +1570,7 @@ h2 span {
 
 .careers-callout>span,
 .social-label {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 10px;
     letter-spacing: .1em;
     color: var(--red);
@@ -1646,7 +1646,7 @@ h2 span {
     right: 22px;
     bottom: 30px;
     writing-mode: vertical-rl;
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 9px;
     letter-spacing: .12em;
 }
@@ -1680,7 +1680,7 @@ h2 span {
 }
 
 .option-number {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     color: var(--red);
     font-size: 10px;
 }
@@ -1961,7 +1961,7 @@ h2 span {
     .ballotix-active-number,
     .ballotix-progress,
     .ballotix-hint {
-        font-family: 'DM Mono', monospace;
+        font-family: 'Host Grotesk', monospace;
     }
 
     /* Editorial text */
@@ -2043,14 +2043,14 @@ h2 span {
 }
 
 .ballotix-story-header .section-kicker {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 10px;
     letter-spacing: .14em;
     margin: 0;
 }
 
 .ballotix-story-count {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 11px;
     color: #777;
 }
@@ -2083,7 +2083,7 @@ h2 span {
 
 .ballotix-story-index {
     display: block;
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 10px;
     letter-spacing: .12em;
     color: #e2463f;
@@ -2117,7 +2117,7 @@ h2 span {
 }
 
 .ballotix-story-line span {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 9px;
     letter-spacing: .1em;
     color: #777;
@@ -2218,7 +2218,7 @@ h2 span {
 }
 
 .ballotix-center-label {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 8px;
     letter-spacing: .12em;
     color: #999;
@@ -2257,7 +2257,7 @@ h2 span {
 }
 
 .ballotix-node-number {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 9px;
     color: #e2463f;
     margin-bottom: 10px;
@@ -2353,7 +2353,7 @@ h2 span {
 }
 
 .ballotix-system-indicator span:last-child {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 8px;
     letter-spacing: .1em;
     color: #888;
@@ -2387,7 +2387,7 @@ h2 span {
     right: 8vw;
     display: flex;
     justify-content: space-between;
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 8px;
     letter-spacing: .1em;
     color: #999;
@@ -5633,7 +5633,7 @@ html body .hero h1 em {
 .nbmc-openings .nbmc-eyebrow {
     display: block;
 
-    font-family: 'DM Mono', monospace;
+    font-family: 'Host Grotesk', monospace;
     font-size: 13px;
     font-weight: 500;
     line-height: 1.6;

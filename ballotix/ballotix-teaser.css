@@ -1,0 +1,179 @@
+/* =========================================================
+   BALLOTIX TEASER (homepage) — scoped to .bxt
+   Animated orbit background + "Explore Ballotix" button.
+   The full cinematic experience lives on ballotix.html
+   (ballotix.css + ballotix.js, unchanged).
+========================================================= */
+
+.bxt {
+    --bxt-red: #E50909;
+    --bxt-yellow: #FFC400;
+    --bxt-blue: #0B3F78;
+    --bxt-ivory: #F5F0DC;
+    --bxt-ink: #171717;
+
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: clamp(90px, 12vw, 150px) 8vw;
+    overflow: clip;
+    color: var(--bxt-ink);
+    background: linear-gradient(to bottom, var(--cream, #F6EFD2), var(--bxt-ivory) 20vh, var(--bxt-ivory) calc(100% - 20vh), var(--cream, #F6EFD2));
+}
+
+.bxt-mono {
+    font-family: 'Host Grotesk', monospace;
+    font-weight: 500;
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+/* ---------- animated background ---------- */
+.bxt-bg {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.bxt-glow {
+    position: absolute;
+    width: 90vmax;
+    height: 90vmax;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(229, 9, 9, .12), rgba(255, 196, 0, .06) 45%, transparent 72%);
+    animation: bxtBreathe 9s ease-in-out infinite alternate;
+}
+
+.bxt-rings {
+    position: absolute;
+    width: min(96vmin, 880px);
+    height: auto;
+    aspect-ratio: 1;
+}
+
+.bxt-rings circle {
+    fill: none;
+}
+
+.bxt-inner {
+    stroke: rgba(23, 23, 23, .14);
+}
+
+.bxt-dash {
+    stroke: rgba(229, 9, 9, .5);
+    stroke-dasharray: 2 8;
+}
+
+.bxt-outer {
+    stroke: rgba(229, 9, 9, .45);
+    stroke-width: 1.5;
+}
+
+.bxt-ticks {
+    stroke: rgba(229, 9, 9, .45);
+    stroke-width: 12;
+    stroke-dasharray: 1.5 29.9;
+}
+
+.bxt-runner {
+    fill: var(--bxt-red);
+}
+
+.bxt-node {
+    fill: var(--bxt-red);
+    animation: bxtPulse 4s ease-in-out infinite;
+}
+
+.bxt-n2 { animation-delay: 1s; }
+.bxt-n3 { animation-delay: 2s; }
+.bxt-n4 { animation-delay: 3s; }
+
+.bxt-spin {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: bxtSpin 60s linear infinite;
+}
+
+.bxt-rev { animation-duration: 90s; animation-direction: reverse; }
+.bxt-fast { animation-duration: 16s; }
+
+@keyframes bxtSpin { to { transform: rotate(360deg); } }
+@keyframes bxtBreathe { to { transform: scale(1.12); opacity: .8; } }
+@keyframes bxtPulse { 0%, 100% { opacity: .25; r: 6; } 50% { opacity: 1; r: 10; } }
+
+/* ---------- content ---------- */
+.bxt-inner-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+.bxt-kicker { color: #6b6457; }
+
+.bxt-line {
+    margin: 0 0 clamp(8px, 2vw, 24px);
+    font-size: clamp(22px, 2.4vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -.035em;
+}
+
+.bxt-logo {
+    width: clamp(220px, 24vw, 380px);
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+    -webkit-user-drag: none;
+}
+
+.bxt-tag {
+    color: #8a8273;
+    font-size: 9.5px;
+    letter-spacing: .2em;
+}
+
+.bxt-title {
+    margin: clamp(10px, 2vw, 22px) 0 0;
+    font-size: clamp(14px, 1.2vw, 17px);
+    letter-spacing: .02em;
+    color: var(--bxt-blue);
+    font-weight: 500;
+}
+
+.bxt-btn {
+    margin-top: clamp(14px, 2vw, 26px);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    border-radius: 999px;
+    background: var(--bxt-blue);
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    animation: bxtRing 2.8s infinite;
+    transition: background .25s, transform .25s;
+}
+
+.bxt-btn span { transition: transform .25s; }
+.bxt-btn:hover { background: var(--bxt-red); transform: translateY(-2px); }
+.bxt-btn:hover span { transform: translateX(6px); }
+.bxt-btn:focus-visible { outline: 2px solid var(--bxt-red); outline-offset: 4px; }
+
+@keyframes bxtRing {
+    0% { box-shadow: 0 0 0 0 rgba(229, 9, 9, .45); }
+    70%, 100% { box-shadow: 0 0 0 18px rgba(229, 9, 9, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bxt *, .bxt-btn { animation: none !important; }
+}

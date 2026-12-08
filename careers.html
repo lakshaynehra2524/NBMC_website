@@ -1411,7 +1411,9 @@
         submitButton.disabled = true;
 
         try {
-          const response = await fetch(`${API_BASE_URL}/public/nbmc/jobs/`);
+          const response = await fetch(
+            `${API_BASE_URL}/public/nbmc/jobs/${jobId}`
+          );
 
           const payload = await response.json();
 

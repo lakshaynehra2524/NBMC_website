@@ -2,9 +2,11 @@
    NBMC HOME — HERO + INDIA ATLAS (scoped to .hx)
    ---------------------------------------------------------
    One scroll-driven scene:
-     1. Centered headline over a faint, ghosted map of India
-     2. On scroll the headline lifts away, the map comes into
-        focus and the India-insights details arrive around it
+     1. Left-aligned headline beside the NBMC story globe
+     2. On scroll the headline slides away, the globe turns to
+        India, zooms in and hands over to the interactive state
+        map; the India-insights details arrive around it
+        (scroll back up and it all reverses)
    The atlas itself (data, click, search, years, legend) is
    still driven by home.js through the same element IDs.
    hero-atlas.js only adds the choreography + state highlight.
@@ -25,6 +27,7 @@
     --hx-line: rgba(9, 9, 9, .12);
     /* One knob for the map's colour mood: muted, warm, on-theme */
     --hx-map-filter: saturate(.48) sepia(.2) contrast(.93) brightness(1.03);
+    --hx-sp: clamp(18px, 5vw, 40px);   /* stacked-layout side padding */
 
     position: relative;
     background: var(--hx-bg);
@@ -48,7 +51,7 @@ html.intro-active .hx * {
     flex-direction: column;
     align-items: center;
     gap: clamp(28px, 5vw, 44px);
-    padding: clamp(40px, 8vw, 72px) clamp(18px, 5vw, 40px) clamp(56px, 10vw, 96px);
+    padding: clamp(40px, 8vw, 72px) var(--hx-sp) clamp(56px, 10vw, 96px);
 }
 
 .page-home .hx-stage>* {
@@ -92,40 +95,23 @@ html.intro-active .hx * {
 --------------------------------------------------------- */
 
 .page-home .hx-intro {
+    --hx-pad-x: max(24px, 8vw);
     position: relative;
     z-index: 6;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
     padding: 8px 0 28px;
-}
-
-/* soft cream scrim keeps the words crisp over the ghosted map */
-.page-home .hx-intro::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 46%;
-    width: min(120%, 980px);
-    height: 78%;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(closest-side, rgba(250, 249, 245, .82), rgba(250, 249, 245, .55) 55%, transparent 100%);
-    z-index: -1;
-    pointer-events: none;
 }
 
 .page-home .hx-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin: 0 0 clamp(18px, 3vh, 30px);
-    padding: 8px 16px 8px 12px;
-    border: 1px solid var(--hx-line);
-    border-radius: 999px;
-    background: rgba(255, 253, 247, .72);
-    font-family: 'Host Grotesk', monospace;
-    font-size: 10.5px;
+    margin: 0 0 clamp(16px, 2.6vh, 28px);
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
     letter-spacing: .16em;
     color: #3d3a34;
 }
@@ -162,17 +148,17 @@ html.intro-active .hx * {
 
 .page-home .hx-title {
     margin: 0;
-    font-size: clamp(56px, min(13.5vw, 16.5vh), 150px);
-    font-size: clamp(56px, min(13.5vw, 16.5svh), 150px);
+    font-size: clamp(56px, min(11vw, 17vh), 148px);
+    font-size: clamp(56px, min(11vw, 17svh), 148px);
     line-height: .86;
     color: var(--hx-ink);
-    text-align: center;
+    text-align: left;
 }
 
 .page-home .hx-line {
     display: block;
     overflow: hidden;
-    padding: 0 .06em .16em;
+    padding: 0 .06em .16em 0;
     margin-bottom: -.08em;
 }
 
@@ -203,7 +189,7 @@ html.intro-active .hx * {
 .page-home .hx-line:last-child .hx-word::after {
     content: "";
     position: absolute;
-    left: .04em;
+    left: 0;
     right: .1em;
     bottom: -.05em;
     height: .035em;
@@ -228,16 +214,25 @@ html.intro-active .hx * {
     }
 }
 
+.page-home .hx-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(100%, 700px);
+    margin-top: clamp(18px, 3.2vh, 32px);
+}
+
 .page-home .hx-copy {
-    max-width: 44ch;
-    margin: clamp(18px, 3.2vh, 32px) 0 0;
+    max-width: 38ch;
+    margin: 0;
     font-size: clamp(14px, 1.15vw, 16px);
     line-height: 1.7;
     color: #45423b;
 }
 
 .page-home .hx-cue {
-    margin-top: clamp(16px, 3vh, 28px);
+    flex: none;
     pointer-events: auto;
     position: relative;
     isolation: isolate;
@@ -271,18 +266,18 @@ html.intro-active .hx * {
     display: flex;
     justify-content: space-between;
     gap: 16px;
-    width: min(100%, 760px);
-    margin-top: clamp(28px, 5vh, 52px);
+    width: min(100%, 700px);
+    margin-top: clamp(24px, 4.5vh, 48px);
     padding-top: 14px;
     border-top: 1px solid rgba(0, 0, 0, .22);
-    font-family: 'Host Grotesk', monospace;
+    font-family: "DM Mono", monospace;
     font-size: 9px;
     letter-spacing: .12em;
 }
 
 .page-home .hx-side {
     display: none;
-    font-family: 'Host Grotesk', monospace;
+    font-family: "DM Mono", monospace;
     font-size: 9px;
     letter-spacing: .12em;
 }
@@ -474,10 +469,10 @@ html.intro-active .hx * {
     position: absolute;
     inset: 0;
     justify-content: center;
-    padding: 24px clamp(16px, 5vw, 48px) 64px;
+    padding: 24px var(--hx-pad-x) 64px;
     pointer-events: none;
     opacity: calc(1 - var(--hx-t, 0));
-    transform: translate3d(0, calc(var(--hx-t, 0) * -46px), 0) scale(calc(1 - var(--hx-t, 0) * .05));
+    transform: translate3d(calc(var(--hx-t, 0) * -90px), calc(var(--hx-t, 0) * -22px), 0);
     will-change: transform, opacity;
 }
 
@@ -487,11 +482,10 @@ html.intro-active .hx * {
 
 .page-home .hx--anim .hx-meta {
     position: absolute;
-    left: 50%;
+    left: var(--hx-pad-x);
     bottom: 18px;
     margin: 0;
-    width: min(88%, 760px);
-    transform: translateX(-50%);
+    width: min(calc(100% - var(--hx-pad-x) * 2), 700px);
 }
 
 .page-home .hx--anim .hx-mapcol {
@@ -508,8 +502,8 @@ html.intro-active .hx * {
 }
 
 .page-home .hx--anim .nbmc-atlas-svg {
-    opacity: calc(.16 + var(--hx-m, 0) * .84);
-    transform: scale(calc(.84 + var(--hx-m, 0) * .16));
+    opacity: var(--hx-m, 0);
+    transform: scale(calc(1.06 - var(--hx-m, 0) * .06));
     transform-origin: 50% 50%;
     will-change: transform, opacity;
 }
@@ -557,8 +551,8 @@ html.intro-active .hx * {
 --------------------------------------------------------- */
 
 .page-home .hx.hx--sticky {
-    height: 290vh;
-    height: 290svh;
+    height: 320vh;
+    height: 320svh;
 }
 
 .page-home .hx--sticky .hx-stage {
@@ -694,14 +688,16 @@ html.intro-active .hx * {
    can come into focus on screen, then released: details follow below. */
 .page-home .hx--flow .hx-center {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     height: calc(100vh - var(--hx-hdr));
-    height: calc((100svh - var(--hx-hdr)) * 1.85);
+    height: calc((100svh - var(--hx-hdr)) * 2.05);
     place-items: stretch;
 }
 
-.page-home .hx--flow .hx-intro,
-.page-home .hx--flow .hx-mapcol {
+.page-home .hx.hx--flow .hx-intro,
+.page-home .hx.hx--flow .story-globe-layer,
+.page-home .hx.hx--flow .hx-mapcol {
     grid-area: 1 / 1;
     align-self: start;
     position: sticky;
@@ -713,6 +709,11 @@ html.intro-active .hx * {
 
 .page-home .hx--flow .hx-intro {
     box-sizing: border-box;
+}
+
+/* the globe runs edge to edge even though the stacked layout has side padding */
+.page-home .hx.hx--flow .story-globe-layer {
+    margin-inline: calc(var(--hx-sp) * -1);
 }
 
 .page-home .hx--flow .nbmc-atlas-mapcard {
@@ -760,20 +761,38 @@ html.intro-active .hx * {
     }
 }
 
+@media (max-width: 1099px) {
+    .page-home .hx-intro {
+        --hx-pad-x: clamp(18px, 6vw, 56px);
+    }
+
+    .page-home .hx--anim .hx-intro {
+        justify-content: flex-start;
+        padding-top: clamp(22px, 5vh, 56px);
+    }
+
+    .page-home .hx-side {
+        display: none !important;
+    }
+}
+
 @media (max-width: 650px) {
     .page-home .hx-title {
-        font-size: clamp(54px, 18vw, 110px);
+        font-size: clamp(50px, 16.5vw, 104px);
     }
 
     .page-home .hx-eyebrow {
         font-size: 9.5px;
         letter-spacing: .13em;
-        padding: 7px 13px 7px 10px;
+    }
+
+    .page-home .hx-bottom {
+        gap: 16px;
     }
 
     .page-home .hx-copy {
-        font-size: 14.5px;
-        max-width: 32ch;
+        font-size: 14px;
+        max-width: 30ch;
     }
 
     .page-home .hx--anim .hx-meta {
@@ -787,7 +806,7 @@ html.intro-active .hx * {
     }
 
     .page-home .hx--anim .hx-meta {
-        justify-content: center;
+        justify-content: flex-start;
     }
 
     .page-home .hx .nbmc-atlas-title {
@@ -845,5 +864,209 @@ html.intro-active .hx * {
 
     .page-home .hx-eyebrow .eyebrow-dot::after {
         animation: none;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   STORY GLOBE (rendered by globe.js, driven by hero-atlas.js)
+--------------------------------------------------------- */
+
+.page-home .hx:not(.hx--anim) .story-globe-layer {
+    display: none;
+}
+
+.page-home .hx .story-globe-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    --cx: 50%;
+    --cy: 50%;
+    --spot: 0;
+}
+
+/* soft lens that follows the pointer around the globe */
+.page-home .hx .story-globe-layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle 320px at var(--cx) var(--cy), rgba(228, 54, 54, calc(var(--spot) * .09)), rgba(255, 253, 247, calc(var(--spot) * .35)) 45%, transparent 100%);
+    pointer-events: none;
+}
+
+.page-home .hx .story-globe-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.page-home .hx .story-globe-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.page-home .hx .sg-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    white-space: nowrap;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--hx-ink);
+}
+
+.page-home .hx .sg-label i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--hx-red);
+}
+
+.page-home .hx .sg-label.is-hub i {
+    background: var(--hx-ink);
+}
+
+/* no WebGL: a quiet CSS globe keeps the right-hand side alive */
+.page-home .hx .story-globe-layer.is-fallback .story-globe-canvas {
+    display: none;
+}
+
+.page-home .hx .story-globe-layer.is-fallback::after {
+    content: "";
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    width: min(46vh, 34vw);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    border: 1px solid rgba(228, 54, 54, .4);
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 253, 247, .9), rgba(228, 54, 54, .08) 70%),
+        repeating-linear-gradient(0deg, transparent 0 22px, rgba(228, 54, 54, .14) 22px 23px);
+    opacity: var(--hx-g, 1);
+}
+
+/* globe hover card / zoom controls (positioned by globe.js) */
+.globe-ui {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+}
+
+.globe-info {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 150px;
+    padding: 10px 14px 11px;
+    border-radius: 12px;
+    border: 1px solid rgba(9, 9, 9, .12);
+    background: rgba(255, 253, 247, .94);
+    box-shadow: 0 14px 40px rgba(9, 9, 9, .12);
+    opacity: 0;
+    transition: opacity .18s ease;
+}
+
+.globe-info.is-on {
+    opacity: 1;
+}
+
+.globe-info-tag {
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(9, 9, 9, .5);
+}
+
+.globe-info.is-selected .globe-info-tag {
+    color: var(--hx-red);
+}
+
+.globe-info-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+}
+
+.globe-info-region {
+    font-size: 11px;
+    color: #5c5a54;
+}
+
+.globe-controls {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 999px;
+    border: 1px solid rgba(9, 9, 9, .12);
+    background: rgba(255, 253, 247, .92);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+.globe-controls.is-on {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.globe-controls button {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--hx-ink);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.globe-controls button:hover,
+.globe-controls button:focus-visible {
+    background: var(--hx-red);
+    color: #fff;
+}
+
+body.globe-cur-pointer,
+body.globe-cur-pointer * {
+    cursor: pointer;
+}
+
+body.globe-cur-grab,
+body.globe-cur-grab * {
+    cursor: grab;
+}
+
+body.globe-cur-grabbing,
+body.globe-cur-grabbing * {
+    cursor: grabbing;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .globe-controls {
+        display: none;
     }
 }

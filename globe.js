@@ -36,7 +36,8 @@
         ambient: 1,       // background environment strength (scroll-driven)
         interactive: 1,   // 0 while the globe should ignore the pointer (brand reveal)
         progress: 0,      // overall story progress, used to relax user offsets
-        brandDim: 0       // how present the NBMC lettering is over the globe
+        brandDim: 0,      // how present the NBMC lettering is over the globe
+        flat: 0           // 0 = normal perspective, 1 = near-orthographic (used when the globe hands over to the flat India map)
     };
 
     const api = {
@@ -1361,6 +1362,17 @@
         updateInteraction(dt, op);
         rNow = state.r * user.zoom;
 
+        /* Optional "long lens": camera moves back and the field of view
+           narrows so the z = 0 plane keeps its scale, but a large, zoomed-in
+           globe no longer distorts like a fisheye. */
+        const flatK = clamp01(state.flat || 0);
+        const camDist = 10 + 30 * flatK;
+        if (Math.abs(camera.position.z - camDist) > 1e-4) {
+            camera.position.z = camDist;
+            camera.fov = (2 * Math.atan(Math.tan(15 * D2R) * 10 / camDist)) / D2R;
+            camera.updateProjectionMatrix();
+        }
+
         /* Screen position → world (z = 0 plane) */
         const unitsPerPx = (2 * camera.position.z * Math.tan((camera.fov * D2R) / 2)) / H;
         posGroup.position.set((state.x - W / 2) * unitsPerPx, -(state.y - H / 2) * unitsPerPx, 0);
@@ -1376,8 +1388,8 @@
             lockTurns = null;
         }
         const target = FOCUS.spin + (lockTurns || 0) * Math.PI * 2 + state.focusSweep;
-        spinGroup.rotation.y = lerp(free, target, state.focus) + pointerX * 0.14 + user.yaw;
-        tiltGroup.rotation.x = lerp(HERO_VIEW.tilt, FOCUS.tilt, state.focus) + pointerY * 0.08 + user.pitch;
+        spinGroup.rotation.y = lerp(free, target, state.focus) + pointerX * 0.14 * (1 - state.focus) + user.yaw;
+        tiltGroup.rotation.x = lerp(HERO_VIEW.tilt, FOCUS.tilt, state.focus) + pointerY * 0.08 * (1 - state.focus) + user.pitch;
         ringSpin.rotation.z = -(state.spin * 0.6 + time * 0.05);
 
         updateCursor(dt, op);

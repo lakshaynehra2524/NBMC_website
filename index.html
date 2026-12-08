@@ -485,8 +485,14 @@
             </div>
           </div>
 
-          <!-- Centre: headline floats over the ghosted map -->
+          <!-- Centre: headline on the left, globe on the right, then the India map -->
           <div class="hx-center">
+            <!-- NBMC story globe (rendered by globe.js, driven by hero-atlas.js) -->
+            <div class="story-globe-layer" aria-hidden="true">
+              <canvas class="story-globe-canvas"></canvas>
+              <div class="story-globe-labels"></div>
+            </div>
+
             <div class="hx-intro">
               <div class="hx-eyebrow eyebrow">
                 <span class="eyebrow-dot"></span>
@@ -497,12 +503,14 @@
                 <span class="hx-line"><span class="hx-word">Technology.</span></span>
                 <span class="hx-line"><span class="hx-word">Impact.</span></span>
               </h1>
-              <p class="hx-copy">
-                We bring research, data and technology together to make
-                complex realities easier to understand — and meaningful
-                action easier to take.
-              </p>
-              <a class="round-link hx-cue" href="#india-experience" aria-label="Explore India insights" data-magnetic="0.4">↓</a>
+              <div class="hx-bottom">
+                <p class="hx-copy">
+                  We bring research, data and technology together to make
+                  complex realities easier to understand — and meaningful
+                  action easier to take.
+                </p>
+                <a class="round-link hx-cue" href="#india-experience" aria-label="Explore India insights" data-magnetic="0.4">↓</a>
+              </div>
               <div class="hx-meta">
                 <span>INDEPENDENT THINKING. INFORMED ACTION.</span>
                 <span>01 / 03</span>
@@ -1042,6 +1050,21 @@
 =========================================================== -->
 
   <!-- Entrance intro timeline (runs first so it starts immediately) -->
+  <!-- Globe hover card + zoom controls (positioned by globe.js) -->
+  <div class="globe-ui">
+    <div class="globe-info" role="status">
+      <span class="globe-info-tag"></span>
+      <strong class="globe-info-name"></strong>
+      <span class="globe-info-region"></span>
+    </div>
+    <div class="globe-live sr-only" aria-live="polite"></div>
+    <div class="globe-controls" role="group" aria-label="Globe controls">
+      <button type="button" data-globe="in" aria-label="Zoom in">+</button>
+      <button type="button" data-globe="out" aria-label="Zoom out">−</button>
+      <button type="button" data-globe="reset" aria-label="Reset globe">↺</button>
+    </div>
+  </div>
+
   <script src="intro.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
@@ -1056,6 +1079,9 @@
   <script src="home.js"></script>
 
   <!-- Hero + India atlas scroll scene (choreography only; atlas logic stays in home.js) -->
+  <!-- NBMC story globe (Three.js r134 is loaded above) -->
+  <script src="globe.js"></script>
+
   <script src="hero-atlas.js"></script>
 
 

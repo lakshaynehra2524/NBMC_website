@@ -1169,6 +1169,20 @@ body.globe-cur-grabbing * {
 }
 .page-home .nbmc-state-maphead { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:8px; }
 .page-home .nbmc-map-context { margin:0; font-family:'DM Sans',sans-serif; font-size:13px; color:#4e4b44; }
+.page-home .nbmc-district-mapbox {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 360px;
+  max-height: calc(100vh - 220px);
+}
+.page-home .nbmc-district-mapbox .nbmc-district-svg {
+  width: 100%; height: 100%; min-height: 0; max-height: none;
+}
+.page-home .nbmc-ac-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 3;
+}
 .page-home .nbmc-district-svg {
   width: 100%; height: 100%; min-height: 360px; flex: 1;
   max-height: calc(100vh - 220px); display: block;
@@ -1319,92 +1333,45 @@ body.globe-cur-grabbing * {
 .page-home .nbmc-ac-shape.is-active { fill: rgba(228,54,54,0.22); stroke: #b93a33; stroke-width: 2; }
 
 /* =========================================================
-   TABLET + MOBILE FLOW RESET
-   The scroll scene pins the headline, globe and map on top of
-   each other inside one grid cell. On narrow screens the pinned
-   headline then overlaps the India-insights panels below it.
-   Reflow to a plain, readable stack instead of shrinking the
-   desktop choreography.
+   TABLET + MOBILE FLOW TWEAKS
+   The scroll scene keeps the desktop choreography (headline ->
+   globe -> map) on narrow screens. Only spacing is adjusted so
+   text stays inside its column.
    ========================================================= */
 @media (max-width: 1099px) {
-    .page-home .hx--flow .hx-center {
-        display: flex;
-        flex-direction: column;
-        height: auto;
-        min-height: 0;
-        gap: clamp(20px, 5vw, 40px);
-    }
-
-    .page-home .hx.hx--flow .hx-intro,
-    .page-home .hx.hx--flow .story-globe-layer,
-    .page-home .hx.hx--flow .hx-mapcol {
-        position: relative;
-        top: auto;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        grid-area: auto;
-        align-self: stretch;
-        height: auto;
-        min-height: 0;
+    .page-home .hx--anim .hx-intro {
+        transform: translate3d(0, calc(var(--hx-t, 0) * -14px), 0);
     }
 
     .page-home .hx--flow .hx-intro {
-        opacity: 1;
-        transform: none;
-        pointer-events: auto;
-        padding: clamp(18px, 5vw, 40px) 0 clamp(4px, 1.5vw, 10px);
+        --hx-pad-x: clamp(18px, 6vw, 56px);
+        padding-bottom: clamp(14px, 3vw, 24px);
     }
 
-    .page-home .hx--flow .hx-intro.is-gone {
-        visibility: visible;
+    .page-home .hx--flow .hx-title {
+        font-size: clamp(44px, 13.5vw, 92px);
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .page-home .hx--flow .hx-bottom {
+        max-width: 100%;
+    }
+
+    .page-home .hx--flow .hx-copy {
+        max-width: min(34ch, 100%);
     }
 
     .page-home .hx--flow .hx-meta {
-        position: static;
         width: 100%;
-        margin-top: clamp(18px, 4vw, 28px);
-    }
-
-    .page-home .hx--flow .story-globe-layer {
-        margin-inline: 0;
-        height: clamp(230px, 40svh, 400px);
-    }
-
-    .page-home .hx--flow .hx-mapcol {
-        display: flex;
-        justify-content: center;
-    }
-
-    .page-home .hx--flow .nbmc-atlas-mapcard {
-        width: 100%;
-        height: auto;
-        max-width: 520px;
-        margin: 0 auto;
-        aspect-ratio: 1000 / 1115;
-    }
-
-    .page-home .hx--flow .nbmc-atlas-svg {
-        width: 100%;
-        height: 100%;
-        opacity: 1;
-        transform: none;
-    }
-
-    .page-home .hx--flow .hx-anchor {
-        position: relative;
-        top: auto;
+        max-width: 100%;
+        flex-wrap: wrap;
+        row-gap: 6px;
     }
 
     .page-home .hx--flow .hx-stage {
         padding-bottom: clamp(40px, 8vw, 72px);
     }
-
-    .page-home .hx--flow .hx-left,
-    .page-home .hx--flow .hx-right,
-    .page-home .hx--flow .hx-foot {
-        opacity: 1;
-        transform: none;
-    }
 }
+
 

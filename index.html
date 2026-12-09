@@ -557,7 +557,10 @@
                         </div>
                         <button type="button" class="nbmc-map-reset" id="nbmcMapReset" hidden>Back to districts</button>
                       </div>
-                      <svg class="nbmc-district-svg" id="nbmcDistrictSvg" viewBox="0 0 1000 1115" role="img" aria-label="Selected state district map"></svg>
+                      <div class="nbmc-district-mapbox">
+                        <svg class="nbmc-district-svg" id="nbmcDistrictSvg" viewBox="0 0 1000 1115" role="img" aria-label="Selected state district map"></svg>
+                        <canvas class="nbmc-ac-canvas" id="nbmcAcCanvas" aria-hidden="true"></canvas>
+                      </div>
                       <div class="nbmc-atlas-tip nbmc-district-tip" id="nbmcDistrictTip" hidden></div>
                       <p class="nbmc-district-note" id="nbmcDistrictNote"></p>
                     </div>

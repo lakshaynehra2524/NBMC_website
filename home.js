@@ -596,6 +596,8 @@
     const aboutEl = document.getElementById("nbmcStateAboutText");
     const aboutMetaEl = document.getElementById("nbmcStateAboutMeta");
     const dSvg = document.getElementById("nbmcDistrictSvg");
+    const acCanvas = document.getElementById("nbmcAcCanvas");
+    const acCtx = acCanvas ? acCanvas.getContext("2d") : null;
     const dTip = document.getElementById("nbmcDistrictTip");
     const dNote = document.getElementById("nbmcDistrictNote");
     const dList = document.getElementById("nbmcDistrictList");
@@ -722,43 +724,98 @@
       activeDistrict = null;
       dSvg.querySelectorAll(".nbmc-district-shape.is-active").forEach(n=>n.classList.remove("is-active"));
       dSvg.querySelectorAll(".nbmc-district-shape.is-dimmed").forEach(n=>n.classList.remove("is-dimmed"));
+      dSvg.querySelectorAll(".nbmc-district-label").forEach(n=>{ n.style.display = ""; });
       dList.querySelectorAll(".nbmc-district-btn.is-active").forEach(n=>n.classList.remove("is-active"));
       selectionBody.innerHTML = '<p class="nbmc-selection-empty">Click a district to see assembly constituencies and booth details (when data is available).</p>';
       mapLevelLabel.textContent = "District map";
       mapContext.textContent = "District boundaries";
       mapReset.hidden = true;
       if (fullStateViewBox) dSvg.setAttribute('viewBox', fullStateViewBox);
+      if (acCtx && acCanvas) acCtx.clearRect(0, 0, acCanvas.width, acCanvas.height);
       // remove AC overlay if any
       const overlay = dSvg.querySelector('#nbmcAcOverlay'); if (overlay) overlay.remove();
     }
 
     function renderAcOverlay(district, slug) {
-      const existing = dSvg.querySelector('#nbmcAcOverlay'); if (existing) existing.remove();
+      if (!acCtx || !acCanvas) return;
       const acs = district.acs || district.constituencies || [];
+      const rect = dSvg.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width));
+      const ch = Math.max(1, Math.round(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      acCanvas.width = Math.round(cw * dpr);
+      acCanvas.height = Math.round(ch * dpr);
+      acCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      acCtx.clearRect(0, 0, cw, ch);
       if (!Array.isArray(acs) || !acs.length) return;
-      const g = document.createElementNS('http://www.w3.org/2000/svg','g');
-      g.setAttribute('id','nbmcAcOverlay');
-      acs.forEach((ac, i) => {
+
+      const vb = (dSvg.getAttribute("viewBox") || "0 0 1000 1115").split(/\s+/).map(Number);
+      const scale = Math.min(cw / vb[2], ch / vb[3]);
+      const ox = (cw - vb[2] * scale) / 2;
+      const oy = (ch - vb[3] * scale) / 2;
+      const tx = x => ox + (x - vb[0]) * scale;
+      const ty = y => oy + (y - vb[1]) * scale;
+
+      acCtx.save();
+      acCtx.translate(ox - vb[0] * scale, oy - vb[1] * scale);
+      acCtx.scale(scale, scale);
+      acs.forEach((ac) => {
         if (!ac.d) return;
-        const p = document.createElementNS('http://www.w3.org/2000/svg','path');
-        p.setAttribute('d', ac.d);
-        p.setAttribute('class','nbmc-ac-shape');
-        p.setAttribute('data-ac-index', String(i));
-        p.innerHTML = '<title>'+(ac.name||'Constituency')+(ac.number?(' (AC '+ac.number+')'):'')+'</title>';
-        p.addEventListener('click', () => {
-          const btn = selectionBody.querySelector('.nbmc-ac-btn[data-ac-index="'+i+'"]');
-          if (btn) btn.click();
-        });
-        g.appendChild(p);
-        if (ac.lx && ac.ly) {
-          const t = document.createElementNS('http://www.w3.org/2000/svg','text');
-          t.setAttribute('x', ac.lx); t.setAttribute('y', ac.ly);
-          t.setAttribute('class','nbmc-ac-label');
-          t.textContent = ac.name || '';
-          g.appendChild(t);
-        }
+        const p = new Path2D(ac.d);
+        acCtx.fillStyle = "rgba(228, 54, 54, 0.10)";
+        acCtx.strokeStyle = "rgba(185, 58, 51, 0.95)";
+        acCtx.lineWidth = 1.5 / scale;
+        acCtx.fill(p);
+        acCtx.stroke(p);
       });
-      dSvg.appendChild(g);
+      acCtx.restore();
+
+      // AC name labels, collision-aware, in screen space
+      const fontSize = Math.max(9, Math.min(12, cw * 0.012));
+      acCtx.font = "500 " + fontSize + 'px "Host Grotesk", sans-serif';
+      acCtx.textAlign = "center";
+      acCtx.textBaseline = "middle";
+      const placed = [];
+      let shown = 0;
+      acs.forEach((ac) => {
+        if (shown >= 10 || ac.lx == null || ac.ly == null || !ac.name) return;
+        const label = String(ac.name).replace(/\s*\(SC\)\s*/i, "");
+        const x = tx(ac.lx), y = ty(ac.ly);
+        if (x < 6 || y < 6 || x > cw - 6 || y > ch - 6) return;
+        const w = acCtx.measureText(label).width + 6;
+        const h = fontSize + 4;
+        const box = { x: x - w / 2, y: y - h / 2, w: w, h: h };
+        if (placed.some((b) => !(box.x + box.w < b.x || b.x + b.w < box.x || box.y + box.h < b.y || b.y + b.h < box.y))) return;
+        placed.push(box);
+        shown++;
+        acCtx.lineWidth = 3;
+        acCtx.strokeStyle = "rgba(251, 248, 238, 0.95)";
+        acCtx.strokeText(label, x, y);
+        acCtx.fillStyle = "#5a2622";
+        acCtx.fillText(label, x, y);
+      });
+
+      // Selected district title chip (top-left of map)
+      const title = district.n;
+      const countTxt = acs.length + (acs.length === 1 ? " AC" : " ACs");
+      const fs2 = Math.max(11, Math.min(14, cw * 0.016));
+      acCtx.font = "700 " + fs2 + 'px "Host Grotesk", sans-serif';
+      const tw = Math.max(acCtx.measureText(title).width, acCtx.measureText(countTxt).width) + 20;
+      const th = fs2 * 2.6;
+      acCtx.fillStyle = "rgba(255, 253, 247, 0.94)";
+      acCtx.strokeStyle = "rgba(185, 58, 51, 0.55)";
+      acCtx.lineWidth = 1;
+      acCtx.beginPath();
+      if (acCtx.roundRect) acCtx.roundRect(12, 12, tw, th, 8); else acCtx.rect(12, 12, tw, th);
+      acCtx.fill();
+      acCtx.stroke();
+      acCtx.textAlign = "left";
+      acCtx.textBaseline = "top";
+      acCtx.fillStyle = "#1c1c1c";
+      acCtx.fillText(title, 22, 18);
+      acCtx.font = "500 " + (fs2 - 2) + 'px "Host Grotesk", sans-serif';
+      acCtx.fillStyle = "#8a2e2a";
+      acCtx.fillText(countTxt, 22, 20 + fs2 * 1.15);
     }
 
     async function loadDistrictAcData(slug, district) {
@@ -779,6 +836,7 @@
       dSvg.querySelectorAll(".nbmc-district-shape").forEach(n=>n.classList.add("is-dimmed"));
       const match = Array.from(dSvg.querySelectorAll(".nbmc-district-shape")).find(p => p.getAttribute("data-name") === district.n);
       if (match) { match.classList.add("is-active"); match.classList.remove("is-dimmed"); }
+      dSvg.querySelectorAll(".nbmc-district-label").forEach(n => { n.style.display = "none"; });
       dList.querySelectorAll(".nbmc-district-btn").forEach(btn => btn.classList.toggle("is-active", btn.dataset.name === district.n));
       mapLevelLabel.textContent = "District selected";
       mapContext.textContent = district.n + " ? zoomed view";
@@ -833,6 +891,14 @@
           }
         });
       }
+
+      // Keep the drill-down result visible: bring the selection card into view
+      const detailCol = document.getElementById("nbmcStateDetail");
+      const selPanel = document.getElementById("nbmcSelectionPanel");
+      if (detailCol && selPanel) {
+        const delta = selPanel.getBoundingClientRect().top - detailCol.getBoundingClientRect().top;
+        detailCol.scrollTo({ top: Math.max(0, detailCol.scrollTop + delta - 10), behavior: "smooth" });
+      }
     }
 
     function renderDistricts(slug) {
@@ -886,6 +952,9 @@
         p.addEventListener("keydown", (e) => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); renderSelection(dist, slug); } });
         frag.appendChild(p);
       });
+      const labelFont = Math.max(3, Math.min(9, w * 0.012));
+      const labelBoxes = [];
+      const labelCandidates = [];
       districts.forEach((dist) => {
         const nums = dist.d.match(numRe) || [];
         let dx=0,dy=0;
@@ -895,10 +964,21 @@
           dx=hx-lx; dy=hy-ly;
         }
         if (dx < labelMin && dy < labelMin) return;
+        labelCandidates.push({ dist, area: dx * dy });
+      });
+      labelCandidates.sort((a,b)=>b.area-a.area).forEach(({ dist }) => {
+        const text = dist.n;
+        const estW = Math.max(labelFont, text.length * labelFont * 0.52);
+        const estH = labelFont * 1.3;
+        const box = { x: dist.x - estW/2, y: dist.y - estH/2, w: estW, h: estH };
+        if (labelBoxes.some(b => !(box.x + box.w < b.x || b.x + b.w < box.x || box.y + box.h < b.y || b.y + b.h < box.y))) return;
+        labelBoxes.push(box);
         const t = document.createElementNS("http://www.w3.org/2000/svg","text");
         t.setAttribute("x", dist.x); t.setAttribute("y", dist.y);
-        t.setAttribute("class","nbmc-district-label" + (Math.min(dx,dy) < labelMin*1.6 ? " is-small" : ""));
-        t.textContent = dist.n;
+        t.setAttribute("class","nbmc-district-label");
+        t.style.fontSize = labelFont.toFixed(2) + "px";
+        t.style.strokeWidth = Math.max(0.6, labelFont * 0.3).toFixed(2) + "px";
+        t.textContent = text;
         labelsFrag.appendChild(t);
       });
       dSvg.appendChild(frag);

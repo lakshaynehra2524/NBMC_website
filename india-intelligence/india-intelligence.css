@@ -309,8 +309,8 @@ body.page-india-intel [tabindex]:focus-visible {
     gap: 32px;
     min-height: unset;
   }
-  .ii-year-col { order: 1; }
-  .ii-map-wrap { order: 2; }
+  .ii-map-wrap { order: 1; }
+  .ii-year-col { order: 2; }
   .ii-state-panel { order: 3; max-width: none; }
 }
 
@@ -967,6 +967,8 @@ body.page-india-intel .mobile-menu { display: none; }
 
 @media (max-width: 600px) {
   .ii-hero-meta { width: 100%; justify-content: space-between; gap: 14px; }
+  .ii-meta-num { font-size: 1.5rem; }
+  .ii-meta-lbl { white-space: normal; font-size: 8px; letter-spacing: 0.12em; }
   .ii-map-controls { left: 12px; bottom: 12px; }
   .ii-map-btn { width: 34px; height: 34px; }
   .ii-map-status { top: 10px; left: 10px; font-size: 9px; }
@@ -975,6 +977,13 @@ body.page-india-intel .mobile-menu { display: none; }
   .ii-search-meta { grid-column: 2; margin-left: 0; }
   .ii-depth-step { padding: 6px 7px; font-size: 8px; letter-spacing: 0.08em; }
   .ii-year-btn { min-width: 4.2rem; padding: 8px 12px; font-size: 11px; }
+}
+
+@media (max-width: 380px) {
+  .ii-hero-meta { gap: 10px; }
+  .ii-meta-num { font-size: 1.3rem; }
+  .ii-meta-lbl { font-size: 7.5px; letter-spacing: 0.08em; }
+  .ii-depth-step { padding: 5px 6px; font-size: 7.5px; }
 }
 
 /* ---------------------------------------------------------

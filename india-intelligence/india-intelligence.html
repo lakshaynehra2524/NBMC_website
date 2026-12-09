@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F6EFD2">
-  <meta name="description" content="NBMC India Intelligence — Explore India’s electoral landscape through research, constituency-level intelligence and data-driven insights.">
+  <meta name="description" content="NBMC India Intelligence - Explore India's electoral landscape through research, constituency-level intelligence and data-driven insights.">
   <title>NBMC | India Intelligence</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,14 +52,21 @@
   <main id="ii-main">
     <section class="ii-hero" aria-labelledby="ii-hero-heading">
       <div class="ii-hero-inner">
-        <p class="ii-eyebrow">INDIA INTELLIGENCE</p>
+        <p class="ii-eyebrow"><span class="ii-eyebrow-rule" aria-hidden="true"></span>INDIA INTELLIGENCE</p>
         <h1 id="ii-hero-heading" class="ii-hero-title">
           <span class="ii-hero-line">Understanding India.</span>
           <span class="ii-hero-line ii-hero-line--accent">One state at a time.</span>
         </h1>
-        <p class="ii-hero-desc">
-          Explore India’s electoral landscape through research, constituency-level intelligence and data-driven insights.
-        </p>
+        <div class="ii-hero-foot">
+          <p class="ii-hero-desc">
+            Explore India's electoral landscape through research, constituency-level intelligence and data-driven geographic insight.
+          </p>
+          <ul class="ii-hero-meta" aria-label="Atlas coverage">
+            <li><span class="ii-meta-num">36</span><span class="ii-meta-lbl">States &amp; UTs</span></li>
+            <li><span class="ii-meta-num">543</span><span class="ii-meta-lbl">Lok Sabha seats</span></li>
+            <li><span class="ii-meta-num">04</span><span class="ii-meta-lbl">Election cycles</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -67,61 +74,169 @@
       <div class="ii-atlas-shell">
         <h2 id="ii-atlas-heading" class="sr-only">Interactive India electoral atlas</h2>
 
-        <div class="ii-atlas-stage" id="iiAtlasLayout">
-          <aside class="ii-state-panel" id="iiStatePanel" aria-label="Selected state information">
-            <p class="ii-panel-kicker">Selected state</p>
-            <h3 class="ii-panel-state-name" id="iiPanelStateName">India</h3>
-            <p class="ii-panel-sub" id="iiPanelSub">Hover or click a state on the map to explore.</p>
+        <div class="ii-topbar">
+          <nav class="ii-breadcrumb" id="iiBreadcrumb" aria-label="Map navigation">
+            <button type="button" class="ii-crumb is-current" data-level="india">India</button>
+          </nav>
+          <div class="ii-topbar-actions">
+            <label class="ii-search" for="iiSearch">
+              <span class="ii-search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="M16.2 16.2 21 21"/></svg>
+              </span>
+              <input id="iiSearch" class="ii-search-input" type="search" placeholder="Search state, district, constituency" autocomplete="off" spellcheck="false">
+            </label>
+            <button type="button" class="ii-reset-btn" id="iiResetBtn" title="Reset to India view">Reset view</button>
+          </div>
+        </div>
 
-            <dl class="ii-panel-stats">
+        <div class="ii-search-results" id="iiSearchResults" aria-live="polite"></div>
+
+        <div class="ii-atlas-stage" id="iiAtlasLayout">
+          <aside class="ii-state-panel" id="iiStatePanel" aria-label="Geographic information panel">
+            <div class="ii-panel-head">
+              <p class="ii-panel-kicker" id="iiPanelKicker">National overview</p>
+              <span class="ii-panel-index" id="iiPanelIndex">01</span>
+            </div>
+            <h3 class="ii-panel-state-name" id="iiPanelStateName">India</h3>
+            <p class="ii-panel-sub" id="iiPanelSub">Select a state to expand its boundaries and explore districts, constituencies and booth locations.</p>
+
+            <dl class="ii-panel-stats" id="iiPanelStats">
               <div class="ii-stat-row">
-                <dt>Total Lok Sabha seats</dt>
-                <dd id="iiStatTotal">—</dd>
+                <dt id="iiStatLabel1">Total Lok Sabha seats</dt>
+                <dd id="iiStatValue1">—</dd>
               </div>
               <div class="ii-stat-row">
-                <dt id="iiStatLeaderLabel">Leading party seats</dt>
-                <dd id="iiStatLeaderSeats">—</dd>
+                <dt id="iiStatLabel2">Leading party seats</dt>
+                <dd id="iiStatValue2">—</dd>
               </div>
               <div class="ii-stat-row">
-                <dt>Seat share</dt>
-                <dd id="iiStatShare">—</dd>
+                <dt id="iiStatLabel3">Seat share</dt>
+                <dd id="iiStatValue3">—</dd>
+              </div>
+              <div class="ii-stat-row">
+                <dt id="iiStatLabel4">Geographic note</dt>
+                <dd id="iiStatValue4" class="ii-stat-note">Official boundaries</dd>
               </div>
             </dl>
 
             <div class="ii-panel-foot">
               <span class="ii-panel-year-tag" id="iiPanelYearTag">Year 2024</span>
-              <a class="ii-panel-cta" href="../analytics.html" id="iiPanelCta">View details <span aria-hidden="true">→</span></a>
+              <span class="ii-panel-source" id="iiPanelSource">Source: NBMC atlas data</span>
+            </div>
+
+            <div class="ii-panel-list" id="iiPanelListWrap" hidden>
+              <p class="ii-panel-list-title" id="iiPanelListTitle">Districts</p>
+              <ul class="ii-panel-list-items" id="iiPanelList"></ul>
             </div>
           </aside>
 
           <div class="ii-map-wrap">
             <div class="ii-map-card" id="iiMapCard">
-              <div class="ii-map-connector" id="iiMapConnector" aria-hidden="true">
-                <span class="ii-map-connector-line"></span>
-                <span class="ii-map-connector-dot"></span>
+              <div class="ii-map-status" id="iiMapStatus" aria-live="polite">
+                <span class="ii-map-status-dot"></span>
+                <span id="iiMapStatusText">Loading national map…</span>
               </div>
-              <svg class="ii-atlas-svg" id="iiAtlasSvg" viewBox="0 0 1000 1115" role="img" aria-describedby="iiAtlasSvgDesc">
-                <desc id="iiAtlasSvgDesc">Map of India showing states coloured by leading party for the selected election year. Click a state for details.</desc>
-              </svg>
-              <div class="ii-atlas-tip" id="iiAtlasTip" hidden></div>
+
+              <div class="ii-map-stage" id="iiMapStage">
+                <svg class="ii-atlas-svg" id="iiAtlasSvg" viewBox="0 0 1000 1115" role="img" aria-label="Interactive India electoral map">
+                  <defs>
+                    <filter id="ii-glow" x="-5%" y="-5%" width="110%" height="120%">
+                      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1c1c1c" flood-opacity="0.12"/>
+                    </filter>
+                    <filter id="ii-glow-soft" x="-5%" y="-5%" width="110%" height="120%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1c1c1c" flood-opacity="0.10"/>
+                    </filter>
+                    <radialGradient id="ii-vignette" cx="50%" cy="46%" r="62%">
+                      <stop offset="60%" stop-color="#F6EFD2" stop-opacity="0"/>
+                      <stop offset="100%" stop-color="#F6EFD2" stop-opacity="0.85"/>
+                    </radialGradient>
+                    <pattern id="ii-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(228,54,54,0.28)" stroke-width="1"/>
+                    </pattern>
+                  </defs>
+                  <rect class="ii-vignette" x="-400" y="-400" width="1800" height="1915" fill="url(#ii-vignette)" pointer-events="none"/>
+                  <g id="iiLayerBase"></g>
+                  <g id="iiLayerStates"></g>
+                  <g id="iiLayerDistricts"></g>
+                  <g id="iiLayerACs"></g>
+                  <g id="iiLayerBooths"></g>
+                  <g id="iiLayerLabels"></g>
+                  <g id="iiLayerHighlight"></g>
+                </svg>
+                <div class="ii-atlas-tip" id="iiAtlasTip" hidden></div>
+                <div class="ii-booth-popout" id="iiBoothPopout" hidden></div>
+
+                <div class="ii-map-controls" aria-label="Map controls">
+                  <button type="button" class="ii-map-btn" id="iiZoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+                  <button type="button" class="ii-map-btn" id="iiZoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+                  <button type="button" class="ii-map-btn ii-map-btn--back" id="iiBackBtn" aria-label="Go back one level" title="Back">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ii-map-foot">
+                <div class="ii-map-hint" id="iiMapHint">
+                  <span class="ii-map-hint-dot"></span>
+                  <span id="iiMapHintText">Click a state to expand</span>
+                </div>
+
+                <ol class="ii-depth-rail" id="iiDepthRail" aria-label="Geographic depth">
+                  <li class="ii-depth-item is-active" data-step="india">
+                    <button type="button" class="ii-depth-step" data-level="india">
+                      <span class="ii-depth-dot" aria-hidden="true"></span>
+                      <span class="ii-depth-label">State</span>
+                    </button>
+                  </li>
+                  <li class="ii-depth-item" data-step="state">
+                    <button type="button" class="ii-depth-step" data-level="state" disabled>
+                      <span class="ii-depth-dot" aria-hidden="true"></span>
+                      <span class="ii-depth-label">District</span>
+                    </button>
+                  </li>
+                  <li class="ii-depth-item" data-step="district">
+                    <button type="button" class="ii-depth-step" data-level="district" disabled>
+                      <span class="ii-depth-dot" aria-hidden="true"></span>
+                      <span class="ii-depth-label">Constituency</span>
+                    </button>
+                  </li>
+                  <li class="ii-depth-item" data-step="ac">
+                    <button type="button" class="ii-depth-step" data-level="ac" disabled>
+                      <span class="ii-depth-dot" aria-hidden="true"></span>
+                      <span class="ii-depth-label">Booth</span>
+                    </button>
+                  </li>
+                </ol>
+              </div>
             </div>
           </div>
 
           <div class="ii-year-col" aria-label="Election year selector">
-            <p class="ii-year-heading">Year</p>
+            <p class="ii-year-heading">Election year</p>
             <div class="ii-year-list" role="radiogroup" aria-label="Select election year">
               <button type="button" class="ii-year-btn is-active" role="radio" aria-checked="true" data-year="2024">2024</button>
               <button type="button" class="ii-year-btn" role="radio" aria-checked="false" data-year="2019">2019</button>
               <button type="button" class="ii-year-btn" role="radio" aria-checked="false" data-year="2014">2014</button>
               <button type="button" class="ii-year-btn" role="radio" aria-checked="false" data-year="2009">2009</button>
             </div>
+
+            <div class="ii-party-legend" id="iiPartyLegend" hidden>
+              <p class="ii-year-heading">Leading parties</p>
+              <ul class="ii-party-list" id="iiPartyList"></ul>
+            </div>
+
+            <div class="ii-legend" id="iiLegend">
+              <p class="ii-legend-title">Map reading</p>
+              <div class="ii-legend-item"><span class="ii-swatch ii-swatch--active"></span><span>Selected region</span></div>
+              <div class="ii-legend-item"><span class="ii-swatch ii-swatch--base"></span><span>Boundary</span></div>
+              <div class="ii-legend-item"><span class="ii-swatch ii-swatch--booth"></span><span>Booth point</span></div>
+            </div>
           </div>
         </div>
 
-        <div class="ii-scroll-hint" aria-hidden="true">
-          <span class="ii-scroll-line"></span>
-          <span class="ii-scroll-text">Scroll</span>
-        </div>
+        <p class="ii-data-note" id="iiDataNote">
+          Geographic boundaries are shown for exploration. Booth locations are displayed as points where data is available; booth catchment boundaries are not invented.
+        </p>
       </div>
     </section>
   </main>
@@ -156,7 +271,7 @@
     </div>
     <div class="footer-meta">
       © <span id="year"></span> NBMC<br>
-      Research • Data • Technology<br>
+      Research · Data · Technology<br>
       New Delhi, India
     </div>
   </footer>
@@ -164,4 +279,5 @@
   <script src="../script.js"></script>
   <script src="india-intelligence.js"></script>
 </body>
+
 </html>

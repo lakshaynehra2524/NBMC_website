@@ -585,3 +585,416 @@
     section.style.setProperty("--spectrum-dy", "0px");
   });
 })();
+  async function initStateFocus() {
+    const mapCard = document.getElementById("nbmcAtlasMapCard");
+    const focus = document.getElementById("nbmcStateFocus");
+    const backdrop = document.getElementById("nbmcStateFocusBackdrop");
+    const closeBtn = document.getElementById("nbmcStateClose");
+    const backBtn = document.getElementById("nbmcStateBack");
+    const titleEl = document.getElementById("nbmcStateFocusTitle");
+    const subEl = document.getElementById("nbmcStateFocusSub");
+    const aboutEl = document.getElementById("nbmcStateAboutText");
+    const aboutMetaEl = document.getElementById("nbmcStateAboutMeta");
+    const dSvg = document.getElementById("nbmcDistrictSvg");
+    const dTip = document.getElementById("nbmcDistrictTip");
+    const dNote = document.getElementById("nbmcDistrictNote");
+    const dList = document.getElementById("nbmcDistrictList");
+    const dCount = document.getElementById("nbmcDistrictCount");
+    const dSearch = document.getElementById("nbmcDistrictSearch");
+    const statsNote = document.getElementById("nbmcStateStatsNote");
+    const mapLevelLabel = document.getElementById("nbmcMapLevelLabel");
+    const mapContext = document.getElementById("nbmcMapContext");
+    const mapReset = document.getElementById("nbmcMapReset");
+    const selectionBody = document.getElementById("nbmcSelectionBody");
+    const statEls = {
+      districts: document.getElementById("nbmcStatDistricts"),
+      wards: document.getElementById("nbmcStatWards"),
+      villages: document.getElementById("nbmcStatVillages"),
+      mlas: document.getElementById("nbmcStatMLAs"),
+      councillors: document.getElementById("nbmcStatCouncillors"),
+      sarpanchs: document.getElementById("nbmcStatSarpanchs"),
+    };
+    if (!mapCard || !focus || !dSvg) return;
+
+    let districtsData = null;
+    let detailsData = null;
+    let activeSlug = null;
+    let activeDistrict = null;
+    let lastTrigger = null;
+
+    async function loadJson(url) {
+      const res = await fetch(url, { cache: "force-cache" });
+      if (!res.ok) throw new Error("Failed " + url);
+      return res.json();
+    }
+    async function ensureData() {
+      if (districtsData && detailsData) return;
+      try {
+        const [d, det] = await Promise.all([
+          districtsData ? Promise.resolve(districtsData) : loadJson("assets/geo/india-districts.json"),
+          detailsData ? Promise.resolve(detailsData) : loadJson("assets/state-details.json"),
+        ]);
+        districtsData = d;
+        detailsData = det;
+      } catch (e) {
+        console.warn("State focus data load failed", e);
+      }
+    }
+
+    function fmt(v) {
+      if (v === null || v === undefined || v === "") return "N/A";
+      if (typeof v === "number") return v.toLocaleString("en-IN");
+      return String(v);
+    }
+    function setStat(key, value) {
+      const el = statEls[key];
+      if (!el) return;
+      const na = value === null || value === undefined || value === "";
+      el.textContent = na ? "N/A" : fmt(value);
+      const card = el.closest(".nbmc-state-stat");
+      if (card) card.classList.toggle("is-na", na);
+    }
+    function getStateName(slug) {
+      const det = detailsData && detailsData.states && detailsData.states[slug];
+      if (det && det.name) return det.name;
+      return slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).replace("Andaman And Nicobar Islands","Andaman & Nicobar Islands").replace("Jammu And Kashmir","Jammu & Kashmir").replace("Dadra And Nagar Haveli And Daman And Diu","Dadra & Nagar Haveli and Daman & Diu");
+    }
+    function positionTip(e, tip, container) {
+      if (!tip || tip.hidden || !container) return;
+      const r = container.getBoundingClientRect();
+      const x = e.clientX - r.left + 12;
+      const y = e.clientY - r.top + 12;
+      tip.style.left = Math.min(x, r.width - 180) + "px";
+      tip.style.top = Math.min(y, r.height - 60) + "px";
+    }
+
+    function renderAbout(slug) {
+      const det = (detailsData && detailsData.states && detailsData.states[slug]) || {};
+      const name = getStateName(slug);
+      const districtCount = (districtsData && districtsData.states && districtsData.states[slug] && districtsData.states[slug].count) || det.districts || null;
+      const lok = (function(){ try { return (window.NBMC_ATLAS && window.NBMC_ATLAS.stateBySlug && window.NBMC_ATLAS.stateBySlug(slug) && window.NBMC_ATLAS.stateBySlug(slug).total) || null; } catch(e){ return null; } })();
+      // fallback: read from atlas data if present in DOM/global not available
+      aboutEl.textContent = det.about || (name + " selected. Use the district map to inspect local administrative divisions. The panel on the right shows key state figures and the selected district details.");
+      const rows = [
+        ["State / UT", name],
+        ["Districts (map)", districtCount != null ? fmt(districtCount) : "N/A"],
+        ["Villages (Census 2011)", det.villages != null ? fmt(det.villages) : "N/A"],
+        ["Assembly seats (MLAs)", det.mlas != null ? fmt(det.mlas) : (det.mlasLabel || "N/A")],
+        ["Data vintage", det.sourceYear || "Mixed / see notes"]
+      ];
+      aboutMetaEl.innerHTML = rows.map(r => '<div class="nbmc-about-meta-row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('');
+      subEl.textContent = "Click a district to explore its assembly constituencies and booth-level details (when available).";
+    }
+
+    function renderDetails(slug) {
+      const det = (detailsData && detailsData.states && detailsData.states[slug]) || {};
+      const districtCount = (districtsData && districtsData.states && districtsData.states[slug] && districtsData.states[slug].count) || det.districts || null;
+      setStat("districts", districtCount);
+      setStat("wards", det.wards);
+      setStat("villages", det.villages);
+      setStat("mlas", det.mlas);
+      setStat("councillors", det.councillors);
+      setStat("sarpanchs", det.sarpanchs);
+
+      const notes = [];
+      if (det.mlas === null && det.mlasLabel) notes.push(det.mlasLabel + ".");
+      if (det.wards === null || det.councillors === null) notes.push("Ward/councillor totals are not consistently published as one statewide figure; shown as N/A where unavailable.");
+      if (det.sarpanchsLabel) notes.push("Sarpanchs: " + det.sarpanchsLabel + ".");
+      if (det.sourceYear) notes.push("Sources: " + det.sourceYear + ". See assets/state-details.json to correct values.");
+      statsNote.textContent = notes.join(" ");
+    }
+
+    function bboxOfPath(d) {
+      const nums = (d||"").match(/-?\d+(?:\.\d+)?/g) || [];
+      let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+      for (let i=0;i<nums.length;i+=2){ const x=+nums[i], y=+nums[i+1]; if(!isFinite(x)||!isFinite(y)) continue; if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y; }
+      return isFinite(minX) ? {minX,minY,maxX,maxY} : null;
+    }
+    function setViewToBBox(bb, padRatio=0.08) {
+      if (!bb) return;
+      const pad = Math.max((bb.maxX-bb.minX),(bb.maxY-bb.minY)) * padRatio;
+      const vb = [bb.minX-pad, bb.minY-pad, (bb.maxX-bb.minX)+pad*2, (bb.maxY-bb.minY)+pad*2].map(n=>Math.round(n));
+      dSvg.setAttribute('viewBox', vb.join(' '));
+    }
+
+    let fullStateViewBox = null;
+    function clearSelection() {
+      activeDistrict = null;
+      dSvg.querySelectorAll(".nbmc-district-shape.is-active").forEach(n=>n.classList.remove("is-active"));
+      dSvg.querySelectorAll(".nbmc-district-shape.is-dimmed").forEach(n=>n.classList.remove("is-dimmed"));
+      dList.querySelectorAll(".nbmc-district-btn.is-active").forEach(n=>n.classList.remove("is-active"));
+      selectionBody.innerHTML = '<p class="nbmc-selection-empty">Click a district to see assembly constituencies and booth details (when data is available).</p>';
+      mapLevelLabel.textContent = "District map";
+      mapContext.textContent = "District boundaries";
+      mapReset.hidden = true;
+      if (fullStateViewBox) dSvg.setAttribute('viewBox', fullStateViewBox);
+      // remove AC overlay if any
+      const overlay = dSvg.querySelector('#nbmcAcOverlay'); if (overlay) overlay.remove();
+    }
+
+    function renderAcOverlay(district, slug) {
+      const existing = dSvg.querySelector('#nbmcAcOverlay'); if (existing) existing.remove();
+      const acs = district.acs || district.constituencies || [];
+      if (!Array.isArray(acs) || !acs.length) return;
+      const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+      g.setAttribute('id','nbmcAcOverlay');
+      acs.forEach((ac, i) => {
+        if (!ac.d) return;
+        const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+        p.setAttribute('d', ac.d);
+        p.setAttribute('class','nbmc-ac-shape');
+        p.setAttribute('data-ac-index', String(i));
+        p.innerHTML = '<title>'+(ac.name||'Constituency')+(ac.number?(' (AC '+ac.number+')'):'')+'</title>';
+        p.addEventListener('click', () => {
+          const btn = selectionBody.querySelector('.nbmc-ac-btn[data-ac-index="'+i+'"]');
+          if (btn) btn.click();
+        });
+        g.appendChild(p);
+        if (ac.lx && ac.ly) {
+          const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+          t.setAttribute('x', ac.lx); t.setAttribute('y', ac.ly);
+          t.setAttribute('class','nbmc-ac-label');
+          t.textContent = ac.name || '';
+          g.appendChild(t);
+        }
+      });
+      dSvg.appendChild(g);
+    }
+
+    async function loadDistrictAcData(slug, district) {
+      // Optional data hook: assets/ac-data/<state-slug>.json => { districts: { "District Name": { acs:[{name,d,lx,ly,booths:[...]}] } } }
+      try {
+        const res = await fetch('assets/ac-data/' + slug + '.json', { cache: 'force-cache' });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const key = district.n;
+        const d = (data.districts && (data.districts[key] || data.districts[key.toUpperCase()] || data.districts[key.toLowerCase()])) || null;
+        return d;
+      } catch (e) { return null; }
+    }
+
+    async function renderSelection(district, slug) {
+      activeDistrict = district;
+      dSvg.querySelectorAll(".nbmc-district-shape.is-active").forEach(n=>n.classList.remove("is-active"));
+      dSvg.querySelectorAll(".nbmc-district-shape").forEach(n=>n.classList.add("is-dimmed"));
+      const match = Array.from(dSvg.querySelectorAll(".nbmc-district-shape")).find(p => p.getAttribute("data-name") === district.n);
+      if (match) { match.classList.add("is-active"); match.classList.remove("is-dimmed"); }
+      dList.querySelectorAll(".nbmc-district-btn").forEach(btn => btn.classList.toggle("is-active", btn.dataset.name === district.n));
+      mapLevelLabel.textContent = "District selected";
+      mapContext.textContent = district.n + " ? zoomed view";
+      mapReset.hidden = false;
+
+      // Zoom map to selected district
+      const bb = bboxOfPath(district.d);
+      if (bb) setViewToBBox(bb, 0.12);
+
+      // Try optional AC/booth data
+      let extra = null;
+      if (!(district.acs && district.acs.length)) {
+        extra = await loadDistrictAcData(slug, district);
+        if (extra && Array.isArray(extra.acs)) district.acs = extra.acs;
+      }
+      renderAcOverlay(district, slug);
+
+      const ac = district.acs || district.constituencies || null;
+      let html = '<div class="nbmc-selection-card">' +
+        '<p class="nbmc-selection-title">'+district.n+'</p>' +
+        '<p class="nbmc-selection-sub">'+getStateName(slug)+' district. Select another district to switch. '+(Array.isArray(ac)&&ac.length ? 'Assembly constituency borders are shown on the map. Click an AC for booth details.' : 'Assembly constituency boundaries and booth names will appear here when AC/booth data is added.')+'</p>';
+      if (Array.isArray(ac) && ac.length) {
+        html += '<ul class="nbmc-ac-list" id="nbmcAcList">' + ac.map((a, i) => {
+          const booths = Array.isArray(a.booths) ? a.booths : [];
+          const boothText = booths.length ? ('Booths: '+booths.slice(0,10).map(b=> (typeof b==='string'?b:(b.name||b.booth||'Booth'))).join(', ')+(booths.length>10?'? ('+booths.length+' total)':'')) : 'Booth names not included in this dataset yet.';
+          return '<li class="nbmc-ac-item" data-ac-index="'+i+'"><button type="button" class="nbmc-ac-btn" data-ac-index="'+i+'"><span class="nbmc-ac-name">'+(a.name||'Constituency')+'</span><span class="nbmc-ac-meta">'+(a.type||'Assembly constituency')+(a.number?(' ? AC '+a.number):'')+(booths.length?(' ? '+booths.length+' booths'):'')+'</span></button><div class="nbmc-ac-booths" id="nbmc-ac-booths-'+i+'" hidden><span class="nbmc-ac-meta">'+boothText+'</span></div></li>';
+        }).join('') + '</ul>';
+      } else {
+        html += '<div class="nbmc-data-badge">Assembly/booth data not loaded</div>' +
+          '<p class="nbmc-selection-sub" style="margin-top:10px;">Next drill-down: add <code>assets/ac-data/'+slug+'.json</code> with district AC boundaries + booth names.</p>';
+      }
+      html += '</div>';
+      selectionBody.innerHTML = html;
+
+      const acList = selectionBody.querySelector('#nbmcAcList');
+      if (acList && Array.isArray(ac)) {
+        acList.addEventListener('click', (e) => {
+          const btn = e.target.closest('.nbmc-ac-btn');
+          if (!btn) return;
+          const idx = Number(btn.dataset.acIndex);
+          const item = acList.querySelector('.nbmc-ac-item[data-ac-index="'+idx+'"]');
+          const panel = acList.querySelector('#nbmc-ac-booths-'+idx);
+          const wasOpen = item && item.classList.contains('is-open');
+          acList.querySelectorAll('.nbmc-ac-item').forEach(n=>n.classList.remove('is-open'));
+          acList.querySelectorAll('.nbmc-ac-booths').forEach(n=>{ n.hidden = true; });
+          dSvg.querySelectorAll('.nbmc-ac-shape.is-active').forEach(n=>n.classList.remove('is-active'));
+          if (!wasOpen && item && panel) {
+            item.classList.add('is-open');
+            panel.hidden = false;
+            const shape = dSvg.querySelector('.nbmc-ac-shape[data-ac-index="'+idx+'"]');
+            if (shape) shape.classList.add('is-active');
+          }
+        });
+      }
+    }
+
+    function renderDistricts(slug) {
+      const stData = districtsData && districtsData.states && districtsData.states[slug];
+      dSvg.innerHTML = "";
+      dList.innerHTML = "";
+      dCount.textContent = "";
+      dNote.textContent = "";
+      clearSelection();
+      if (!stData || !stData.districts || !stData.districts.length) {
+        const msg = (stData && stData.note) ? stData.note : "District boundary data is not available for this state/UT in the bundled dataset.";
+        dSvg.setAttribute("viewBox", "0 0 1000 420");
+        dSvg.innerHTML = '<text x="500" y="190" text-anchor="middle" fill="#5f5b52" font-family="DM Sans, sans-serif" font-size="20">District boundary map not available in the bundled dataset.</text><text x="500" y="228" text-anchor="middle" fill="#7a756a" font-family="DM Sans, sans-serif" font-size="13">You can add an updated district GeoJSON for this state to show boundaries.</text>';
+        dList.innerHTML = '<li class="nbmc-district-empty">' + msg + '</li>';
+        dNote.textContent = msg;
+        dCount.textContent = "0 districts";
+        return [];
+      }
+
+      const districts = stData.districts.slice().sort((a,b)=>a.n.localeCompare(b.n));
+      let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+      const numRe = /-?\d+(?:\.\d+)?/g;
+      for (const dist of districts) {
+        const nums = dist.d.match(numRe);
+        if (!nums) continue;
+        for (let i=0;i<nums.length;i+=2){
+          const x=parseFloat(nums[i]), y=parseFloat(nums[i+1]);
+          if (!isFinite(x)||!isFinite(y)) continue;
+          if (x<minX) minX=x; if (x>maxX) maxX=x; if (y<minY) minY=y; if (y>maxY) maxY=y;
+        }
+      }
+      if (!isFinite(minX)) { minX=0;minY=0;maxX=1000;maxY=1115; }
+      const pad = Math.max((maxX-minX),(maxY-minY))*0.06;
+      const vb = [minX-pad, minY-pad, (maxX-minX)+pad*2, (maxY-minY)+pad*2].map(n=>Math.round(n));
+      dSvg.setAttribute("viewBox", vb.join(" "));
+      dSvg.setAttribute("aria-label", getStateName(slug) + " district map");
+
+      const frag = document.createDocumentFragment();
+      const labelsFrag = document.createDocumentFragment();
+      const w = vb[2], h = vb[3];
+      const labelMin = Math.min(w,h) * 0.06;
+      districts.forEach((dist) => {
+        const p = document.createElementNS("http://www.w3.org/2000/svg","path");
+        p.setAttribute("d", dist.d);
+        p.setAttribute("class","nbmc-district-shape");
+        p.setAttribute("tabindex","0");
+        p.setAttribute("data-name", dist.n);
+        p.setAttribute("role","button");
+        p.innerHTML = "<title>" + dist.n + "</title>";
+        p.addEventListener("click", () => renderSelection(dist, slug));
+        p.addEventListener("keydown", (e) => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); renderSelection(dist, slug); } });
+        frag.appendChild(p);
+      });
+      districts.forEach((dist) => {
+        const nums = dist.d.match(numRe) || [];
+        let dx=0,dy=0;
+        if (nums.length>=4){
+          let lx=Infinity,ly=Infinity,hx=-Infinity,hy=-Infinity;
+          for(let i=0;i<nums.length;i+=2){ const x=+nums[i],y=+nums[i+1]; if(x<lx)lx=x; if(x>hx)hx=x; if(y<ly)ly=y; if(y>hy)hy=y; }
+          dx=hx-lx; dy=hy-ly;
+        }
+        if (dx < labelMin && dy < labelMin) return;
+        const t = document.createElementNS("http://www.w3.org/2000/svg","text");
+        t.setAttribute("x", dist.x); t.setAttribute("y", dist.y);
+        t.setAttribute("class","nbmc-district-label" + (Math.min(dx,dy) < labelMin*1.6 ? " is-small" : ""));
+        t.textContent = dist.n;
+        labelsFrag.appendChild(t);
+      });
+      dSvg.appendChild(frag);
+      dSvg.appendChild(labelsFrag);
+
+      function renderList(filter) {
+        const q = (filter||"").trim().toLowerCase();
+        const items = districts.filter(d => !q || d.n.toLowerCase().includes(q));
+        dList.innerHTML = items.map(d => '<li><button type="button" class="nbmc-district-btn'+(activeDistrict&&activeDistrict.n===d.n?' is-active':'')+'" data-name="'+d.n.replace(/"/g,'&quot;')+'">'+d.n+'</button></li>').join('') || '<li class="nbmc-district-empty">No districts match.</li>';
+      }
+      renderList("");
+      dSearch.value = "";
+      dSearch.oninput = () => renderList(dSearch.value);
+      dList.onclick = (e) => {
+        const btn = e.target.closest('.nbmc-district-btn');
+        if (!btn) return;
+        const dist = districts.find(x=>x.n===btn.dataset.name);
+        if (dist) { renderSelection(dist, slug); const shape = Array.from(dSvg.querySelectorAll('.nbmc-district-shape')).find(p=>p.getAttribute('data-name')===dist.n); if(shape) shape.scrollIntoView && shape.scrollIntoView({block:'nearest'}); }
+      };
+
+      dCount.textContent = districts.length + " districts";
+      const meta = (districtsData && districtsData.meta) || {};
+      dNote.textContent = (meta.note ? meta.note + " " : "") + (meta.source ? ("Source: " + meta.source + ".") : "");
+      fullStateViewBox = dSvg.getAttribute('viewBox');
+      return districts;
+    }
+
+    async function openState(slug, triggerEl) {
+      activeSlug = slug;
+      lastTrigger = triggerEl || lastTrigger;
+      await ensureData();
+      const name = getStateName(slug);
+      titleEl.textContent = name;
+      renderAbout(slug);
+      renderDetails(slug);
+      renderDistricts(slug);
+      focus.classList.add("is-open");
+      focus.setAttribute("aria-hidden","false");
+      backdrop.hidden = false;
+      requestAnimationFrame(()=>backdrop.classList.add("is-on"));
+      mapCard.classList.add("state-focus-open");
+      closeBtn.focus({preventScroll:true});
+    }
+
+    function closeState() {
+      focus.classList.remove("is-open");
+      focus.setAttribute("aria-hidden","true");
+      backdrop.classList.remove("is-on");
+      mapCard.classList.remove("state-focus-open");
+      setTimeout(()=>{ if(!focus.classList.contains("is-open")) backdrop.hidden = true; }, 280);
+      activeSlug = null;
+      if (dTip) dTip.hidden = true;
+      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus({preventScroll:true});
+    }
+
+    dSvg.addEventListener("mousemove", (e) => {
+      const p = e.target.closest(".nbmc-district-shape");
+      if (!p) { dTip.hidden = true; return; }
+      dTip.hidden = false;
+      dTip.textContent = p.getAttribute("data-name") || "";
+      positionTip(e, dTip, dSvg.closest(".nbmc-state-mapwrap"));
+    });
+    dSvg.addEventListener("mouseleave", ()=>{ dTip.hidden = true; });
+    if (mapReset) mapReset.addEventListener('click', clearSelection);
+
+    closeBtn.addEventListener("click", closeState);
+    backBtn.addEventListener("click", closeState);
+    backdrop.addEventListener("click", closeState);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && focus.classList.contains("is-open")) { e.preventDefault(); closeState(); }
+    });
+
+    const indiaSvg = document.getElementById("nbmcAtlasSvg");
+    if (indiaSvg) {
+      indiaSvg.addEventListener("click", (e) => {
+        const path = e.target.closest("path.nbmc-atlas-st");
+        if (!path) return;
+        const slug = path.getAttribute("data-slug");
+        if (slug) openState(slug, path);
+      });
+      indiaSvg.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.closest("path.nbmc-atlas-st")) {
+          const path = e.target.closest("path.nbmc-atlas-st");
+          const slug = path && path.getAttribute("data-slug");
+          if (slug) { e.preventDefault(); openState(slug, path); }
+        }
+      });
+    }
+    const rows = document.getElementById("nbmcAtlasRows");
+    if (rows) {
+      rows.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-slug]");
+        if (!b) return;
+        openState(b.getAttribute("data-slug"), b);
+      });
+    }
+    window.NBMCStateFocus = { open: openState, close: closeState };
+  }
+  initStateFocus();

@@ -429,56 +429,61 @@
         borders.renderOrder = 2;
         spinGroup.add(borders);
 
-        /* Land network (img1 look) */
-        const lp = data.land.p;
-        const nodeCount = lp.length / 2;
-        const nodePos = new Float32Array(nodeCount * 3);
-        const nodeSize = new Float32Array(nodeCount);
-        for (let i = 0; i < nodeCount; i++) {
-            writeSph(nodePos, i * 3, lp[i * 2] / q, lp[i * 2 + 1] / q, 1.003);
-            // deterministic size variety: mostly fine points, a few larger hubs
-            const h = Math.sin(i * 12.9898) * 43758.5453;
-            const r = h - Math.floor(h);
-            nodeSize[i] = r > 0.93 ? 4.2 : r > 0.7 ? 2.8 : 2.0;
+                /* Land network (img1 look) ? optional (omitted in compact boundary datasets) */
+        let nodePos = new Float32Array(0);
+        let overlayPos = new Float32Array(0);
+        let linkPos = new Float32Array(0);
+        let linkRefs = [];
+        let nodeCount = 0;
+        if (data.land && data.land.p && data.land.l && data.land.c) {
+            const lp = data.land.p;
+            nodeCount = lp.length / 2;
+            nodePos = new Float32Array(nodeCount * 3);
+            const nodeSize = new Float32Array(nodeCount);
+            for (let i = 0; i < nodeCount; i++) {
+                writeSph(nodePos, i * 3, lp[i * 2] / q, lp[i * 2 + 1] / q, 1.003);
+                const h = Math.sin(i * 12.9898) * 43758.5453;
+                const r = h - Math.floor(h);
+                nodeSize[i] = r > 0.93 ? 4.2 : r > 0.7 ? 2.8 : 2.0;
+            }
+            overlayPos = nodePos.slice();
+            const ll = data.land.l;
+            linkPos = new Float32Array(ll.length * 3);
+            linkRefs = Array.from({ length: nodeCount }, () => []);
+            for (let i = 0; i < ll.length; i++) {
+                const k = ll[i] * 3;
+                linkPos[i * 3] = overlayPos[k];
+                linkPos[i * 3 + 1] = overlayPos[k + 1];
+                linkPos[i * 3 + 2] = overlayPos[k + 2];
+                linkRefs[ll[i]].push(i * 3);
+            }
+            const linkGeo = track(new THREE.BufferGeometry());
+            linkGeo.setAttribute("position", new THREE.BufferAttribute(linkPos, 3));
+            const links = new THREE.LineSegments(linkGeo, linkMat);
+            links.renderOrder = 2;
+            spinGroup.add(links);
+
+            const plexGeo = track(new THREE.BufferGeometry());
+            plexGeo.setAttribute("position", new THREE.BufferAttribute(overlayPos, 3));
+            plexGeo.setAttribute("aSize", new THREE.BufferAttribute(nodeSize, 1));
+            plexGeo.setAttribute("aCountry", new THREE.BufferAttribute(Float32Array.from(data.land.c), 1));
+            const plex = new THREE.Points(plexGeo, plexMat);
+            plex.renderOrder = 3;
+            spinGroup.add(plex);
+            overlay = { pos: overlayPos, linkPos, linkRefs, plexGeo, linkGeo, count: nodeCount };
+        } else {
+            // no land network in this dataset: keep globe borders only
+            plexMat.uniforms.uOpacity.value = 0;
+            linkMat.uniforms.uOpacity.value = 0;
+            overlay = null;
         }
-
-        /* LAYER 2 (interactive overlay): what is actually drawn is a COPY
-           of the source positions, so drag deformation never touches the
-           geographic source. Reset copies the source back. */
-        const overlayPos = nodePos.slice();
-
-        const ll = data.land.l;
-        const linkPos = new Float32Array(ll.length * 3);
-        const linkRefs = Array.from({ length: nodeCount }, () => []);
-        for (let i = 0; i < ll.length; i++) {
-            const k = ll[i] * 3;
-            linkPos[i * 3] = overlayPos[k];
-            linkPos[i * 3 + 1] = overlayPos[k + 1];
-            linkPos[i * 3 + 2] = overlayPos[k + 2];
-            linkRefs[ll[i]].push(i * 3); // where this node appears in the link buffer
-        }
-
-        const linkGeo = track(new THREE.BufferGeometry());
-        linkGeo.setAttribute("position", new THREE.BufferAttribute(linkPos, 3));
-        const links = new THREE.LineSegments(linkGeo, linkMat);
-        links.renderOrder = 2;
-        spinGroup.add(links);
-
-        const plexGeo = track(new THREE.BufferGeometry());
-        plexGeo.setAttribute("position", new THREE.BufferAttribute(overlayPos, 3));
-        plexGeo.setAttribute("aSize", new THREE.BufferAttribute(nodeSize, 1));
-        plexGeo.setAttribute("aCountry", new THREE.BufferAttribute(Float32Array.from(data.land.c), 1));
-        const plex = new THREE.Points(plexGeo, plexMat);
-        plex.renderOrder = 3;
-        spinGroup.add(plex);
 
         geoSource = Object.freeze({
             countries: Object.freeze(countries),
-            landNodes: nodePos,                 // layer 1 — never written after this point
-            landCountry: Int16Array.from(data.land.c),
-            landLinks: Uint32Array.from(ll)
+            landNodes: nodePos,
+            landCountry: (data.land && data.land.c) ? Int16Array.from(data.land.c) : new Int16Array(0),
+            landLinks: (data.land && data.land.l) ? Uint32Array.from(data.land.l) : new Uint32Array(0)
         });
-        overlay = { pos: overlayPos, linkPos, linkRefs, plexGeo, linkGeo, count: nodeCount };
         api.geo = geoSource;
         requestRender();
     }

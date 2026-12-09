@@ -524,7 +524,79 @@
               <div class="nbmc-atlas-mapcard" id="nbmcAtlasMapCard">
                 <svg class="nbmc-atlas-svg" id="nbmcAtlasSvg" viewBox="0 0 1000 1115" role="img" aria-label="Map of India coloured by leading party per state for selected year"></svg>
                 <div class="nbmc-atlas-tip" id="nbmcAtlasTip" hidden></div>
+
+                <!-- State focus view (shown after selecting a state) -->
+                <div class="nbmc-state-focus" id="nbmcStateFocus" aria-hidden="true">
+                  <div class="nbmc-state-focus-bar">
+                    <button type="button" class="nbmc-state-back" id="nbmcStateBack" aria-label="Back to India map">
+                      <span aria-hidden="true">&#8592;</span> India map
+                    </button>
+                    <div class="nbmc-state-focus-titlewrap">
+                      <p class="nbmc-state-focus-kicker">State focus</p>
+                      <h3 class="nbmc-state-focus-title" id="nbmcStateFocusTitle">State</h3>
+                      <p class="nbmc-state-focus-sub" id="nbmcStateFocusSub">Select a district to explore deeper.</p>
+                    </div>
+                    <button type="button" class="nbmc-state-close" id="nbmcStateClose" aria-label="Close state view">&#10005;</button>
+                  </div>
+                  <div class="nbmc-state-focus-body">
+                    <aside class="nbmc-state-about" aria-label="State description">
+                      <p class="nbmc-panel-label">About this state</p>
+                      <p class="nbmc-state-about-text" id="nbmcStateAboutText">Select a state to view its overview.</p>
+                      <div class="nbmc-state-about-meta" id="nbmcStateAboutMeta"></div>
+                      <div class="nbmc-drill-hint">
+                        <p class="nbmc-drill-hint-title">Drill down</p>
+                        <p class="nbmc-drill-hint-text">State &rarr; District &rarr; Assembly constituencies &amp; booths. Click a district on the map to inspect it.</p>
+                      </div>
+                    </aside>
+
+                    <div class="nbmc-state-mapwrap">
+                      <div class="nbmc-state-maphead">
+                        <div>
+                          <p class="nbmc-panel-label" id="nbmcMapLevelLabel">District map</p>
+                          <p class="nbmc-map-context" id="nbmcMapContext">District boundaries</p>
+                        </div>
+                        <button type="button" class="nbmc-map-reset" id="nbmcMapReset" hidden>Back to districts</button>
+                      </div>
+                      <svg class="nbmc-district-svg" id="nbmcDistrictSvg" viewBox="0 0 1000 1115" role="img" aria-label="Selected state district map"></svg>
+                      <div class="nbmc-atlas-tip nbmc-district-tip" id="nbmcDistrictTip" hidden></div>
+                      <p class="nbmc-district-note" id="nbmcDistrictNote"></p>
+                    </div>
+
+                    <div class="nbmc-state-detail" id="nbmcStateDetail">
+                      <p class="nbmc-panel-label">Key figures</p>
+                      <div class="nbmc-state-stats" id="nbmcStateStats">
+                        <div class="nbmc-state-stat"><span class="nbmc-stat-icon" aria-hidden="true">D</span><div class="nbmc-stat-main"><b id="nbmcStatDistricts">—</b><span>Districts</span></div></div>
+                        <div class="nbmc-state-stat"><span class="nbmc-stat-icon" aria-hidden="true">W</span><div class="nbmc-stat-main"><b id="nbmcStatWards">—</b><span>Wards</span></div></div>
+                        <div class="nbmc-state-stat"><span class="nbmc-stat-icon" aria-hidden="true">V</span><div class="nbmc-stat-main"><b id="nbmcStatVillages">—</b><span>Villages</span></div></div>
+                        <div class="nbmc-state-stat"><span class="nbmc-stat-icon" aria-hidden="true">M</span><div class="nbmc-stat-main"><b id="nbmcStatMLAs">—</b><span>MLAs</span></div></div>
+                        <div class="nbmc-state-stat"><span class="nbmc-stat-icon" aria-hidden="true">C</span><div class="nbmc-stat-main"><b id="nbmcStatCouncillors">—</b><span>Councillors</span></div></div>
+                        <div class="nbmc-state-stat"><span class="nbmc-stat-icon" aria-hidden="true">S</span><div class="nbmc-stat-main"><b id="nbmcStatSarpanchs">—</b><span>Sarpanchs</span></div></div>
+                      </div>
+                      <div class="nbmc-state-stats-note" id="nbmcStateStatsNote"></div>
+
+                      <div class="nbmc-district-listwrap">
+                        <div class="nbmc-district-listhead">
+                          <span class="nbmc-panel-label">Districts</span>
+                          <span class="nbmc-district-count" id="nbmcDistrictCount"></span>
+                        </div>
+                        <div class="nbmc-district-searchwrap">
+                          <label class="sr-only" for="nbmcDistrictSearch">Search district</label>
+                          <input id="nbmcDistrictSearch" class="nbmc-district-search" type="search" placeholder="Search district..." autocomplete="off">
+                        </div>
+                        <ul class="nbmc-district-list" id="nbmcDistrictList"></ul>
+                      </div>
+
+                      <div class="nbmc-selection-panel" id="nbmcSelectionPanel">
+                        <p class="nbmc-panel-label">Selected district</p>
+                        <div id="nbmcSelectionBody" class="nbmc-selection-body">
+                          <p class="nbmc-selection-empty">Click a district to see assembly constituencies and booth details (when data is available).</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
+              <div class="nbmc-state-focus-backdrop" id="nbmcStateFocusBackdrop" hidden></div>
             </div>
           </div>
 

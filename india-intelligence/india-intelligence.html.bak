@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6EFD2">
+  <meta name="description" content="NBMC India Intelligence — Explore India’s electoral landscape through research, constituency-level intelligence and data-driven insights.">
+  <title>NBMC | India Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="india-intelligence.css">
+</head>
+
+<body class="page-india-intel">
+  <a class="skip-link" href="#ii-main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="logo">
+      <img src="../assets/nbmc-logo.png" alt="NBMC Logo" width="200" height="91" decoding="async">
+    </div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#capabilities">What We Do</a>
+      <a href="../index.html#ballotix">Ballotix</a>
+      <a href="../analytics.html">Analytics</a>
+      <a href="../careers.html">Careers</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#capabilities">What We Do</a>
+    <a href="../index.html#ballotix">Ballotix</a>
+    <a href="../analytics.html">Analytics</a>
+    <a href="../careers.html">Careers</a>
+    <a href="../contact.html">Contact</a>
+  </div>
+
+  <main id="ii-main">
+    <section class="ii-hero" aria-labelledby="ii-hero-heading">
+      <div class="ii-hero-inner">
+        <p class="ii-eyebrow">INDIA INTELLIGENCE</p>
+        <h1 id="ii-hero-heading" class="ii-hero-title">
+          <span class="ii-hero-line">Understanding India.</span>
+          <span class="ii-hero-line ii-hero-line--accent">One state at a time.</span>
+        </h1>
+        <p class="ii-hero-desc">
+          Explore India’s electoral landscape through research, constituency-level intelligence and data-driven insights.
+        </p>
+      </div>
+    </section>
+
+    <section class="ii-atlas-section" aria-labelledby="ii-atlas-heading">
+      <div class="ii-atlas-shell">
+        <h2 id="ii-atlas-heading" class="sr-only">Interactive India electoral atlas</h2>
+
+        <div class="ii-atlas-stage" id="iiAtlasLayout">
+          <aside class="ii-state-panel" id="iiStatePanel" aria-label="Selected state information">
+            <p class="ii-panel-kicker">Selected state</p>
+            <h3 class="ii-panel-state-name" id="iiPanelStateName">India</h3>
+            <p class="ii-panel-sub" id="iiPanelSub">Hover or click a state on the map to explore.</p>
+
+            <dl class="ii-panel-stats">
+              <div class="ii-stat-row">
+                <dt>Total Lok Sabha seats</dt>
+                <dd id="iiStatTotal">—</dd>
+              </div>
+              <div class="ii-stat-row">
+                <dt id="iiStatLeaderLabel">Leading party seats</dt>
+                <dd id="iiStatLeaderSeats">—</dd>
+              </div>
+              <div class="ii-stat-row">
+                <dt>Seat share</dt>
+                <dd id="iiStatShare">—</dd>
+              </div>
+            </dl>
+
+            <div class="ii-panel-foot">
+              <span class="ii-panel-year-tag" id="iiPanelYearTag">Year 2024</span>
+              <a class="ii-panel-cta" href="../analytics.html" id="iiPanelCta">View details <span aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+
+          <div class="ii-map-wrap">
+            <div class="ii-map-card" id="iiMapCard">
+              <div class="ii-map-connector" id="iiMapConnector" aria-hidden="true">
+                <span class="ii-map-connector-line"></span>
+                <span class="ii-map-connector-dot"></span>
+              </div>
+              <svg class="ii-atlas-svg" id="iiAtlasSvg" viewBox="0 0 1000 1115" role="img" aria-describedby="iiAtlasSvgDesc">
+                <desc id="iiAtlasSvgDesc">Map of India showing states coloured by leading party for the selected election year. Click a state for details.</desc>
+              </svg>
+              <div class="ii-atlas-tip" id="iiAtlasTip" hidden></div>
+            </div>
+          </div>
+
+          <div class="ii-year-col" aria-label="Election year selector">
+            <p class="ii-year-heading">Year</p>
+            <div class="ii-year-list" role="radiogroup" aria-label="Select election year">
+              <button type="button" class="ii-year-btn is-active" role="radio" aria-checked="true" data-year="2024">2024</button>
+              <button type="button" class="ii-year-btn" role="radio" aria-checked="false" data-year="2019">2019</button>
+              <button type="button" class="ii-year-btn" role="radio" aria-checked="false" data-year="2014">2014</button>
+              <button type="button" class="ii-year-btn" role="radio" aria-checked="false" data-year="2009">2009</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ii-scroll-hint" aria-hidden="true">
+          <span class="ii-scroll-line"></span>
+          <span class="ii-scroll-text">Scroll</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <div class="footer-logo">
+        <img src="../assets/nbmc-logo.png" alt="NBMC Logo" width="200" height="91" decoding="async">
+      </div>
+      <div class="footer-tagline">
+        NBMC works across data, insight and technology<br>
+        to help people and institutions see clearly
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>EXPLORE</h4>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#capabilities">What We Do</a></li>
+        <li><a href="../analytics.html">Analytics</a></li>
+        <li><a href="../careers.html">Careers</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>CONNECT</h4>
+      <ul>
+        <li><a href="mailto:hello@nbmc.in">hello@nbmc.in</a></li>
+        <li><a href="https://linkedin.com/company/nextbigmoveconsultants" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/next_big_move_consultants/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-meta">
+      © <span id="year"></span> NBMC<br>
+      Research • Data • Technology<br>
+      New Delhi, India
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="india-intelligence.js"></script>
+</body>
+</html>

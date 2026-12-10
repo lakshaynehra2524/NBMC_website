@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet">
 
   <!-- Existing website stylesheet -->
@@ -110,6 +110,7 @@
     }
   </style>
 
+  <link rel="stylesheet" href="typography.css">
 </head>
 
 <body class="page-home">
@@ -477,11 +478,14 @@
               <button type="button" class="nbmc-atlas-year-btn" data-atlas-year="2014" aria-pressed="false">2014</button>
               <button type="button" class="nbmc-atlas-year-btn" data-atlas-year="2009" aria-pressed="false">2009</button>
             </div>
+            <div class="nbmc-atlas-viewswitch" role="group" aria-label="Map view">
+              <button type="button" class="nbmc-atlas-view-btn is-active" data-atlas-view="state" aria-pressed="true">Lok Sabha</button>
+              <button type="button" class="nbmc-atlas-view-btn" data-atlas-view="pc" aria-pressed="false">Constituency</button>
+            </div>
             <div class="nbmc-atlas-kpis" aria-live="polite">
               <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-seats">—</b><span>Seats (mapped)</span></div>
               <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-lead">—</b><span>Leading party</span></div>
               <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-won">—</b><span>Seats</span></div>
-              <div class="nbmc-atlas-kpi"><b>272</b><span>Majority mark</span></div>
             </div>
           </div>
 
@@ -524,6 +528,7 @@
               <div class="nbmc-atlas-mapcard" id="nbmcAtlasMapCard">
                 <svg class="nbmc-atlas-svg" id="nbmcAtlasSvg" viewBox="0 0 1000 1115" role="img" aria-label="Map of India coloured by leading party per state for selected year"></svg>
                 <div class="nbmc-atlas-tip" id="nbmcAtlasTip" hidden></div>
+                <p class="nbmc-pc-caption" id="nbmcPcCaption" hidden></p>
               </div>
             </div>
           </div>

@@ -1,0 +1,343 @@
+/* =========================================================
+   NBMC TYPOGRAPHY SYSTEM
+   ---------------------------------------------------------
+   Loaded LAST on every page, so it settles the layered
+   overrides in style.css / home.css / hero-atlas.css / …
+
+   Two families, one voice:
+     Host Grotesk      everything - headings, body, labels
+     Instrument Serif  editorial accent (italic pull words)
+
+   One scale for the whole site:
+     display > h1 > h2 > h3 > h4 > lead > body > small > micro
+   Headings never fight each other: the same role always
+   gets the same size, tracking, weight and leading.
+========================================================= */
+
+:root {
+    /* families */
+    --font-heading: "Host Grotesk", sans-serif;
+    --font-body: "Host Grotesk", sans-serif;
+    --font-mono: "Host Grotesk", sans-serif;
+    --font-editorial: "Instrument Serif", Georgia, serif;
+    --font-sans: "Host Grotesk", sans-serif;
+
+    /* weights */
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    /* the single heading scale */
+    --fs-display: clamp(2.75rem, 6.4vw, 5.5rem);
+    --fs-h1: clamp(2.1rem, 4vw, 3.4rem);
+    --fs-h2: clamp(1.65rem, 2.8vw, 2.4rem);
+    --fs-h3: clamp(1.25rem, 1.8vw, 1.6rem);
+    --fs-h4: clamp(1.05rem, 1.2vw, 1.2rem);
+    --fs-stat: clamp(1.9rem, 3vw, 2.75rem);
+    --fs-statement: clamp(1.75rem, 3.6vw, 3rem);
+    --fs-lead: clamp(1.05rem, 1.3vw, 1.2rem);
+    --fs-body: 1rem;
+    --fs-small: 0.875rem;
+    --fs-micro: 0.6875rem;
+
+    /* tracking */
+    --ls-display: -0.045em;
+    --ls-h1: -0.04em;
+    --ls-h2: -0.035em;
+    --ls-h3: -0.025em;
+    --ls-body: -0.008em;
+    --ls-micro: 0.14em;
+
+    /* leading */
+    --lh-display: 1.02;
+    --lh-h1: 1.06;
+    --lh-h2: 1.12;
+    --lh-h3: 1.24;
+    --lh-body: 1.65;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+html body {
+    font-family: var(--font-body) !important;
+    font-size: var(--fs-body);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-body);
+    letter-spacing: var(--ls-body);
+    word-spacing: 0.01em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+    font-synthesis: none;
+}
+
+/* ---------------------------------------------------------
+   Base heading grammar
+--------------------------------------------------------- */
+
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body h5,
+html body h6 {
+    font-family: var(--font-heading) !important;
+    font-weight: var(--fw-semibold);
+    text-wrap: balance;
+}
+
+/* Every h1 is display-sized, every h2 lands on the section tier -
+   no page gets to invent its own bigger heading. */
+html body h1 {
+    font-size: var(--fs-display) !important;
+    font-weight: var(--fw-semibold) !important;
+    line-height: var(--lh-display) !important;
+    letter-spacing: var(--ls-display) !important;
+}
+
+html body h2 {
+    font-size: var(--fs-h1) !important;
+    font-weight: var(--fw-semibold) !important;
+    line-height: var(--lh-h1) !important;
+    letter-spacing: var(--ls-h1) !important;
+}
+
+html body p {
+    text-wrap: pretty;
+}
+
+html body strong,
+html body b {
+    font-weight: var(--fw-semibold);
+}
+
+/* Editorial accent - the only place a second family appears */
+html body em,
+html body .word-highlight em,
+html body .hero h1 em {
+    font-family: var(--font-editorial) !important;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+/* Small caps labels share one voice */
+html body .eyebrow,
+html body .section-kicker,
+html body .hero-meta,
+html body .hero-side-label,
+html body .pill,
+html body .bx-mono,
+html body .nbmc-atlas-panel .nbmc-panel-label,
+html body .nbmc-state-focus-kicker,
+html body .ii-eyebrow,
+html body .ii-panel-kicker,
+html body .footer-nav h4,
+html body .analytics-stat-label,
+html body .analytics-chart-note,
+html body .analytics-source {
+    font-family: var(--font-heading) !important;
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--ls-micro);
+    text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------
+   DISPLAY - the one biggest heading on any page
+   (hero titles, cinematic stage titles, flagship statements)
+--------------------------------------------------------- */
+
+html body .hero h1,
+html body .hx-title,
+html body .hx--flow .hx-title,
+html body .bx-copy-title,
+html body .ii-hero-title,
+html body .find-fit-title,
+html body .nbmc-openings .find-fit-title,
+html body .nbmc-openings .find-fit-lens-text,
+html body .careers-page-hero h1,
+html body .careers-page-hero .careers-layout h1,
+html body .contact-page-hero h1 {
+    font-family: var(--font-heading) !important;
+    font-size: var(--fs-display) !important;
+    font-weight: var(--fw-semibold) !important;
+    line-height: var(--lh-display) !important;
+    letter-spacing: var(--ls-display) !important;
+    word-spacing: 0.01em;
+}
+
+/* The hero keeps its mask/reveal wrappers, just at the shared size */
+html body .hero h1 .hero-line {
+    line-height: inherit;
+}
+
+/* Static (no-JS / reduced-motion) Ballotix presentation: the four
+   stacked capability titles read as section titles, not displays */
+html body .bx:not(.is-cinematic) .bx-copy-title {
+    font-size: var(--fs-h1) !important;
+    line-height: var(--lh-h1) !important;
+    letter-spacing: var(--ls-h1) !important;
+}
+
+/* ---------------------------------------------------------
+   H1 - section titles / big statements
+--------------------------------------------------------- */
+
+html body .section-heading-row h2,
+html body .analytics-preview-head h2,
+html body .nbmc-atlas-title,
+html body .capabilities-supporting-heading,
+html body .rotating-headline,
+html body .story-heading,
+html body .globe-journey.is-live .story-heading,
+html body .ballotix-story-content h2,
+html body .page-contact h2,
+html body .contact h2,
+html body .careers h2,
+html body .enquiry-copy h2,
+html body .contact-options-heading h2,
+html body .contact-option h2,
+html body .nbmc-state-focus-title,
+html body .bx-intro-line,
+html body .bx.is-cinematic .bx-intro-line,
+html body .bx-final-title,
+html body .bx.is-cinematic .bx-final-title {
+    font-family: var(--font-heading) !important;
+    font-size: var(--fs-h1) !important;
+    font-weight: var(--fw-semibold) !important;
+    line-height: var(--lh-h1) !important;
+    letter-spacing: var(--ls-h1) !important;
+}
+
+/* Pull-quote statements: their own tier, still one size everywhere */
+html body .intro-statement p,
+html body .story-coda .intro-statement p {
+    font-family: var(--font-heading) !important;
+    font-size: var(--fs-statement) !important;
+    font-weight: var(--fw-medium) !important;
+    line-height: 1.18 !important;
+    letter-spacing: var(--ls-h2) !important;
+}
+
+html body .statement-mark {
+    font-size: calc(var(--fs-statement) * 1.35) !important;
+}
+
+/* ---------------------------------------------------------
+   H2 - panel titles, sub-sections
+--------------------------------------------------------- */
+
+html body .nbmc-atlas-panel-title,
+html body .analytics-chart-title,
+html body .nbmc-selection-title,
+html body .ii-panel-state-name {
+    font-family: var(--font-heading) !important;
+    font-size: var(--fs-h2) !important;
+    font-weight: var(--fw-semibold) !important;
+    line-height: var(--lh-h2) !important;
+    letter-spacing: var(--ls-h2) !important;
+}
+
+/* ---------------------------------------------------------
+   H3 - cards, list items
+--------------------------------------------------------- */
+
+html body .capability-row h3,
+html body .capabilities .capability-row h3,
+html body .value-card h3,
+html body #values.values-section .value-card h3,
+html body .footer-nav h3,
+html body .ballotix-detail-panel h3 {
+    font-family: var(--font-heading) !important;
+    font-size: var(--fs-h3) !important;
+    font-weight: var(--fw-semibold) !important;
+    line-height: var(--lh-h3) !important;
+    letter-spacing: var(--ls-h3) !important;
+}
+
+/* ---------------------------------------------------------
+   STAT numbers - one size for every figure headline
+--------------------------------------------------------- */
+
+html body .analytics-stat-value,
+html body .nbmc-atlas-kpi b,
+html body .nbmc-stat-main b,
+html body #values.values-section .value-card-top b {
+    font-family: var(--font-heading) !important;
+    font-size: var(--fs-stat) !important;
+    font-weight: var(--fw-bold) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.04em !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   LEAD / BODY / SMALL
+--------------------------------------------------------- */
+
+html body .hero-copy,
+html body .large-copy,
+html body .analytics-preview-intro,
+html body .bx-copy-desc,
+html body .bx.is-cinematic .bx-copy-desc,
+html body .ii-hero-desc,
+html body .contact-page-hero>p,
+html body .contact-intro,
+html body .enquiry-intro {
+    font-family: var(--font-heading) !important;
+    font-size: var(--fs-lead) !important;
+    font-weight: var(--fw-regular) !important;
+    line-height: 1.6 !important;
+    letter-spacing: -0.012em !important;
+}
+
+html body .intro-copy>p:not(.large-copy),
+html body .ballotix-copy>p:not(.large-copy),
+html body .careers-right>p:not(.large-copy),
+html body .bx-copy-context,
+html body .bx.is-cinematic .bx-copy-context,
+html body .nbmc-atlas-intro,
+html body .nbmc-atlas-panel-sub,
+html body .nbmc-selection-sub,
+html body .statement-note {
+    font-family: var(--font-heading) !important;
+    font-size: var(--fs-small) !important;
+    line-height: var(--lh-body) !important;
+    letter-spacing: var(--ls-body) !important;
+    word-spacing: 0.01em;
+}
+
+/* Chips, tags, tooltips and UI fragments inherit the body voice */
+html body .nbmc-atlas-chip,
+html body .nbmc-atlas-rows li,
+html body .nbmc-atlas-tip,
+html body .nbmc-atlas-year-btn,
+html body .nbmc-atlas-view-btn,
+html body .bx-chip,
+html body .bx-chip-name,
+html body .bx-chip-cap,
+html body .bx-hud,
+html body .bx-viz text {
+    font-family: var(--font-heading) !important;
+}
+
+/* ---------------------------------------------------------
+   Responsive tightening - one step down on small screens,
+   never a different scale per page.
+--------------------------------------------------------- */
+
+@media (max-width: 760px) {
+    :root {
+        --fs-display: clamp(2.4rem, 11vw, 3.4rem);
+        --fs-h1: clamp(1.9rem, 8.6vw, 2.5rem);
+        --fs-h2: clamp(1.45rem, 6.4vw, 1.85rem);
+        --fs-h3: clamp(1.15rem, 5vw, 1.4rem);
+        --fs-statement: clamp(1.5rem, 6.6vw, 2rem);
+    }
+}

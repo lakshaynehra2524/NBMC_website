@@ -62,6 +62,8 @@
         lightR: q(".bx-light--red"),
         lightY: q(".bx-light--yellow"),
         lightB: q(".bx-light--blue"),
+        grid: q(".bx-grid"),
+        glow: q(".bx-cursor-glow"),
         hudNum: q(".bx-hud-num"),
         hudName: q(".bx-hud-name"),
         hudTicks: qa(".bx-hud-tick"),
@@ -745,6 +747,7 @@
 
         readScroll();
         tCur = tTarget;
+        tVel = 0;
         render(performance.now());
     }
 
@@ -754,6 +757,7 @@
 
     let tTarget = 0;
     let tCur = 0;
+    let tVel = 0;
 
     function readScroll() {
         const top = els.track.getBoundingClientRect().top;
@@ -763,8 +767,10 @@
     /* Pointer parallax (fine pointers only) */
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let px = 0, py = 0, pxT = 0, pyT = 0;
+    let pointerSeen = false;
 
     function onPointer(e) {
+        pointerSeen = true;
         pxT = (e.clientX / window.innerWidth) * 2 - 1;
         pyT = (e.clientY / window.innerHeight) * 2 - 1;
     }
@@ -788,11 +794,9 @@
 
         toggle(section, "is-final", finalSoft);
 
-        /* --- World parallax --- */
-        px += (pxT - px) * 0.06;
-        py += (pyT - py) * 0.06;
+        /* --- World parallax (pointer) --- */
         const wTilt = finePointer && !L.mobile ? 1 : 0;
-        css(els.world, "transform", `rotateX(${f2(-py * 2 * wTilt)}deg) rotateY(${f2(px * 2.6 * wTilt)}deg)`);
+        css(els.world, "transform", `translate3d(${f2(-px * 9 * wTilt)}px, ${f2(-py * 7 * wTilt)}px, 0) rotateX(${f2(-py * 2.4 * wTilt)}deg) rotateY(${f2(px * 3 * wTilt)}deg)`);
         css(els.world, "opacity", String(f3(1 - range(t, X0, X0 + 0.6))));
 
         /* --- Orbit (3D tilt, spin, contraction) --- */
@@ -864,17 +868,24 @@
         css(els.fLine, "opacity", String(f3(easeOut(lineIn) * (1 - lineOut))));
         css(els.fLine, "transform", `translate3d(0, ${f2(14 * (1 - easeOut(lineIn)) - 10 * lineOut)}px, 0)`);
 
-        /* --- Ambient light --- */
+        /* --- Ambient light (parallaxed by the pointer) --- */
         const pose = lastPose;
         const redBase = lerp(0.55, 0.95, act) * lerp(1, 0.7, gather) * lerp(1, 0.4, fin) * (1 - range(t, X0 + 0.1, X1 - 0.2));
         css(els.lightR, "opacity", String(f3(redBase)));
-        css(els.lightR, "transform", `translate3d(${f2(pose.x)}px, ${f2(pose.y)}px, 0) scale(${f3(lerp(0.85, 0.6, act))})`);
+        css(els.lightR, "transform", `translate3d(${f2(pose.x + px * 60 * wTilt)}px, ${f2(pose.y + py * 44 * wTilt)}px, 0) scale(${f3(lerp(0.85, 0.6, act))})`);
         const yel = range(t, P0 - 0.35, P0 + 0.1) * (1 - range(t, W1, R1 + 0.5));
         css(els.lightY, "opacity", String(f3(yel)));
-        css(els.lightY, "transform", `translate3d(${f2(cx)}px, ${f2(cy)}px, 0) scale(${f3(lerp(0.4, 1, easeOut(range(t, P0 - 0.35, P1))))})`);
+        css(els.lightY, "transform", `translate3d(${f2(cx - px * 46 * wTilt)}px, ${f2(cy - py * 34 * wTilt)}px, 0) scale(${f3(lerp(0.4, 1, easeOut(range(t, P0 - 0.35, P1))))})`);
         const blu = range(t, W0, F1) * (1 - range(t, X0 + 0.1, X1 - 0.2));
         css(els.lightB, "opacity", String(f3(blu)));
-        css(els.lightB, "transform", `translate3d(${f2(cx)}px, ${f2(cy + exitDy * 0.5)}px, 0)`);
+        css(els.lightB, "transform", `translate3d(${f2(cx + px * 30 * wTilt)}px, ${f2(cy + exitDy * 0.5 + py * 24 * wTilt)}px, 0)`);
+
+        /* Cursor spotlight + dotted field */
+        if (els.glow) {
+            css(els.glow, "transform", `translate3d(${f2(cx + px * W * 0.3)}px, ${f2(cy + py * H * 0.24)}px, 0)`);
+            css(els.glow, "opacity", f3(wTilt && pointerSeen ? 0.9 * (1 - exit) : 0));
+        }
+        if (els.grid) css(els.grid, "transform", `translate3d(${f2(-px * 16)}px, ${f2(-py * 12)}px, 0)`);
 
         /* --- HUD --- */
         css(els.hudTicks[0].parentNode.parentNode, "opacity", String(f3(1 - range(t, X0, X0 + 0.4))));
@@ -930,6 +941,7 @@
         const ec = easeOut(range(t, s.go + 0.55, s.at + 0.42));
         const el = easeOut(range(t, s.go + 0.2, s.at - 0.1));
         css(label, "opacity", String(f3(el)));
+        css(label, "--bx-ul", f3(el));
         css(label, "transform", `translate3d(0, ${f2(10 * (1 - el))}px, 0)`);
         css(desc, "opacity", String(f3(ed)));
         css(desc, "transform", `translate3d(0, ${f2(16 * (1 - ed))}px, 0)`);
@@ -953,8 +965,9 @@
         const ei = easeOut(range(t, s.go, s.at));
         const k = L.mobile ? 0.5 : 1;
         const [tx, ty] = VIZ_TILT[i];
+        const sway = finePointer && !L.mobile ? 1 : 0;
         css(viz, "transform",
-            `translate3d(0, 0, ${f2(-180 * (1 - ei) - 240 * x)}px) rotateX(${f2(tx * k)}deg) rotateY(${f2(ty * k * (1 - 0.5 * x))}deg)`);
+            `translate3d(${f2(-px * 10 * sway)}px, ${f2(-py * 8 * sway)}px, ${f2(-180 * (1 - ei) - 240 * x)}px) rotateX(${f2(tx * k + py * 1.6 * sway)}deg) rotateY(${f2(ty * k * (1 - 0.5 * x) - px * 2.2 * sway)}deg)`);
 
         /* Element reveals (only while revealing / un-revealing) */
         if (r < 1 || !viz.__done) {
@@ -1095,9 +1108,18 @@
         const dt = Math.min(0.05, (now - (lastNow || now)) / 1000);
         lastNow = now;
         readScroll();
-        const k = 1 - Math.exp(-dt * 9);
-        tCur += (tTarget - tCur) * k;
-        if (Math.abs(tTarget - tCur) < 0.0004) tCur = tTarget;
+
+        /* Pointer easing, frame-rate independent */
+        const kp = 1 - Math.exp(-dt * 7);
+        px += (pxT - px) * kp;
+        py += (pyT - py) * kp;
+
+        /* Critically damped spring on the timeline: momentum without overshoot */
+        const omega = 11;
+        tVel += (omega * omega * (tTarget - tCur) - 2 * omega * tVel) * dt;
+        tCur += tVel * dt;
+        if (Math.abs(tTarget - tCur) < 0.0003 && Math.abs(tVel) < 0.002) { tCur = tTarget; tVel = 0; }
+
         render(now);
         if (inView) rafId = requestAnimationFrame(frame);
     }
@@ -1117,6 +1139,7 @@
             /* Entering after a jump: snap to the true position first */
             readScroll();
             tCur = tTarget;
+            tVel = 0;
             start();
         } else {
             stop();

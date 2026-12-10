@@ -93,6 +93,22 @@
 
     let align = null;      // globe state that puts India under the map
     let alignDirty = true;
+    let lastAlignM = -1;   // map opacity when the alignment was last computed
+
+    /* India's true extents on the globe, straight from its geometry when the
+       globe data is available (it includes the full Jammu & Kashmir outline),
+       falling back to the known lat/lon envelope. */
+    function indiaExtents() {
+        try {
+            const geo = window.NBMCGlobe && window.NBMCGlobe.geo;
+            const india = geo && geo.countries && geo.countries.find((c) => /^india\b/i.test(c.name || ""));
+            if (india && india.bbox && india.bbox.length === 4) {
+                const [w, s, e, n] = india.bbox;
+                if (e > w && n > s) return { w, s, e, n };
+            }
+        } catch (err) { /* fall back to the envelope below */ }
+        return IN;
+    }
 
     function pathsBox() {
         // India's box in the SVG's own units (falls back to the viewBox)
@@ -107,19 +123,22 @@
         alignDirty = false;
         if (!layer || !card || !svg) return;
         const lr = layer.getBoundingClientRect();
-        const cr = card.getBoundingClientRect();
+        /* the map is scaled while it hands over from the globe, so measure the
+           SVG itself (its rendered box includes that scale), not the card */
+        const sr = svg.getBoundingClientRect();
         const W = layer.clientWidth, H = layer.clientHeight;
-        if (!W || !H || !cr.width || !cr.height) { alignDirty = true; return; }
+        if (!W || !H || !sr.width || !sr.height) { alignDirty = true; return; }
 
         const vb = svg.viewBox.baseVal;
         const bb = pathsBox();
-        const sx = cr.width / (vb.width || 1000), sy = cr.height / (vb.height || 1115);
+        const IE = indiaExtents();
+        const sx = sr.width / (vb.width || 1000), sy = sr.height / (vb.height || 1115);
         // where India's edges / centre sit on screen (layer coordinates)
-        const left = cr.left - lr.left + (bb.x - (vb.x || 0)) * sx;
-        const top = cr.top - lr.top + (bb.y - (vb.y || 0)) * sy;
+        const left = sr.left - lr.left + (bb.x - (vb.x || 0)) * sx;
+        const top = sr.top - lr.top + (bb.y - (vb.y || 0)) * sy;
         const wPx = bb.width * sx, hPx = bb.height * sy;
         const cx = left + wPx / 2, cy = top + hPx / 2;
-        const lonC = (IN.w + IN.e) / 2, latC = (IN.n + IN.s) / 2;
+        const lonC = (IE.w + IE.e) / 2, latC = (IE.n + IE.s) / 2;
 
         const g = { x: cx, y: cy, r: hPx * 2 };
         for (let i = 0; i < 40; i++) {
@@ -128,8 +147,8 @@
                 g.x += (cx - m[0]) * 0.8;
                 g.y += (cy - m[1]) * 0.8;
             }
-            const a = project(IN.n, lonC, g, W, H);
-            const b = project(IN.s, lonC, g, W, H);
+            const a = project(IE.n, lonC, g, W, H);
+            const b = project(IE.s, lonC, g, W, H);
             const h = b[1] - a[1];
             if (!(h > 1)) break;
             g.r *= Math.pow(hPx / h, 0.8);
@@ -244,6 +263,14 @@
         hx.style.setProperty("--hx-t", t.toFixed(3));
         hx.style.setProperty("--hx-m", m.toFixed(3));
         hx.style.setProperty("--hx-d", d.toFixed(3));
+
+        /* the coloured India map spreads out from its centre as it arrives */
+        const c = ease(clamp((p - 0.35) / 0.19));
+        hx.style.setProperty("--hx-c", c.toFixed(3));
+
+        /* the map is scaled while it hands over from the globe, so the globe
+           alignment under it must be recomputed whenever that scale changes */
+        if (Math.abs(m - lastAlignM) > 0.004) { lastAlignM = m; alignDirty = true; }
 
         const live = m > 0.35;
         const details = d > 0.5;

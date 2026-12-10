@@ -1,5 +1,5 @@
-/* =========================================================
-   NBMC HOME — HERO + INDIA ATLAS (scoped to .hx)
+﻿/* =========================================================
+   NBMC HOME â€” HERO + INDIA ATLAS (scoped to .hx)
    ---------------------------------------------------------
    One scroll-driven scene:
      1. Left-aligned headline beside the NBMC story globe
@@ -12,7 +12,7 @@
    hero-atlas.js only adds the choreography + state highlight.
 
    Modes (class set by hero-atlas.js on .hx)
-     (none)        no JS / reduced motion → everything stacked,
+     (none)        no JS / reduced motion â†’ everything stacked,
                    fully visible, no scroll effects
      .hx--sticky   desktop: pinned stage, details around the map
      .hx--flow     tablet + mobile: map scene first, details
@@ -25,8 +25,6 @@
     --hx-red: #E43636;
     --hx-bg: #FAF9F5;
     --hx-line: rgba(9, 9, 9, .12);
-    /* One knob for the map's colour mood: muted, warm, on-theme */
-    --hx-map-filter: saturate(.48) sepia(.2) contrast(.93) brightness(1.03);
     --hx-sp: clamp(18px, 5vw, 40px);   /* stacked-layout side padding */
 
     position: relative;
@@ -331,7 +329,7 @@ html.intro-active .hx * {
 
 .page-home .hx .nbmc-atlas-kpis {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
     margin: 22px 0 0;
     border-top: 1px solid var(--hx-line);
@@ -342,7 +340,7 @@ html.intro-active .hx * {
     border-bottom: 1px solid var(--hx-line);
 }
 
-.page-home .hx .nbmc-atlas-kpi:nth-child(even) {
+.page-home .hx .nbmc-atlas-kpi + .nbmc-atlas-kpi {
     padding-left: 14px;
     border-left: 1px solid var(--hx-line);
 }
@@ -369,10 +367,6 @@ html.intro-active .hx * {
     border: 0;
     border-radius: 0;
     background: transparent;
-}
-
-.page-home .hx .nbmc-atlas-svg {
-    filter: var(--hx-map-filter);
 }
 
 .page-home .hx .nbmc-atlas-svg path.nbmc-atlas-st {
@@ -508,6 +502,13 @@ html.intro-active .hx * {
     will-change: transform, opacity;
 }
 
+/* while the globe hands over, the coloured map spreads out from India's centre */
+.page-home .hx--anim .nbmc-atlas-svg {
+    --bx-reveal: calc(var(--hx-c, 1) * 115%);
+    -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 calc(var(--bx-reveal) - 10%), transparent var(--bx-reveal));
+    mask-image: radial-gradient(circle at 50% 48%, #000 calc(var(--bx-reveal) - 10%), transparent var(--bx-reveal));
+}
+
 .page-home .hx--anim:not(.is-live) .hx-mapcol {
     pointer-events: none;
 }
@@ -547,7 +548,7 @@ html.intro-active .hx * {
 }
 
 /* ---------------------------------------------------------
-   DESKTOP — pinned stage, details around the map
+   DESKTOP â€” pinned stage, details around the map
 --------------------------------------------------------- */
 
 .page-home .hx.hx--sticky {
@@ -681,7 +682,7 @@ html.intro-active .hx * {
 }
 
 /* ---------------------------------------------------------
-   TABLET + MOBILE — map scene first, details stacked below
+   TABLET + MOBILE â€” map scene first, details stacked below
 --------------------------------------------------------- */
 
 /* The scene (headline + map) is pinned for a short stretch so the map
@@ -846,7 +847,7 @@ html.intro-active .hx * {
 }
 
 /* ---------------------------------------------------------
-   REDUCED MOTION — plain, fully visible stack
+   REDUCED MOTION â€” plain, fully visible stack
 --------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1070,3 +1071,308 @@ body.globe-cur-grabbing * {
         display: none;
     }
 }
+
+/* ---------------------------------------------------------
+   STATE FOCUS VIEW (large, 3-column, dynamic)
+--------------------------------------------------------- */
+.page-home .nbmc-atlas-mapcard { overflow: visible; }
+.page-home .nbmc-state-focus-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(20, 18, 14, 0.28);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  z-index: 140; opacity: 0; transition: opacity .28s ease;
+}
+.page-home .nbmc-state-focus-backdrop.is-on { opacity: 1; }
+.page-home .nbmc-state-focus-backdrop[hidden] { display: none !important; }
+
+.page-home .nbmc-state-focus {
+  position: fixed;
+  inset: 18px;
+  top: max(18px, calc(var(--hdr-h, 72px) + 10px));
+  z-index: 160;
+  display: none;
+  flex-direction: column;
+  background: #fbf8ef;
+  border: 1px solid rgba(9,9,9,.12);
+  border-radius: 22px;
+  box-shadow: 0 30px 120px rgba(9,9,9,.28);
+  padding: clamp(14px, 1.8vw, 24px);
+  overflow: hidden;
+}
+.page-home .nbmc-state-focus.is-open { display: flex; }
+
+.page-home .nbmc-state-focus-bar {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; padding-bottom: 14px; margin-bottom: 14px;
+  border-bottom: 1px solid rgba(9,9,9,.1);
+}
+.page-home .nbmc-state-back,
+.page-home .nbmc-state-close,
+.page-home .nbmc-map-reset {
+  appearance: none; border: 1px solid rgba(9,9,9,.16); background: #fffdf7; color: #1a1a1a;
+  font-family: 'Host Grotesk', sans-serif; font-size: 12px; letter-spacing: .04em;
+  padding: 10px 14px; border-radius: 999px; cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease;
+  white-space: nowrap;
+}
+.page-home .nbmc-state-back:hover,.page-home .nbmc-state-close:hover,.page-home .nbmc-map-reset:hover,
+.page-home .nbmc-state-back:focus-visible,.page-home .nbmc-state-close:focus-visible,.page-home .nbmc-map-reset:focus-visible {
+  background: #1a1a1a; color: #f6efd2; border-color: #1a1a1a;
+}
+.page-home .nbmc-state-close { width: 42px; height: 42px; padding: 0; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.page-home .nbmc-state-focus-titlewrap { flex: 1; min-width: 0; }
+.page-home .nbmc-state-focus-kicker, .page-home .nbmc-panel-label {
+  margin: 0 0 6px; font-family: 'Host Grotesk', monospace; font-size: 10px;
+  letter-spacing: .16em; text-transform: uppercase; color: #7f7a6d;
+}
+.page-home .nbmc-state-focus-title {
+  margin: 0; font-family: 'Host Grotesk', sans-serif; font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 400; line-height: .95; letter-spacing: -.04em; color: #1a1a1a;
+}
+.page-home .nbmc-state-focus-sub {
+  margin: 8px 0 0; font-family: 'Host Grotesk', sans-serif; font-size: 13px; color: #5f5b52;
+}
+
+/* 3-column layout: left description, center map, right details */
+.page-home .nbmc-state-focus-body {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1.8fr) minmax(320px, 420px);
+  gap: clamp(14px, 1.8vw, 24px);
+  min-height: 0; flex: 1; align-items: stretch;
+}
+
+/* Left: description */
+.page-home .nbmc-state-about {
+  min-width: 0; overflow: auto; padding: 18px 18px 16px;
+  background: #fffdf8; border: 1px solid rgba(9,9,9,.08); border-radius: 16px;
+}
+.page-home .nbmc-state-about-text {
+  margin: 0; font-family: 'Host Grotesk', sans-serif; font-size: 14px; line-height: 1.75; color: #3f3d38;
+}
+.page-home .nbmc-state-about-meta { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.page-home .nbmc-about-meta-row {
+  display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(9,9,9,.1); font-family: 'Host Grotesk', sans-serif; font-size: 11px;
+}
+.page-home .nbmc-about-meta-row .k { color: #7a766c; text-transform: uppercase; letter-spacing: .06em; }
+.page-home .nbmc-about-meta-row .v { color: #1f1e1b; font-weight: 600; text-align: right; }
+.page-home .nbmc-drill-hint {
+  margin-top: 20px; padding: 14px; border-radius: 12px; background: #f3edd8; border: 1px solid rgba(9,9,9,.06);
+}
+.page-home .nbmc-drill-hint-title { margin:0 0 6px; font-family:'Host Grotesk',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#6f6a5f; }
+.page-home .nbmc-drill-hint-text { margin:0; font-family:'Host Grotesk',sans-serif; font-size:12px; line-height:1.65; color:#4d4a43; }
+
+/* Center: big map */
+.page-home .nbmc-state-mapwrap {
+  min-width: 0; min-height: 0; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #fcfaf3 0%, #f3ecd3 100%);
+  border: 1px solid rgba(9,9,9,.08); border-radius: 18px; padding: 14px; position: relative;
+}
+.page-home .nbmc-state-maphead { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:8px; }
+.page-home .nbmc-map-context { margin:0; font-family:'Host Grotesk',sans-serif; font-size:13px; color:#4e4b44; }
+.page-home .nbmc-district-mapbox {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 360px;
+  max-height: calc(100vh - 220px);
+}
+.page-home .nbmc-district-mapbox .nbmc-district-svg {
+  width: 100%; height: 100%; min-height: 0; max-height: none;
+}
+.page-home .nbmc-ac-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 3;
+}
+.page-home .nbmc-district-svg {
+  width: 100%; height: 100%; min-height: 360px; flex: 1;
+  max-height: calc(100vh - 220px); display: block;
+}
+.page-home .nbmc-district-shape {
+  fill: #efe6c2; stroke: #8f8468; stroke-width: 0.9; vector-effect: non-scaling-stroke;
+  transition: fill .18s ease, stroke-width .18s ease, transform .18s ease; cursor: pointer;
+}
+.page-home .nbmc-district-shape:hover, .page-home .nbmc-district-shape:focus {
+  fill: #e5d27f; stroke: #3f3a2f; stroke-width: 1.8; outline: none;
+}
+.page-home .nbmc-district-shape.is-active { fill: #dfc85a; stroke: #1f1d18; stroke-width: 2.2; }
+.page-home .nbmc-district-label {
+  font-family: 'Host Grotesk', sans-serif; font-size: 9px; fill: #4a463d;
+  pointer-events: none; text-anchor: middle; paint-order: stroke; stroke: #fbf8ee; stroke-width: 3px; stroke-linejoin: round;
+}
+.page-home .nbmc-district-label.is-small { font-size: 7.5px; }
+.page-home .nbmc-district-note { margin: 10px 4px 2px; font-family:'Host Grotesk',sans-serif; font-size:10px; line-height:1.6; color:#6f6a5f; }
+.page-home .nbmc-district-tip { font-size:12px; }
+
+/* Right: dynamic details */
+.page-home .nbmc-state-detail {
+  min-width: 0; overflow: auto; padding: 18px;
+  background: #fffdf8; border: 1px solid rgba(9,9,9,.08); border-radius: 16px;
+}
+.page-home .nbmc-state-stats {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 10px;
+}
+.page-home .nbmc-state-stat {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 14px 12px; background: #fbf8ee; border: 1px solid rgba(9,9,9,.07); border-radius: 12px;
+  min-width: 0;
+}
+.page-home .nbmc-stat-icon {
+  width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+  display:flex; align-items:center; justify-content:center;
+  background: #efe7c8; color:#5f5642; font-family:'Host Grotesk',monospace; font-size:11px; font-weight:600;
+}
+.page-home .nbmc-stat-main b {
+  display:block; font-family:'Host Grotesk',sans-serif; font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight:700; line-height:1; letter-spacing:-.03em; color:#1a1a1a; margin-bottom:5px;
+}
+.page-home .nbmc-stat-main span { display:block; font-family:'Host Grotesk',sans-serif; font-size:11px; line-height:1.35; color:#5f5b52; }
+.page-home .nbmc-state-stat.is-na .nbmc-stat-main b { color:#9a958a; font-size:1.2rem; font-weight:500; }
+.page-home .nbmc-state-stats-note {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px; background:#f7f3e4;
+  font-family:'Host Grotesk',sans-serif; font-size:10px; line-height:1.65; color:#6a665c;
+}
+.page-home .nbmc-state-stats-note:empty { display:none; }
+
+.page-home .nbmc-district-listwrap { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(9,9,9,.1); }
+.page-home .nbmc-district-listhead { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.page-home .nbmc-district-count { font-family:'Host Grotesk',sans-serif; font-size:11px; color:#6f6a5f; }
+.page-home .nbmc-district-search {
+  width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(9,9,9,.14);
+  background:#fff; font-family:'Host Grotesk',sans-serif; font-size:12px; color:#1a1a1a;
+}
+.page-home .nbmc-district-search:focus { outline:2px solid rgba(31,29,24,.18); outline-offset:1px; }
+.page-home .nbmc-district-list {
+  list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px 12px; max-height: 220px; overflow:auto;
+}
+.page-home .nbmc-district-list li { margin:0; min-width:0; }
+.page-home .nbmc-district-btn {
+  width:100%; text-align:left; appearance:none; border:0; background:transparent; padding:7px 0;
+  border-bottom:1px dashed rgba(9,9,9,.08); font-family:'Host Grotesk',sans-serif; font-size:11px; line-height:1.4; color:#3f3d38;
+  cursor:pointer;
+}
+.page-home .nbmc-district-btn:hover,.page-home .nbmc-district-btn:focus-visible { color:#111; text-decoration:underline; outline:none; }
+.page-home .nbmc-district-btn.is-active { color:#111; font-weight:600; }
+.page-home .nbmc-district-empty { font-family:'Host Grotesk',sans-serif; font-size:12px; color:#6f6a5f; padding:10px 0; }
+
+/* Selection / drill-down panel */
+.page-home .nbmc-selection-panel { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(9,9,9,.1); }
+.page-home .nbmc-selection-empty { margin:8px 0 0; font-family:'Host Grotesk',sans-serif; font-size:12px; line-height:1.65; color:#666258; }
+.page-home .nbmc-selection-card {
+  margin-top:10px; padding:14px; border-radius:12px; background:#f8f5e8; border:1px solid rgba(9,9,9,.07);
+}
+.page-home .nbmc-selection-title { margin:0; font-family:'Host Grotesk',sans-serif; font-size:20px; font-weight:600; color:#1a1a1a; }
+.page-home .nbmc-selection-sub { margin:6px 0 0; font-family:'Host Grotesk',sans-serif; font-size:12px; line-height:1.65; color:#5f5b52; }
+.page-home .nbmc-ac-list { list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; max-height:220px; overflow:auto; }
+.page-home .nbmc-ac-item { padding:10px 10px; border-radius:10px; background:#fffdf8; border:1px solid rgba(9,9,9,.06); }
+.page-home .nbmc-ac-name { display:block; font-family:'Host Grotesk',sans-serif; font-size:12px; font-weight:600; color:#222; }
+.page-home .nbmc-ac-meta { display:block; margin-top:3px; font-family:'Host Grotesk',sans-serif; font-size:11px; color:#6a665c; line-height:1.5; }
+.page-home .nbmc-data-badge {
+  display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:6px 10px; border-radius:999px;
+  background:#efe8cc; color:#5a543f; font-family:'Host Grotesk',monospace; font-size:9px; letter-spacing:.06em; text-transform:uppercase;
+}
+
+@media (max-width: 1280px) {
+  .page-home .nbmc-state-focus-body { grid-template-columns: minmax(0,1.4fr) minmax(300px,.9fr); grid-template-areas: "map detail" "about detail"; }
+  .page-home .nbmc-state-mapwrap { grid-area: map; }
+  .page-home .nbmc-state-detail { grid-area: detail; }
+  .page-home .nbmc-state-about { grid-area: about; }
+}
+@media (max-width: 900px) {
+  .page-home .nbmc-state-focus { inset: 10px; top: max(10px, env(safe-area-inset-top)); bottom: max(10px, env(safe-area-inset-bottom)); overflow: auto; }
+  .page-home .nbmc-state-focus-body { display:flex; flex-direction:column; overflow: visible; }
+  .page-home .nbmc-district-svg { max-height: 52vh; min-height: 280px; }
+  .page-home .nbmc-state-about, .page-home .nbmc-state-detail { overflow: visible; }
+}
+@media (max-width: 700px) {
+  .page-home .nbmc-state-focus-bar { flex-wrap: wrap; }
+  .page-home .nbmc-state-focus-titlewrap { order:-1; width:100%; }
+  .page-home .nbmc-state-stats { grid-template-columns: 1fr 1fr; }
+  .page-home .nbmc-district-list { grid-template-columns: 1fr; }
+  .page-home .nbmc-district-label { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-home .nbmc-state-focus-backdrop, .page-home .nbmc-district-shape { transition:none; }
+}
+
+/* AC overlay (when constituency data is provided) */
+.page-home .nbmc-ac-shape {
+  fill: rgba(228,54,54,0.08);
+  stroke: #d94b43;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.page-home .nbmc-ac-label {
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 7px;
+  fill: #8a2e2a;
+  text-anchor: middle;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: #fffdf8;
+  stroke-width: 2px;
+}
+.page-home .nbmc-district-shape.is-dimmed { opacity: .35; }
+.page-home .nbmc-map-reset[hidden] { display: none !important; }
+.page-home .nbmc-selection-sub code {
+  font-size: 10px; background: rgba(9,9,9,.06); padding: 1px 4px; border-radius: 4px;
+}
+/* AC list interactive */
+.page-home .nbmc-ac-btn {
+  width: 100%; text-align: left; appearance: none; border: 0; background: transparent; padding: 0; margin: 0;
+  cursor: pointer; display: block;
+}
+.page-home .nbmc-ac-btn:hover .nbmc-ac-name, .page-home .nbmc-ac-btn:focus-visible .nbmc-ac-name { text-decoration: underline; }
+.page-home .nbmc-ac-btn:focus-visible { outline: 2px solid rgba(31,29,24,.18); outline-offset: 3px; border-radius: 6px; }
+.page-home .nbmc-ac-item.is-open { border-color: rgba(217,75,67,.35); background: #fffaf8; }
+.page-home .nbmc-ac-item.is-open .nbmc-ac-name { color: #a33a34; }
+.page-home .nbmc-ac-booths { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(9,9,9,.1); }
+.page-home .nbmc-ac-booths[hidden] { display: none !important; }
+.page-home .nbmc-ac-shape { cursor: pointer; }
+.page-home .nbmc-ac-shape:hover { fill: rgba(228,54,54,0.16); stroke-width: 1.8; }
+.page-home .nbmc-ac-shape.is-active { fill: rgba(228,54,54,0.22); stroke: #b93a33; stroke-width: 2; }
+
+/* =========================================================
+   TABLET + MOBILE FLOW TWEAKS
+   The scroll scene keeps the desktop choreography (headline ->
+   globe -> map) on narrow screens. Only spacing is adjusted so
+   text stays inside its column.
+   ========================================================= */
+@media (max-width: 1099px) {
+    .page-home .hx--anim .hx-intro {
+        transform: translate3d(0, calc(var(--hx-t, 0) * -14px), 0);
+    }
+
+    .page-home .hx--flow .hx-intro {
+        --hx-pad-x: clamp(18px, 6vw, 56px);
+        padding-bottom: clamp(14px, 3vw, 24px);
+    }
+
+    .page-home .hx--flow .hx-title {
+        font-size: clamp(44px, 13.5vw, 92px);
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .page-home .hx--flow .hx-bottom {
+        max-width: 100%;
+    }
+
+    .page-home .hx--flow .hx-copy {
+        max-width: min(34ch, 100%);
+    }
+
+    .page-home .hx--flow .hx-meta {
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
+
+    .page-home .hx--flow .hx-stage {
+        padding-bottom: clamp(40px, 8vw, 72px);
+    }
+}
+
+

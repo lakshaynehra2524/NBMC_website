@@ -213,7 +213,7 @@ body.page-home {
 }
 .page-home .nbmc-atlas-title {
   margin: 16px 0 16px;
-  font-family: 'Host Grotesk', serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-weight: 400;
   font-size: clamp(2.2rem, 4.5vw, 4.2rem);
   line-height: 0.98;
@@ -358,7 +358,7 @@ body.page-home {
   min-height: 320px;
 }
 .page-home .nbmc-atlas-panel-title {
-  font-family: 'Host Grotesk', serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-weight: 400;
   font-size: clamp(1.6rem, 2.5vw, 2.2rem);
   margin: 0 0 6px;
@@ -400,11 +400,94 @@ body.page-home {
 .page-home .nbmc-atlas-rows button:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; border-radius: 4px; }
 .page-home .nbmc-atlas-empty { font-size: 13px; color: var(--muted); padding: 16px 0; }
 
+/* Constituency (Lok Sabha seat) view */
+.page-home .nbmc-atlas-viewswitch {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(9, 9, 9, .06);
+}
+.page-home .nbmc-atlas-view-btn {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.page-home .nbmc-atlas-view-btn:hover { color: var(--black); }
+.page-home .nbmc-atlas-view-btn.is-active,
+.page-home .nbmc-atlas-view-btn[aria-pressed="true"] {
+  background: var(--black);
+  color: var(--cream, #F6EFD2);
+}
+.page-home .nbmc-atlas-svg path.nbmc-atlas-pc {
+  stroke: #fff;
+  stroke-width: .55;
+  cursor: pointer;
+  outline: none;
+  transition: opacity .15s ease, filter .15s ease;
+}
+.page-home .nbmc-atlas-svg path.nbmc-atlas-pc:hover,
+.page-home .nbmc-atlas-svg path.nbmc-atlas-pc:focus-visible {
+  filter: brightness(1.07);
+  stroke: var(--black);
+  stroke-width: 1.1;
+}
+.page-home .nbmc-atlas-svg path.nbmc-atlas-pc.is-dim { opacity: 0.2; }
+.page-home .nbmc-atlas-svg.has-pc-selection path.nbmc-atlas-pc:not(.is-selected) { opacity: 0.5; }
+.page-home .nbmc-atlas-svg path.nbmc-atlas-pc.is-selected {
+  stroke: var(--black);
+  stroke-width: 1.4;
+  opacity: 1;
+}
+.page-home .nbmc-atlas-svg path.nbmc-pc-state {
+  fill: none;
+  stroke: rgba(9, 9, 9, .35);
+  stroke-width: .9;
+  pointer-events: none;
+}
+.page-home .nbmc-pc-caption {
+  margin: 8px 0 0;
+  text-align: center;
+  font-family: 'Host Grotesk', monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.page-home .nbmc-atlas-rows button[data-pckey],
+.page-home .nbmc-atlas-rows button[data-pcstate],
+.page-home .nbmc-atlas-rows button.nbmc-pc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.page-home .nbmc-atlas-rows .nbmc-pc-backrow { border-bottom: 0; padding-top: 12px; }
+.page-home .nbmc-atlas-rows .nbmc-pc-back {
+  all: unset;
+  cursor: pointer;
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+}
+.page-home .nbmc-atlas-rows .nbmc-pc-back:hover { color: var(--black); }
+.page-home .nbmc-atlas-rows .nbmc-pc-now .nm { font-size: 14px; }
+
 /* Analytics preview */
 .page-home .analytics-preview { background: var(--cream, #F6EFD2); }
 .page-home .analytics-preview-inner { max-width: 1400px; margin: 0 auto; }
 .page-home .analytics-preview-head { max-width: 720px; margin-bottom: clamp(32px, 4vw, 56px); }
-.page-home .analytics-preview-head h2 { margin: 16px 0 20px; font-family: 'Host Grotesk', serif; font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 4.2rem); line-height: 0.98; letter-spacing: -0.03em; }
+.page-home .analytics-preview-head h2 { margin: 16px 0 20px; font-family: 'Host Grotesk', sans-serif; font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 4.2rem); line-height: 0.98; letter-spacing: -0.03em; }
 .page-home .analytics-preview-intro { font-family: 'Host Grotesk', sans-serif; font-size: 1.05rem; line-height: 1.65; color: var(--muted); margin: 0; }
 .page-home .analytics-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.5vw, 28px); margin-bottom: clamp(40px, 5vw, 64px); }
 .page-home .analytics-stat-card { position: relative; padding: clamp(20px, 2.5vw, 32px); background: rgba(255,253,247,0.7); border: 1px solid rgba(9,9,9,0.1); border-radius: 16px; overflow: hidden; }
@@ -414,7 +497,7 @@ body.page-home {
 .page-home .analytics-preview-chart { padding: clamp(24px, 3vw, 40px); background: var(--white); border: 1px solid rgba(9,9,9,0.1); border-radius: 20px; margin-bottom: clamp(28px, 4vw, 48px); }
 .page-home .analytics-chart-title { font-family: 'Host Grotesk', sans-serif; font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px; color: var(--black); }
 .page-home .analytics-bars { display: flex; flex-direction: column; gap: 14px; }
-.page-home .analytics-bar-row { display: grid; grid-template-columns: 72px 1fr 48px; align-items: center; gap: 16px; font-family: "DM Sans", sans-serif; font-size: 13px; }
+.page-home .analytics-bar-row { display: grid; grid-template-columns: 72px 1fr 48px; align-items: center; gap: 16px; font-family: "Host Grotesk", sans-serif; font-size: 13px; }
 .page-home .analytics-bar-name { font-weight: 600; color: var(--black); }
 .page-home .analytics-bar-track { height: 10px; background: rgba(9,9,9,0.08); border-radius: 999px; overflow: hidden; }
 .page-home .analytics-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, #E43636, #b52d2d); border-radius: 999px; }

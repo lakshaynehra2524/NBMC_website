@@ -278,6 +278,34 @@
     background: radial-gradient(closest-side, rgba(11, 63, 120, .16), rgba(11, 63, 120, .05) 50%, rgba(11, 63, 120, 0) 100%);
 }
 
+/* Faint dotted field: texture for the light to sit on (parallaxed by the pointer) */
+.bx-grid {
+    position: absolute;
+    inset: -60px;
+    background-image: radial-gradient(rgba(23, 23, 23, .12) 1px, transparent 1.3px);
+    background-size: 30px 30px;
+    -webkit-mask-image: radial-gradient(56% 50% at 50% 46%, #000 26%, transparent 76%);
+    mask-image: radial-gradient(56% 50% at 50% 46%, #000 26%, transparent 76%);
+    opacity: .5;
+    will-change: transform;
+    pointer-events: none;
+}
+
+/* Warm spotlight that follows the cursor */
+.bx-cursor-glow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 620px;
+    height: 620px;
+    margin: -310px 0 0 -310px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(229, 9, 9, .12), rgba(255, 196, 0, .065) 44%, rgba(11, 63, 120, 0) 74%);
+    opacity: 0;
+    will-change: transform, opacity;
+    pointer-events: none;
+}
+
 /* ---------- 3D world ---------- */
 
 .bx.is-cinematic .bx-world {
@@ -364,7 +392,23 @@
     pointer-events: auto;
     font: inherit;
     will-change: transform, opacity;
-    transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease;
+    transition: background-color .6s cubic-bezier(.22, 1, .36, 1), color .6s cubic-bezier(.22, 1, .36, 1), border-color .6s cubic-bezier(.22, 1, .36, 1), box-shadow .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.bx-chip-num,
+.bx-chip-name,
+.bx-chip-cap {
+    transition: color .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+.bx.is-cinematic .bx-chip:not(.is-lit):hover {
+    background: rgba(255, 255, 255, .74);
+    border-color: rgba(229, 9, 9, .3);
+    box-shadow: 0 24px 48px -26px rgba(23, 23, 23, .5), inset 0 0 0 .5px rgba(23, 23, 23, .06);
+}
+
+.bx.is-cinematic .bx-chip:active {
+    background: rgba(255, 255, 255, .9);
 }
 
 .bx-chip-num {
@@ -641,6 +685,29 @@
     will-change: transform, opacity;
 }
 
+/* Hairline under the copy label that draws in with the reveal */
+.bx.is-cinematic .bx-copy-label {
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.bx.is-cinematic .bx-copy-label::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(229, 9, 9, .5);
+    transform: scaleX(var(--bx-ul, 0));
+    transform-origin: 0 50%;
+    will-change: transform;
+}
+
+.bx.is-cinematic .bx-copy[data-copy="1"] .bx-copy-label::after {
+    transform-origin: 100% 50%;
+}
+
 /* Copy placement per capability (desktop) */
 .bx.is-cinematic .bx-copy[data-copy="0"] {
     left: 8vw;
@@ -810,6 +877,29 @@
     filter: drop-shadow(0 0 4px rgba(229, 9, 9, .6));
 }
 
+/* Slow light sweep across the glass once the final surface is up */
+.bx.is-cinematic .bx-final-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .5) 46%, rgba(255, 255, 255, .12) 54%, transparent 66%);
+    background-size: 250% 100%;
+    background-position: 130% 0;
+    opacity: 0;
+}
+
+.bx.is-cinematic.is-final .bx-final-glass::after {
+    opacity: 1;
+    animation: bx-sheen 5.2s cubic-bezier(.45, 0, .25, 1) infinite;
+}
+
+@keyframes bx-sheen {
+    0% { background-position: 130% 0; }
+    60%, 100% { background-position: -70% 0; }
+}
+
 .bx.is-cinematic .bx-final-copy {
     position: absolute;
     left: calc(var(--fw, 640px) / -2);
@@ -908,6 +998,12 @@
     bottom: 4.4vh;
     transform: translateX(-50%);
     color: #6b6457;
+    animation: bx-hint 2.8s ease-in-out infinite;
+}
+
+@keyframes bx-hint {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(4px); }
 }
 
 /* ---------------------------------------------------------
@@ -924,8 +1020,8 @@
     }
 
     .bx.is-cinematic .bx-chip {
-        min-width: 140px;
-        padding: 12px 15px;
+        min-width: 150px;
+        padding: 13px 16px;
     }
 
     .bx-chip-name {
@@ -995,7 +1091,8 @@
 
 .bx.is-cinematic.is-stacked .bx-chip {
     min-width: 0;
-    padding: 8px 11px 7px;
+    min-height: 42px;
+    padding: 9px 12px 8px;
     border-radius: 3px;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -1063,10 +1160,29 @@
     border-radius: 22px;
 }
 
+/* Touch devices: no hover states, a clear press instead */
+@media (hover: none) {
+    .bx.is-cinematic .bx-chip:not(.is-lit):hover {
+        background: rgba(255, 255, 255, .46);
+        border-color: rgba(255, 255, 255, .85);
+        box-shadow: 0 18px 40px -30px rgba(23, 23, 23, .45), inset 0 0 0 .5px rgba(23, 23, 23, .05);
+    }
+
+    .bx.is-cinematic .bx-chip:active {
+        background: rgba(229, 9, 9, .12);
+        border-color: rgba(229, 9, 9, .4);
+    }
+}
+
 /* Reduced motion: ballotix.js never enables cinematic mode,
    this is a belt-and-braces guard. */
 @media (prefers-reduced-motion: reduce) {
     .bx-logo-pulse {
+        animation: none !important;
+    }
+
+    .bx-hud-hint,
+    .bx.is-cinematic.is-final .bx-final-glass::after {
         animation: none !important;
     }
 }

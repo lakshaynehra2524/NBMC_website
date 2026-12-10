@@ -381,7 +381,7 @@ h2 span {
 }
 
 .statement-mark {
-    font-family: Georgia, serif;
+    font-family: 'Instrument Serif', serif;
     color: var(--red);
     font-size: 100px;
     line-height: .5
@@ -1147,7 +1147,7 @@ h2 span {
 
         align-self: start;
 
-        font-family: Georgia, serif;
+        font-family: 'Instrument Serif', serif;
         font-size: 96px;
         line-height: 0.85;
         color: #e83b3b;
@@ -3877,9 +3877,9 @@ body .hero-meta {
     --motion-cream: #F6EFD2;
     --motion-white: #fffdf7;
 
-    --font-heading: "Space Grotesk", sans-serif;
+    --font-heading: "Host Grotesk", sans-serif;
     --font-body: "Host Grotesk", sans-serif;
-    --font-mono: "DM Mono", monospace;
+    --font-mono: "Host Grotesk", monospace;
     --font-editorial: "Instrument Serif", serif;
 }
 body {
@@ -4748,7 +4748,7 @@ p {
 :root {
     --font-heading: "Host Grotesk", sans-serif;
     --font-body: "Host Grotesk", sans-serif;
-    --font-mono: "DM Mono", monospace;
+    --font-mono: "Host Grotesk", monospace;
     --font-editorial: "Instrument Serif", serif;
 }
 
@@ -4800,7 +4800,7 @@ html body .hero h1 .hero-word {
 }
 
 html body .hero h1 em {
-    font-family: 'Host Grotesk', serif !important;
+    font-family: 'Host Grotesk', sans-serif !important;
     font-style: normal;
     font-weight: 400 !important;
     letter-spacing: -0.045em !important;
@@ -7634,7 +7634,7 @@ html body .hero h1 em {
 .enquiry-copy h2 em {
     display: block;
     color: var(--enquiry-ivory);
-    font-family: Georgia, serif;
+    font-family: 'Instrument Serif', serif;
     font-weight: 400;
     font-style: italic;
     letter-spacing: -.055em;

@@ -502,6 +502,13 @@ html.intro-active .hx * {
     will-change: transform, opacity;
 }
 
+/* while the globe hands over, the coloured map spreads out from India's centre */
+.page-home .hx--anim .nbmc-atlas-svg {
+    --bx-reveal: calc(var(--hx-c, 1) * 115%);
+    -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 calc(var(--bx-reveal) - 10%), transparent var(--bx-reveal));
+    mask-image: radial-gradient(circle at 50% 48%, #000 calc(var(--bx-reveal) - 10%), transparent var(--bx-reveal));
+}
+
 .page-home .hx--anim:not(.is-live) .hx-mapcol {
     pointer-events: none;
 }

@@ -92,7 +92,7 @@ body.page-india-intel [tabindex]:focus-visible {
 
 .ii-hero-title {
   margin: 0 0 clamp(24px, 3.2vw, 44px);
-  font-family: 'Host Grotesk', Georgia, serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-weight: 400;
   font-size: clamp(3rem, 8vw, 7rem);
   line-height: 0.9;
@@ -363,7 +363,7 @@ body.page-india-intel [tabindex]:focus-visible {
   opacity: 0.8;
 }
 .ii-panel-state-name {
-  font-family: 'Host Grotesk', Georgia, serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-weight: 400;
   font-size: clamp(1.9rem, 3.4vw, 2.85rem);
   line-height: 0.98;

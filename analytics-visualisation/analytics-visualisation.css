@@ -84,7 +84,7 @@
 
 .page-capability-analytics .analytics-preview-head h2 {
   margin: 16px 0 20px;
-  font-family: 'Host Grotesk', serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-weight: 400;
   font-size: clamp(2.2rem, 4.5vw, 4.2rem);
   line-height: 0.98;

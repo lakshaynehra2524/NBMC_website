@@ -1119,11 +1119,11 @@ body.globe-cur-grabbing * {
   letter-spacing: .16em; text-transform: uppercase; color: #7f7a6d;
 }
 .page-home .nbmc-state-focus-title {
-  margin: 0; font-family: 'Host Grotesk', serif; font-size: clamp(2rem, 4vw, 3.6rem);
+  margin: 0; font-family: 'Host Grotesk', sans-serif; font-size: clamp(2rem, 4vw, 3.6rem);
   font-weight: 400; line-height: .95; letter-spacing: -.04em; color: #1a1a1a;
 }
 .page-home .nbmc-state-focus-sub {
-  margin: 8px 0 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: #5f5b52;
+  margin: 8px 0 0; font-family: 'Host Grotesk', sans-serif; font-size: 13px; color: #5f5b52;
 }
 
 /* 3-column layout: left description, center map, right details */
@@ -1140,7 +1140,7 @@ body.globe-cur-grabbing * {
   background: #fffdf8; border: 1px solid rgba(9,9,9,.08); border-radius: 16px;
 }
 .page-home .nbmc-state-about-text {
-  margin: 0; font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.75; color: #3f3d38;
+  margin: 0; font-family: 'Host Grotesk', sans-serif; font-size: 14px; line-height: 1.75; color: #3f3d38;
 }
 .page-home .nbmc-state-about-meta { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
 .page-home .nbmc-about-meta-row {
@@ -1153,7 +1153,7 @@ body.globe-cur-grabbing * {
   margin-top: 20px; padding: 14px; border-radius: 12px; background: #f3edd8; border: 1px solid rgba(9,9,9,.06);
 }
 .page-home .nbmc-drill-hint-title { margin:0 0 6px; font-family:'Host Grotesk',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#6f6a5f; }
-.page-home .nbmc-drill-hint-text { margin:0; font-family:'DM Sans',sans-serif; font-size:12px; line-height:1.65; color:#4d4a43; }
+.page-home .nbmc-drill-hint-text { margin:0; font-family:'Host Grotesk',sans-serif; font-size:12px; line-height:1.65; color:#4d4a43; }
 
 /* Center: big map */
 .page-home .nbmc-state-mapwrap {
@@ -1162,7 +1162,7 @@ body.globe-cur-grabbing * {
   border: 1px solid rgba(9,9,9,.08); border-radius: 18px; padding: 14px; position: relative;
 }
 .page-home .nbmc-state-maphead { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:8px; }
-.page-home .nbmc-map-context { margin:0; font-family:'DM Sans',sans-serif; font-size:13px; color:#4e4b44; }
+.page-home .nbmc-map-context { margin:0; font-family:'Host Grotesk',sans-serif; font-size:13px; color:#4e4b44; }
 .page-home .nbmc-district-mapbox {
   position: relative;
   width: 100%;
@@ -1194,7 +1194,7 @@ body.globe-cur-grabbing * {
   pointer-events: none; text-anchor: middle; paint-order: stroke; stroke: #fbf8ee; stroke-width: 3px; stroke-linejoin: round;
 }
 .page-home .nbmc-district-label.is-small { font-size: 7.5px; }
-.page-home .nbmc-district-note { margin: 10px 4px 2px; font-family:'DM Sans',sans-serif; font-size:10px; line-height:1.6; color:#6f6a5f; }
+.page-home .nbmc-district-note { margin: 10px 4px 2px; font-family:'Host Grotesk',sans-serif; font-size:10px; line-height:1.6; color:#6f6a5f; }
 .page-home .nbmc-district-tip { font-size:12px; }
 
 /* Right: dynamic details */
@@ -1219,20 +1219,20 @@ body.globe-cur-grabbing * {
   display:block; font-family:'Host Grotesk',sans-serif; font-size: clamp(1.4rem, 2vw, 2rem);
   font-weight:700; line-height:1; letter-spacing:-.03em; color:#1a1a1a; margin-bottom:5px;
 }
-.page-home .nbmc-stat-main span { display:block; font-family:'DM Sans',sans-serif; font-size:11px; line-height:1.35; color:#5f5b52; }
+.page-home .nbmc-stat-main span { display:block; font-family:'Host Grotesk',sans-serif; font-size:11px; line-height:1.35; color:#5f5b52; }
 .page-home .nbmc-state-stat.is-na .nbmc-stat-main b { color:#9a958a; font-size:1.2rem; font-weight:500; }
 .page-home .nbmc-state-stats-note {
   margin-top: 10px; padding: 10px 12px; border-radius: 10px; background:#f7f3e4;
-  font-family:'DM Sans',sans-serif; font-size:10px; line-height:1.65; color:#6a665c;
+  font-family:'Host Grotesk',sans-serif; font-size:10px; line-height:1.65; color:#6a665c;
 }
 .page-home .nbmc-state-stats-note:empty { display:none; }
 
 .page-home .nbmc-district-listwrap { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(9,9,9,.1); }
 .page-home .nbmc-district-listhead { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:10px; }
-.page-home .nbmc-district-count { font-family:'DM Sans',sans-serif; font-size:11px; color:#6f6a5f; }
+.page-home .nbmc-district-count { font-family:'Host Grotesk',sans-serif; font-size:11px; color:#6f6a5f; }
 .page-home .nbmc-district-search {
   width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(9,9,9,.14);
-  background:#fff; font-family:'DM Sans',sans-serif; font-size:12px; color:#1a1a1a;
+  background:#fff; font-family:'Host Grotesk',sans-serif; font-size:12px; color:#1a1a1a;
 }
 .page-home .nbmc-district-search:focus { outline:2px solid rgba(31,29,24,.18); outline-offset:1px; }
 .page-home .nbmc-district-list {
@@ -1242,25 +1242,25 @@ body.globe-cur-grabbing * {
 .page-home .nbmc-district-list li { margin:0; min-width:0; }
 .page-home .nbmc-district-btn {
   width:100%; text-align:left; appearance:none; border:0; background:transparent; padding:7px 0;
-  border-bottom:1px dashed rgba(9,9,9,.08); font-family:'DM Sans',sans-serif; font-size:11px; line-height:1.4; color:#3f3d38;
+  border-bottom:1px dashed rgba(9,9,9,.08); font-family:'Host Grotesk',sans-serif; font-size:11px; line-height:1.4; color:#3f3d38;
   cursor:pointer;
 }
 .page-home .nbmc-district-btn:hover,.page-home .nbmc-district-btn:focus-visible { color:#111; text-decoration:underline; outline:none; }
 .page-home .nbmc-district-btn.is-active { color:#111; font-weight:600; }
-.page-home .nbmc-district-empty { font-family:'DM Sans',sans-serif; font-size:12px; color:#6f6a5f; padding:10px 0; }
+.page-home .nbmc-district-empty { font-family:'Host Grotesk',sans-serif; font-size:12px; color:#6f6a5f; padding:10px 0; }
 
 /* Selection / drill-down panel */
 .page-home .nbmc-selection-panel { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(9,9,9,.1); }
-.page-home .nbmc-selection-empty { margin:8px 0 0; font-family:'DM Sans',sans-serif; font-size:12px; line-height:1.65; color:#666258; }
+.page-home .nbmc-selection-empty { margin:8px 0 0; font-family:'Host Grotesk',sans-serif; font-size:12px; line-height:1.65; color:#666258; }
 .page-home .nbmc-selection-card {
   margin-top:10px; padding:14px; border-radius:12px; background:#f8f5e8; border:1px solid rgba(9,9,9,.07);
 }
 .page-home .nbmc-selection-title { margin:0; font-family:'Host Grotesk',sans-serif; font-size:20px; font-weight:600; color:#1a1a1a; }
-.page-home .nbmc-selection-sub { margin:6px 0 0; font-family:'DM Sans',sans-serif; font-size:12px; line-height:1.65; color:#5f5b52; }
+.page-home .nbmc-selection-sub { margin:6px 0 0; font-family:'Host Grotesk',sans-serif; font-size:12px; line-height:1.65; color:#5f5b52; }
 .page-home .nbmc-ac-list { list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; max-height:220px; overflow:auto; }
 .page-home .nbmc-ac-item { padding:10px 10px; border-radius:10px; background:#fffdf8; border:1px solid rgba(9,9,9,.06); }
-.page-home .nbmc-ac-name { display:block; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; color:#222; }
-.page-home .nbmc-ac-meta { display:block; margin-top:3px; font-family:'DM Sans',sans-serif; font-size:11px; color:#6a665c; line-height:1.5; }
+.page-home .nbmc-ac-name { display:block; font-family:'Host Grotesk',sans-serif; font-size:12px; font-weight:600; color:#222; }
+.page-home .nbmc-ac-meta { display:block; margin-top:3px; font-family:'Host Grotesk',sans-serif; font-size:11px; color:#6a665c; line-height:1.5; }
 .page-home .nbmc-data-badge {
   display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:6px 10px; border-radius:999px;
   background:#efe8cc; color:#5a543f; font-family:'Host Grotesk',monospace; font-size:9px; letter-spacing:.06em; text-transform:uppercase;

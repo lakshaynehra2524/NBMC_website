@@ -213,7 +213,7 @@ body.page-home {
 }
 .page-home .nbmc-atlas-title {
   margin: 16px 0 16px;
-  font-family: 'Host Grotesk', serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-weight: 400;
   font-size: clamp(2.2rem, 4.5vw, 4.2rem);
   line-height: 0.98;
@@ -358,7 +358,7 @@ body.page-home {
   min-height: 320px;
 }
 .page-home .nbmc-atlas-panel-title {
-  font-family: 'Host Grotesk', serif;
+  font-family: 'Host Grotesk', sans-serif;
   font-weight: 400;
   font-size: clamp(1.6rem, 2.5vw, 2.2rem);
   margin: 0 0 6px;
@@ -487,7 +487,7 @@ body.page-home {
 .page-home .analytics-preview { background: var(--cream, #F6EFD2); }
 .page-home .analytics-preview-inner { max-width: 1400px; margin: 0 auto; }
 .page-home .analytics-preview-head { max-width: 720px; margin-bottom: clamp(32px, 4vw, 56px); }
-.page-home .analytics-preview-head h2 { margin: 16px 0 20px; font-family: 'Host Grotesk', serif; font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 4.2rem); line-height: 0.98; letter-spacing: -0.03em; }
+.page-home .analytics-preview-head h2 { margin: 16px 0 20px; font-family: 'Host Grotesk', sans-serif; font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 4.2rem); line-height: 0.98; letter-spacing: -0.03em; }
 .page-home .analytics-preview-intro { font-family: 'Host Grotesk', sans-serif; font-size: 1.05rem; line-height: 1.65; color: var(--muted); margin: 0; }
 .page-home .analytics-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.5vw, 28px); margin-bottom: clamp(40px, 5vw, 64px); }
 .page-home .analytics-stat-card { position: relative; padding: clamp(20px, 2.5vw, 32px); background: rgba(255,253,247,0.7); border: 1px solid rgba(9,9,9,0.1); border-radius: 16px; overflow: hidden; }
@@ -497,7 +497,7 @@ body.page-home {
 .page-home .analytics-preview-chart { padding: clamp(24px, 3vw, 40px); background: var(--white); border: 1px solid rgba(9,9,9,0.1); border-radius: 20px; margin-bottom: clamp(28px, 4vw, 48px); }
 .page-home .analytics-chart-title { font-family: 'Host Grotesk', sans-serif; font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px; color: var(--black); }
 .page-home .analytics-bars { display: flex; flex-direction: column; gap: 14px; }
-.page-home .analytics-bar-row { display: grid; grid-template-columns: 72px 1fr 48px; align-items: center; gap: 16px; font-family: "DM Sans", sans-serif; font-size: 13px; }
+.page-home .analytics-bar-row { display: grid; grid-template-columns: 72px 1fr 48px; align-items: center; gap: 16px; font-family: "Host Grotesk", sans-serif; font-size: 13px; }
 .page-home .analytics-bar-name { font-weight: 600; color: var(--black); }
 .page-home .analytics-bar-track { height: 10px; background: rgba(9,9,9,0.08); border-radius: 999px; overflow: hidden; }
 .page-home .analytics-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, #E43636, #b52d2d); border-radius: 999px; }

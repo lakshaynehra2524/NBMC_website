@@ -271,6 +271,8 @@
     const rowsEl = document.getElementById("nbmcAtlasRows");
     const searchEl = document.getElementById("nbmcAtlasSearch");
     const yearBtns = Array.from(document.querySelectorAll(".nbmc-atlas-year-btn"));
+    const viewBtns = Array.from(document.querySelectorAll(".nbmc-atlas-view-btn"));
+    const pcCaption = document.getElementById("nbmcPcCaption");
 
     let D;
     try {
@@ -286,6 +288,11 @@
     let year = (D.years && D.years.length) ? D.years[D.years.length - 1] : "2024";
     let sel = null;
     let focusParty = null;
+    let view = "state";      // "state" = aggregate Lok Sabha view, "pc" = constituency view
+    let pcData = null;
+    const pcByKey = new Map();
+    let pcSelKey = null;
+    let pcPanel = { type: "india" };
 
     function col(p) {
       return (D.colors && D.colors[p]) || "#8C96A6";
@@ -311,6 +318,10 @@
         });
         render();
       });
+    });
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener("click", () => { setView(btn.getAttribute("data-atlas-view")); });
     });
 
     function renderRows(list) {
@@ -378,8 +389,11 @@
       return `<b>${esc(s0.name)}</b><br><span class="nbmc-tip-dot" style="background:${col(r.winner)}"></span>${esc(r.winner)} won ${r.winnerSeats} of ${r.total} (${year})<br><span style="opacity:.85">Click to list seats</span>`;
     }
     function showTip(e, slug) {
-      if (!tip || !tipFor(slug)) { if (tip) tip.hidden = true; return; }
-      tip.innerHTML = tipFor(slug);
+      placeTip(e, tipFor(slug));
+    }
+    function placeTip(e, html) {
+      if (!tip || !html) { if (tip) tip.hidden = true; return; }
+      tip.innerHTML = html;
       tip.hidden = false;
       const card = document.getElementById("nbmcAtlasMapCard");
       if (!card) return;
@@ -392,7 +406,206 @@
       tip.style.top = y + "px";
     }
 
+    /* ----- constituency view (543 Lok Sabha seats) ----- */
+
+    async function ensurePcData() {
+      if (pcData) return true;
+      try {
+        const res = await fetch("assets/pc-data.json", { cache: "force-cache" });
+        if (!res.ok) throw new Error("pc-data fetch failed");
+        pcData = await res.json();
+        (pcData.pcs || []).forEach((g) => pcByKey.set(g.st + "|" + g.n, g));
+        return true;
+      } catch (e) {
+        console.warn("Constituency map data unavailable", e);
+        return false;
+      }
+    }
+    function pcGeo(p) { return pcByKey.get(p.st + "|" + p.s) || null; }
+    function pcMargin(p, y) { const g = pcGeo(p); return g && g.m ? g.m[y] : null; }
+    function seatByKey(key) { return (D.pcs || []).find((p) => p.st + "|" + p.s === key) || null; }
+    function stateName(slug) { const s0 = st(slug); return (s0 && s0.name) || slug; }
+
+    function fmtK(v) {
+      if (v == null) return "–";
+      if (v >= 100000) return (v / 100000).toFixed(1).replace(/\.0$/, "") + "L";
+      if (v >= 1000) return Math.round(v / 1000) + "k";
+      return String(Math.round(v));
+    }
+    function fmtMargin(m) { return m == null ? "uncontested / no data" : m.toLocaleString("en-IN") + " votes margin"; }
+
+    function clearPcSelection() {
+      pcSelKey = null;
+      svg.querySelectorAll("path.nbmc-atlas-pc.is-selected").forEach((n) => n.classList.remove("is-selected"));
+      svg.classList.remove("has-pc-selection");
+    }
+
+    function renderPcView() {
+      const counts = {};
+      let seats = 0;
+      (D.pcs || []).forEach((p) => {
+        const w = p.y && p.y[year];
+        if (!w) return;
+        seats++;
+        counts[w] = (counts[w] || 0) + 1;
+      });
+      const ranking = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      if (kSeats) kSeats.textContent = String(seats || "—");
+      if (kLead) {
+        kLead.textContent = ranking[0] || "—";
+        kLead.style.color = ranking[0] ? col(ranking[0]) : "";
+      }
+      if (kWon) kWon.textContent = ranking[0] ? String(counts[ranking[0]]) : "—";
+
+      if (natbar) {
+        natbar.innerHTML = ranking.slice(0, 8).map((p) => `<i style="flex:${counts[p]};background:${col(p)}" title="${esc(p)} ${counts[p]}"></i>`).join("");
+      }
+      if (legendEl) {
+        const chips = ranking.slice(0, 10).map((p) =>
+          `<button type="button" class="nbmc-atlas-chip${focusParty === p ? " is-on" : ""}" data-ap="${esc(p)}" aria-pressed="${focusParty === p}"><i style="background:${col(p)}"></i><span class="party-label" style="color:${col(p)}">${esc(p)}</span> <b>${counts[p]}</b></button>`
+        ).join("");
+        const more = ranking.length > 10 ? `<span class="nbmc-atlas-chip" style="cursor:default">+${ranking.length - 10} more</span>` : "";
+        legendEl.innerHTML = chips + more;
+      }
+
+      let h = "";
+      (D.pcs || []).forEach((p) => {
+        const g = pcGeo(p);
+        if (!g) return;
+        const key = p.st + "|" + p.s;
+        const w = p.y && p.y[year];
+        const m = pcMargin(p, year);
+        const fill = w ? col(w) : "#E4E2DB";
+        const dim = focusParty && w !== focusParty ? " is-dim" : "";
+        const selc = pcSelKey === key ? " is-selected" : "";
+        const label = p.s + ", " + stateName(p.st) + (w ? ": " + w + " won" + (m != null ? ", margin " + m : "") : ": no result");
+        h += `<path class="nbmc-atlas-pc${dim}${selc}" data-key="${esc(key)}" d="${g.d}" fill="${fill}" tabindex="-1" role="button" aria-label="${esc(label)}"/>`;
+      });
+      Object.keys(D.geo || {}).forEach((slug) => {
+        h += `<path class="nbmc-pc-state" d="${D.geo[slug]}" aria-hidden="true"/>`;
+      });
+      svg.innerHTML = h;
+      svg.classList.toggle("has-pc-selection", Boolean(pcSelKey));
+
+      if (pcCaption) {
+        const total = (D.pcs || []).filter((p) => pcGeo(p)).length;
+        const matched = (D.pcs || []).filter((p) => pcGeo(p) && p.y && p.y[year]).length;
+        pcCaption.textContent = matched + " of " + total + " constituencies matched · " + year;
+        pcCaption.hidden = view !== "pc";
+      }
+      refreshPcPanel();
+    }
+
+    function refreshPcPanel() {
+      if (pcPanel.type === "pc") showPcDetail(pcPanel.key);
+      else if (pcPanel.type === "state") showStatePc(pcPanel.slug);
+      else showIndiaPc();
+    }
+
+    function showIndiaPc() {
+      pcPanel = { type: "india" };
+      if (pTitle) pTitle.textContent = "India · " + year;
+      if (pSub) pSub.textContent = "543 constituencies · click one on the map, or pick a state to list its seats.";
+      if (!rowsEl) return;
+      const list = (D.states || []).slice().sort((a, b) => {
+        const ra = a.years && a.years[year], rb = b.years && b.years[year];
+        return (rb && rb.total ? rb.total : 0) - (ra && ra.total ? ra.total : 0);
+      });
+      rowsEl.innerHTML = list.map((s0) => {
+        const r = s0.years && s0.years[year];
+        if (!r || !r.total) return "";
+        return `<li><button type="button" data-pcstate="${esc(s0.slug)}"><span class="nm">${esc(s0.name)}</span><span class="pt"><i style="background:${col(r.winner)}"></i><span class="party-label" style="color:${col(r.winner)}">${esc(r.winner)}</span> ${r.winnerSeats}<span style="color:var(--muted);font-weight:400;">/${r.total}</span></span></button></li>`;
+      }).join("");
+    }
+
+    function showStatePc(slug) {
+      pcPanel = { type: "state", slug };
+      const list = (D.pcs || []).filter((p) => p.st === slug && p.y && p.y[year]).sort((a, b) => (a.s || "").localeCompare(b.s || ""));
+      if (pTitle) pTitle.textContent = stateName(slug);
+      if (pSub) pSub.textContent = list.length + " constituencies · click one for details";
+      if (!rowsEl) return;
+      rowsEl.innerHTML = list.map((p) => {
+        const w = p.y[year];
+        return `<li><button type="button" data-pckey="${esc(p.st + "|" + p.s)}"><span class="nm">${esc(p.s)}</span><span class="pt"><i style="background:${col(w)}"></i><span class="party-label" style="color:${col(w)}">${esc(w)}</span></span></button></li>`;
+      }).join("") || '<li class="nbmc-atlas-empty">No seat in this year.</li>';
+    }
+
+    function showPcDetail(key) {
+      const p = seatByKey(key);
+      if (!p) return;
+      pcPanel = { type: "pc", key };
+      pcSelKey = key;
+      if (pTitle) pTitle.textContent = p.s;
+      if (pSub) pSub.textContent = stateName(p.st) + " · Lok Sabha constituency";
+      if (rowsEl) {
+        const w = p.y && p.y[year];
+        const cname = (p.c && p.c[year]) || "";
+        const m = pcMargin(p, year);
+        let html = "";
+        if (w) {
+          html += `<li class="nbmc-pc-now"><div><span class="nm" style="color:${col(w)}">${esc(w)} won ${esc(year)}</span><span class="cd">${esc(cname)}${m != null ? " · " + fmtMargin(m) : ""}</span></div><span class="pt"><i style="background:${col(w)}"></i></span></li>`;
+        } else {
+          html += `<li class="nbmc-pc-now"><div><span class="nm">No result</span><span class="cd">${esc(year)}</span></div></li>`;
+        }
+        html += (D.years || []).slice().reverse().filter((y) => String(y) !== String(year)).map((y) => {
+          const ww = p.y && p.y[y];
+          if (!ww) return "";
+          const nn = (p.c && p.c[y]) || "";
+          const mm = pcMargin(p, y);
+          return `<li><div><span class="nm">${esc(y)}</span><span class="cd">${esc(nn)}${mm != null ? " · " + fmtK(mm) + " margin" : ""}</span></div><span class="pt"><i style="background:${col(ww)}"></i><span class="party-label" style="color:${col(ww)}">${esc(ww)}</span></span></li>`;
+        }).join("");
+        html += `<li class="nbmc-pc-backrow"><button type="button" class="nbmc-pc-back" data-pcback="1">← Back to ${esc(stateName(p.st))}</button></li>`;
+        rowsEl.innerHTML = html;
+      }
+      svg.querySelectorAll("path.nbmc-atlas-pc.is-selected").forEach((n) => n.classList.remove("is-selected"));
+      const el = Array.from(svg.querySelectorAll("path.nbmc-atlas-pc")).find((n) => n.getAttribute("data-key") === key);
+      if (el) el.classList.add("is-selected");
+      svg.classList.add("has-pc-selection");
+    }
+
+    function pcTipHtml(key) {
+      const p = seatByKey(key);
+      if (!p) return "";
+      const w = p.y && p.y[year];
+      const cname = (p.c && p.c[year]) || "";
+      const m = pcMargin(p, year);
+      return `<b>${esc(p.s)}</b><br><span style="opacity:.85">${esc(stateName(p.st))}</span><br>` +
+        (w ? `<span class="nbmc-tip-dot" style="background:${col(w)}"></span>${esc(w)}${cname ? " · " + esc(cname) : ""}` + (m != null ? `<br><span style="opacity:.85">Margin ${esc(fmtMargin(m))}</span>` : "") : "No result for " + esc(year));
+    }
+
+    async function setView(v) {
+      if (v !== "state" && v !== "pc") v = "state";
+      if (v === view) return;
+      if (v === "pc") {
+        const ok = await ensurePcData();
+        if (!ok) {
+          if (pTitle) pTitle.textContent = "Constituency map unavailable";
+          if (pSub) pSub.textContent = "Could not load assets/pc-data.json.";
+          return;
+        }
+      }
+      view = v;
+      viewBtns.forEach((b) => {
+        const on = b.getAttribute("data-atlas-view") === view;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      if (pcCaption) pcCaption.hidden = view !== "pc";
+      clearPcSelection();
+      pcPanel = { type: "india" };
+      focusParty = null;
+      sel = null;
+      if (searchEl) searchEl.value = "";
+      svg.setAttribute("aria-label", view === "pc"
+        ? "Map of India coloured by Lok Sabha constituency result for the selected year"
+        : "Map of India coloured by leading party per state for selected year");
+      render();
+    }
+
+    /* ----- end constituency view helpers ----- */
+
     function render() {
+      if (view === "pc") { renderPcView(); return; }
       const nat = {};
       let total = 0;
       Object.keys(D.geo || {}).forEach((slug) => {
@@ -461,6 +674,23 @@
       }
     });
 
+    /* constituency view interactions (same svg, different layer) */
+    svg.addEventListener("mousemove", (e) => {
+      const path = e.target.closest("path.nbmc-atlas-pc");
+      if (!path) return;
+      placeTip(e, pcTipHtml(path.getAttribute("data-key")));
+    });
+    svg.addEventListener("click", (e) => {
+      const path = e.target.closest("path.nbmc-atlas-pc");
+      if (path) showPcDetail(path.getAttribute("data-key"));
+    });
+    svg.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.closest("path.nbmc-atlas-pc")) {
+        e.preventDefault();
+        showPcDetail(e.target.getAttribute("data-key"));
+      }
+    });
+
     if (legendEl) {
       legendEl.addEventListener("click", (e) => {
         const c = e.target.closest(".nbmc-atlas-chip");
@@ -475,19 +705,38 @@
         const b = e.target.closest("button[data-slug]");
         if (b) showState(b.getAttribute("data-slug"), false);
       });
+      rowsEl.addEventListener("click", (e) => {
+        const back = e.target.closest("[data-pcback]");
+        if (back) {
+          const p = pcPanel.type === "pc" ? seatByKey(pcPanel.key) : null;
+          clearPcSelection();
+          if (p) showStatePc(p.st); else showIndiaPc();
+          return;
+        }
+        const stBtn = e.target.closest("button[data-pcstate]");
+        if (stBtn) { showStatePc(stBtn.getAttribute("data-pcstate")); return; }
+        const pcBtn = e.target.closest("button[data-pckey]");
+        if (pcBtn) showPcDetail(pcBtn.getAttribute("data-pckey"));
+      });
     }
     if (searchEl) {
       searchEl.addEventListener("input", () => {
         const v = searchEl.value.trim().toLowerCase();
-        if (!v) { sel ? showState(sel, false) : showIndia(); return; }
+        if (!v) {
+          if (view === "pc") refreshPcPanel();
+          else sel ? showState(sel, false) : showIndia();
+          return;
+        }
         const list = (D.pcs || []).filter((p) => ((p.s || "") + " " + (p.st || "")).toLowerCase().includes(v));
         if (pTitle) pTitle.textContent = "Search";
         if (pSub) pSub.textContent = list.length + (list.length === 1 ? " seat" : " seats") + ' matching “' + searchEl.value.trim() + '”';
         if (!rowsEl) return;
         rowsEl.innerHTML = list.slice(0, 60).map((p) => {
           const w = p.y && p.y[year];
-          const stateName = (D.states || []).find((s0) => s0.slug === p.st)?.name || p.st || "";
-          return `<li><div><span class="nm">${esc(p.s)}</span><span class="cd">${esc(stateName)}${w ? " · " + esc(w) : " · no " + year + " result"}</span></div>${w ? `<span class="pt"><i style="background:${col(w)}"></i><span class="party-label" style="color:${col(w)}">${esc(w)}</span></span>` : ""}</li>`;
+          const sName = stateName(p.st);
+          const body = `<div><span class="nm">${esc(p.s)}</span><span class="cd">${esc(sName)}${w ? " · " + esc(w) : " · no " + year + " result"}</span></div>` + (w ? `<span class="pt"><i style="background:${col(w)}"></i><span class="party-label" style="color:${col(w)}">${esc(w)}</span></span>` : "");
+          if (view === "pc") return `<li><button type="button" class="nbmc-pc-row" data-pckey="${esc(p.st + "|" + p.s)}">${body}</button></li>`;
+          return `<li>${body}</li>`;
         }).join("") || '<li class="nbmc-atlas-empty">No match.</li>';
       });
     }

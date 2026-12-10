@@ -477,11 +477,14 @@
               <button type="button" class="nbmc-atlas-year-btn" data-atlas-year="2014" aria-pressed="false">2014</button>
               <button type="button" class="nbmc-atlas-year-btn" data-atlas-year="2009" aria-pressed="false">2009</button>
             </div>
+            <div class="nbmc-atlas-viewswitch" role="group" aria-label="Map view">
+              <button type="button" class="nbmc-atlas-view-btn is-active" data-atlas-view="state" aria-pressed="true">Lok Sabha</button>
+              <button type="button" class="nbmc-atlas-view-btn" data-atlas-view="pc" aria-pressed="false">Constituency</button>
+            </div>
             <div class="nbmc-atlas-kpis" aria-live="polite">
               <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-seats">—</b><span>Seats (mapped)</span></div>
               <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-lead">—</b><span>Leading party</span></div>
               <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-won">—</b><span>Seats</span></div>
-              <div class="nbmc-atlas-kpi"><b>272</b><span>Majority mark</span></div>
             </div>
           </div>
 
@@ -524,6 +527,7 @@
               <div class="nbmc-atlas-mapcard" id="nbmcAtlasMapCard">
                 <svg class="nbmc-atlas-svg" id="nbmcAtlasSvg" viewBox="0 0 1000 1115" role="img" aria-label="Map of India coloured by leading party per state for selected year"></svg>
                 <div class="nbmc-atlas-tip" id="nbmcAtlasTip" hidden></div>
+                <p class="nbmc-pc-caption" id="nbmcPcCaption" hidden></p>
 
                 <!-- State focus view (shown after selecting a state) -->
                 <div class="nbmc-state-focus" id="nbmcStateFocus" aria-hidden="true">

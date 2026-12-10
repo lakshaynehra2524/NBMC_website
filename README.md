@@ -155,6 +155,14 @@ Some pages also load additional stylesheets or scripts. Check the
 `<link>` and `<script>` elements in each HTML file before moving or
 renaming assets.
 
+The India-insights atlas (`assets/nbmc-atlas-data.json`) powers two map
+views in the homepage India section: a state-level Lok Sabha aggregate
+and a constituency-level map. The constituency geometry and victory
+margins live in `assets/pc-data.json`, built by
+`tools/build-pc-map.mjs` from DataMeet parliamentary-constituency
+boundaries (CC0) and ECI-derived candidate results. Re-run that builder
+only when the source boundary or results files change.
+
 ------------------------------------------------------------------------
 
 ## Run locally

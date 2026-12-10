@@ -400,6 +400,89 @@ body.page-home {
 .page-home .nbmc-atlas-rows button:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; border-radius: 4px; }
 .page-home .nbmc-atlas-empty { font-size: 13px; color: var(--muted); padding: 16px 0; }
 
+/* Constituency (Lok Sabha seat) view */
+.page-home .nbmc-atlas-viewswitch {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(9, 9, 9, .06);
+}
+.page-home .nbmc-atlas-view-btn {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.page-home .nbmc-atlas-view-btn:hover { color: var(--black); }
+.page-home .nbmc-atlas-view-btn.is-active,
+.page-home .nbmc-atlas-view-btn[aria-pressed="true"] {
+  background: var(--black);
+  color: var(--cream, #F6EFD2);
+}
+.page-home .nbmc-atlas-svg path.nbmc-atlas-pc {
+  stroke: #fff;
+  stroke-width: .55;
+  cursor: pointer;
+  outline: none;
+  transition: opacity .15s ease, filter .15s ease;
+}
+.page-home .nbmc-atlas-svg path.nbmc-atlas-pc:hover,
+.page-home .nbmc-atlas-svg path.nbmc-atlas-pc:focus-visible {
+  filter: brightness(1.07);
+  stroke: var(--black);
+  stroke-width: 1.1;
+}
+.page-home .nbmc-atlas-svg path.nbmc-atlas-pc.is-dim { opacity: 0.2; }
+.page-home .nbmc-atlas-svg.has-pc-selection path.nbmc-atlas-pc:not(.is-selected) { opacity: 0.5; }
+.page-home .nbmc-atlas-svg path.nbmc-atlas-pc.is-selected {
+  stroke: var(--black);
+  stroke-width: 1.4;
+  opacity: 1;
+}
+.page-home .nbmc-atlas-svg path.nbmc-pc-state {
+  fill: none;
+  stroke: rgba(9, 9, 9, .35);
+  stroke-width: .9;
+  pointer-events: none;
+}
+.page-home .nbmc-pc-caption {
+  margin: 8px 0 0;
+  text-align: center;
+  font-family: 'Host Grotesk', monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.page-home .nbmc-atlas-rows button[data-pckey],
+.page-home .nbmc-atlas-rows button[data-pcstate],
+.page-home .nbmc-atlas-rows button.nbmc-pc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.page-home .nbmc-atlas-rows .nbmc-pc-backrow { border-bottom: 0; padding-top: 12px; }
+.page-home .nbmc-atlas-rows .nbmc-pc-back {
+  all: unset;
+  cursor: pointer;
+  font-family: 'Host Grotesk', sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+}
+.page-home .nbmc-atlas-rows .nbmc-pc-back:hover { color: var(--black); }
+.page-home .nbmc-atlas-rows .nbmc-pc-now .nm { font-size: 14px; }
+
 /* Analytics preview */
 .page-home .analytics-preview { background: var(--cream, #F6EFD2); }
 .page-home .analytics-preview-inner { max-width: 1400px; margin: 0 auto; }

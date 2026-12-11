@@ -2235,3 +2235,46 @@ document.addEventListener("input", function (event) {
         }
     });
 })();
+/* =========================================================
+   PAGE TRANSITION (logo curtain between pages)
+   Leaving: intercept internal links, play the curtain, then
+   navigate. Arriving: the head script already set .pt-enter
+   before first paint; here we just clean it up.
+========================================================= */
+(() => {
+    "use strict";
+    const root = document.documentElement;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    /* arrival: drop the enter state once the sheet has passed */
+    if (root.classList.contains("pt-enter")) {
+        setTimeout(() => root.classList.remove("pt-enter"), 420);
+    }
+    /* back/forward cache restores a frozen page: never leave a curtain stuck */
+    window.addEventListener("pageshow", (e) => {
+        if (e.persisted) root.classList.remove("pt-enter", "pt-exit");
+    });
+
+    let leaving = false;
+    document.addEventListener("click", (e) => {
+        if (leaving || reduce.matches) return;
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest("a[href]");
+        if (!a) return;
+        const target = a.getAttribute("target");
+        if ((target && target !== "_self") || a.hasAttribute("download")) return;
+        const href = (a.getAttribute("href") || "").trim();
+        if (!href || href.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(href)) return;
+        let url;
+        try { url = new URL(a.href, location.href); } catch (err) { return; }
+        if (url.origin !== location.origin) return;
+        /* in-page anchor on the same document: let the browser handle it */
+        if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+
+        e.preventDefault();
+        leaving = true;
+        try { sessionStorage.setItem("nbmc-pt", "1"); } catch (err) {}
+        root.classList.add("pt-exit");
+        setTimeout(() => { window.location.href = a.href; }, 260);
+    }, true);
+})();

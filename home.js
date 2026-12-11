@@ -888,6 +888,8 @@
       const root = document.documentElement;
       const gap = window.innerWidth - root.clientWidth;
       root.classList.add("nbmc-scroll-locked");
+      /* scroll anchoring would shift the page when the lock is released */
+      root.style.overflowAnchor = "none";
       document.body.style.position = "fixed";
       document.body.style.top = `-${savedScrollY}px`;
       document.body.style.left = "0";
@@ -919,6 +921,7 @@
           try { window.scrollTo({ top: savedScrollY, left: 0, behavior: "instant" }); }
           catch (err) { window.scrollTo(0, savedScrollY); }
         }
+        requestAnimationFrame(() => { root.style.overflowAnchor = ""; });
       });
     }
 

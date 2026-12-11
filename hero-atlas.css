@@ -1098,8 +1098,19 @@ body.globe-cur-grabbing * {
   padding: clamp(14px, 2.4vw, 34px);
   color: #1a1a1a;
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 .page-home .nbmc-state-focus.is-open { display: flex; }
+
+/* Page frozen behind the stage (set by home.js) */
+html.nbmc-scroll-locked { overflow: hidden; }
+
+.page-home .nbmc-state-focus .nbmc-state-detail,
+.page-home .nbmc-state-focus .nbmc-district-list,
+.page-home .nbmc-state-focus .nbmc-selection-panel,
+.page-home .nbmc-state-focus .nbmc-ac-list {
+  overscroll-behavior: contain;
+}
 
 .page-home .nbmc-state-focus-bar {
   display: flex; align-items: center; gap: clamp(12px, 2vw, 22px);

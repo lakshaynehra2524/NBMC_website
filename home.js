@@ -871,6 +871,57 @@
     let activeDistrict = null;
     let lastTrigger = null;
 
+    /* While the state stage is open the page behind it is frozen:
+       the background must not move until the user goes back to the
+       India map. The body is pinned at its current offset so nothing
+       shifts (no jump, no scrollbar-width jump either). */
+    let savedScrollY = 0;
+    let scrollLocked = false;
+
+    function lockScroll() {
+      if (scrollLocked) return;
+      scrollLocked = true;
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      /* cancel any in-flight smooth scroll so it cannot resume later */
+      try { window.scrollTo({ top: savedScrollY, left: 0, behavior: "instant" }); }
+      catch (e) { window.scrollTo(0, savedScrollY); }
+      const root = document.documentElement;
+      const gap = window.innerWidth - root.clientWidth;
+      root.classList.add("nbmc-scroll-locked");
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+      if (gap > 0) document.body.style.paddingRight = gap + "px";
+    }
+
+    function unlockScroll() {
+      if (!scrollLocked) return;
+      scrollLocked = false;
+      const root = document.documentElement;
+      root.classList.remove("nbmc-scroll-locked");
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
+      document.body.style.paddingRight = "";
+      /* restore the exact position without the site's smooth scrolling */
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      try { window.scrollTo({ top: savedScrollY, left: 0, behavior: "instant" }); }
+      catch (e) { window.scrollTo(0, savedScrollY); }
+      requestAnimationFrame(() => {
+        root.style.scrollBehavior = prev;
+        /* a late focus/scroll adjustment must not leave the page offset */
+        if (Math.abs(window.scrollY - savedScrollY) > 1) {
+          try { window.scrollTo({ top: savedScrollY, left: 0, behavior: "instant" }); }
+          catch (err) { window.scrollTo(0, savedScrollY); }
+        }
+      });
+    }
+
     async function loadJson(url) {
       const res = await fetch(url, { cache: "force-cache" });
       if (!res.ok) throw new Error("Failed " + url);
@@ -1253,6 +1304,7 @@
       if (detailCol) detailCol.scrollTop = 0;
       focus.classList.add("is-open");
       focus.setAttribute("aria-hidden","false");
+      lockScroll();
       backdrop.hidden = false;
       requestAnimationFrame(()=>backdrop.classList.add("is-on"));
       mapCard.classList.add("state-focus-open");
@@ -1264,10 +1316,12 @@
       focus.setAttribute("aria-hidden","true");
       backdrop.classList.remove("is-on");
       mapCard.classList.remove("state-focus-open");
-      setTimeout(()=>{ if(!focus.classList.contains("is-open")) backdrop.hidden = true; }, 380);
       activeSlug = null;
       if (dTip) dTip.hidden = true;
+      /* refocus while the page is still pinned, then restore the scroll */
       if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus({preventScroll:true});
+      unlockScroll();
+      setTimeout(()=>{ if(!focus.classList.contains("is-open")) backdrop.hidden = true; }, 380);
     }
 
     dSvg.addEventListener("mousemove", (e) => {

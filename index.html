@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(sessionStorage.getItem("nbmc-pt")==="1"){document.documentElement.classList.add("pt-enter");sessionStorage.removeItem("nbmc-pt");}}catch(e){}</script>
 
   <meta name="theme-color" content="#F6EFD2">
   <meta name="description" content="NBMC — Research, data, intelligence and technology for informed action.">
@@ -479,8 +480,8 @@
               <button type="button" class="nbmc-atlas-year-btn" data-atlas-year="2009" aria-pressed="false">2009</button>
             </div>
             <div class="nbmc-atlas-viewswitch" role="group" aria-label="Map view">
-              <button type="button" class="nbmc-atlas-view-btn is-active" data-atlas-view="state" aria-pressed="true">Lok Sabha</button>
-              <button type="button" class="nbmc-atlas-view-btn" data-atlas-view="pc" aria-pressed="false">Constituency</button>
+              <button type="button" class="nbmc-atlas-view-btn is-active" data-atlas-view="state" aria-pressed="true">India</button>
+              <button type="button" class="nbmc-atlas-view-btn" data-atlas-view="pc" aria-pressed="false">Lok Sabha Constituency</button>
             </div>
             <div class="nbmc-atlas-kpis" aria-live="polite">
               <div class="nbmc-atlas-kpi"><b id="nbmc-atlas-k-seats">—</b><span>Seats (mapped)</span></div>
@@ -531,7 +532,7 @@
                 <p class="nbmc-pc-caption" id="nbmcPcCaption" hidden></p>
 
                 <!-- State focus view (shown after selecting a state) -->
-                <div class="nbmc-state-focus" id="nbmcStateFocus" aria-hidden="true">
+                <div class="nbmc-state-focus" id="nbmcStateFocus" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="nbmcStateFocusTitle">
                   <div class="nbmc-state-focus-bar">
                     <button type="button" class="nbmc-state-back" id="nbmcStateBack" aria-label="Back to India map">
                       <span aria-hidden="true">&#8592;</span> India map
@@ -544,16 +545,6 @@
                     <button type="button" class="nbmc-state-close" id="nbmcStateClose" aria-label="Close state view">&#10005;</button>
                   </div>
                   <div class="nbmc-state-focus-body">
-                    <aside class="nbmc-state-about" aria-label="State description">
-                      <p class="nbmc-panel-label">About this state</p>
-                      <p class="nbmc-state-about-text" id="nbmcStateAboutText">Select a state to view its overview.</p>
-                      <div class="nbmc-state-about-meta" id="nbmcStateAboutMeta"></div>
-                      <div class="nbmc-drill-hint">
-                        <p class="nbmc-drill-hint-title">Drill down</p>
-                        <p class="nbmc-drill-hint-text">State &rarr; District &rarr; Assembly constituencies &amp; booths. Click a district on the map to inspect it.</p>
-                      </div>
-                    </aside>
-
                     <div class="nbmc-state-mapwrap">
                       <div class="nbmc-state-maphead">
                         <div>
@@ -570,8 +561,7 @@
                       <p class="nbmc-district-note" id="nbmcDistrictNote"></p>
                     </div>
 
-                    <div class="nbmc-state-detail" id="nbmcStateDetail">
-                      <p class="nbmc-panel-label">Key figures</p>
+                    <aside class="nbmc-state-detail" id="nbmcStateDetail" aria-label="State and district details">
                       <div class="nbmc-state-stats" id="nbmcStateStats">
                         <div class="nbmc-state-stat"><span class="nbmc-stat-icon" aria-hidden="true">D</span><div class="nbmc-stat-main"><b id="nbmcStatDistricts">—</b><span>Districts</span></div></div>
                         <div class="nbmc-state-stat"><span class="nbmc-stat-icon" aria-hidden="true">W</span><div class="nbmc-stat-main"><b id="nbmcStatWards">—</b><span>Wards</span></div></div>
@@ -600,7 +590,7 @@
                           <p class="nbmc-selection-empty">Click a district to see assembly constituencies and booth details (when data is available).</p>
                         </div>
                       </div>
-                    </div>
+                    </aside>
                   </div>
                 </div>
               </div>
@@ -711,7 +701,7 @@
 
         </svg>
 
-        <a class="capability-row reveal" href="research-intelligence/research-intelligence.html">
+        <div class="capability-row reveal">
 
           <span class="capability-num">01</span>
 
@@ -724,10 +714,10 @@
 
           <span class="capability-arrow">↗</span>
 
-        </a>
+        </div>
 
 
-        <a class="capability-row reveal" href="data-operations/data-operations.html">
+        <div class="capability-row reveal">
 
           <span class="capability-num">02</span>
 
@@ -740,10 +730,10 @@
 
           <span class="capability-arrow">↗</span>
 
-        </a>
+        </div>
 
 
-        <a class="capability-row reveal" href="analytics-visualisation/analytics-visualisation.html">
+        <div class="capability-row reveal">
 
           <span class="capability-num">03</span>
 
@@ -756,7 +746,7 @@
 
           <span class="capability-arrow">↗</span>
 
-        </a>
+        </div>
 
       </div>
 

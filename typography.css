@@ -277,6 +277,18 @@ html body #values.values-section .value-card-top b {
     font-variant-numeric: tabular-nums;
 }
 
+/* State-focus rail: the figure scales with its tile so long numbers
+   (44,672 · 11,307) always fit inside the card instead of overflowing */
+html body .nbmc-state-stat { container-type: inline-size; }
+
+html body .nbmc-state-stat .nbmc-stat-main b {
+    font-size: clamp(0.95rem, 12cqw, 1.3rem) !important;
+    letter-spacing: -0.02em !important;
+    white-space: nowrap;
+}
+
+html body .nbmc-state-stat .nbmc-stat-main { min-width: 0; }
+
 /* ---------------------------------------------------------
    LEAD / BODY / SMALL
 --------------------------------------------------------- */

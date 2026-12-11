@@ -842,8 +842,6 @@
     const backBtn = document.getElementById("nbmcStateBack");
     const titleEl = document.getElementById("nbmcStateFocusTitle");
     const subEl = document.getElementById("nbmcStateFocusSub");
-    const aboutEl = document.getElementById("nbmcStateAboutText");
-    const aboutMetaEl = document.getElementById("nbmcStateAboutMeta");
     const dSvg = document.getElementById("nbmcDistrictSvg");
     const acCanvas = document.getElementById("nbmcAcCanvas");
     const acCtx = acCanvas ? acCanvas.getContext("2d") : null;
@@ -901,9 +899,12 @@
       const el = statEls[key];
       if (!el) return;
       const na = value === null || value === undefined || value === "";
-      el.textContent = na ? "N/A" : fmt(value);
+      el.textContent = na ? "" : fmt(value);
       const card = el.closest(".nbmc-state-stat");
-      if (card) card.classList.toggle("is-na", na);
+      if (card) {
+        card.classList.toggle("is-na", na);
+        card.hidden = na;   // no N/A tiles - only figures that actually exist
+      }
     }
     function getStateName(slug) {
       const det = detailsData && detailsData.states && detailsData.states[slug];
@@ -919,24 +920,6 @@
       tip.style.top = Math.min(y, r.height - 60) + "px";
     }
 
-    function renderAbout(slug) {
-      const det = (detailsData && detailsData.states && detailsData.states[slug]) || {};
-      const name = getStateName(slug);
-      const districtCount = (districtsData && districtsData.states && districtsData.states[slug] && districtsData.states[slug].count) || det.districts || null;
-      const lok = (function(){ try { return (window.NBMC_ATLAS && window.NBMC_ATLAS.stateBySlug && window.NBMC_ATLAS.stateBySlug(slug) && window.NBMC_ATLAS.stateBySlug(slug).total) || null; } catch(e){ return null; } })();
-      // fallback: read from atlas data if present in DOM/global not available
-      aboutEl.textContent = det.about || (name + " selected. Use the district map to inspect local administrative divisions. The panel on the right shows key state figures and the selected district details.");
-      const rows = [
-        ["State / UT", name],
-        ["Districts (map)", districtCount != null ? fmt(districtCount) : "N/A"],
-        ["Villages (Census 2011)", det.villages != null ? fmt(det.villages) : "N/A"],
-        ["Assembly seats (MLAs)", det.mlas != null ? fmt(det.mlas) : (det.mlasLabel || "N/A")],
-        ["Data vintage", det.sourceYear || "Mixed / see notes"]
-      ];
-      aboutMetaEl.innerHTML = rows.map(r => '<div class="nbmc-about-meta-row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('');
-      subEl.textContent = "Click a district to explore its assembly constituencies and booth-level details (when available).";
-    }
-
     function renderDetails(slug) {
       const det = (detailsData && detailsData.states && detailsData.states[slug]) || {};
       const districtCount = (districtsData && districtsData.states && districtsData.states[slug] && districtsData.states[slug].count) || det.districts || null;
@@ -949,9 +932,8 @@
 
       const notes = [];
       if (det.mlas === null && det.mlasLabel) notes.push(det.mlasLabel + ".");
-      if (det.wards === null || det.councillors === null) notes.push("Ward/councillor totals are not consistently published as one statewide figure; shown as N/A where unavailable.");
       if (det.sarpanchsLabel) notes.push("Sarpanchs: " + det.sarpanchsLabel + ".");
-      if (det.sourceYear) notes.push("Sources: " + det.sourceYear + ". See assets/state-details.json to correct values.");
+      if (det.sourceYear) notes.push("Data vintage: " + det.sourceYear + ".");
       statsNote.textContent = notes.join(" ");
     }
 
@@ -975,9 +957,9 @@
       dSvg.querySelectorAll(".nbmc-district-shape.is-dimmed").forEach(n=>n.classList.remove("is-dimmed"));
       dSvg.querySelectorAll(".nbmc-district-label").forEach(n=>{ n.style.display = ""; });
       dList.querySelectorAll(".nbmc-district-btn.is-active").forEach(n=>n.classList.remove("is-active"));
-      selectionBody.innerHTML = '<p class="nbmc-selection-empty">Click a district to see assembly constituencies and booth details (when data is available).</p>';
+      selectionBody.innerHTML = '<p class="nbmc-selection-empty">Click a district on the map to see its assembly constituencies.</p>';
       mapLevelLabel.textContent = "District map";
-      mapContext.textContent = "District boundaries";
+      mapContext.textContent = "Click a district to explore";
       mapReset.hidden = true;
       if (fullStateViewBox) dSvg.setAttribute('viewBox', fullStateViewBox);
       if (acCtx && acCanvas) acCtx.clearRect(0, 0, acCanvas.width, acCanvas.height);
@@ -1088,7 +1070,7 @@
       dSvg.querySelectorAll(".nbmc-district-label").forEach(n => { n.style.display = "none"; });
       dList.querySelectorAll(".nbmc-district-btn").forEach(btn => btn.classList.toggle("is-active", btn.dataset.name === district.n));
       mapLevelLabel.textContent = "District selected";
-      mapContext.textContent = district.n + " ? zoomed view";
+      mapContext.textContent = district.n + " · zoomed view";
       mapReset.hidden = false;
 
       // Zoom map to selected district
@@ -1104,18 +1086,21 @@
       renderAcOverlay(district, slug);
 
       const ac = district.acs || district.constituencies || null;
+      const acCount = Array.isArray(ac) ? ac.length : 0;
       let html = '<div class="nbmc-selection-card">' +
         '<p class="nbmc-selection-title">'+district.n+'</p>' +
-        '<p class="nbmc-selection-sub">'+getStateName(slug)+' district. Select another district to switch. '+(Array.isArray(ac)&&ac.length ? 'Assembly constituency borders are shown on the map. Click an AC for booth details.' : 'Assembly constituency boundaries and booth names will appear here when AC/booth data is added.')+'</p>';
-      if (Array.isArray(ac) && ac.length) {
+        '<p class="nbmc-selection-sub">'+getStateName(slug)+' district · '+(acCount ? acCount+(acCount===1?' assembly constituency':' assembly constituencies') : 'no assembly constituency data')+'</p>';
+      if (acCount) {
         html += '<ul class="nbmc-ac-list" id="nbmcAcList">' + ac.map((a, i) => {
           const booths = Array.isArray(a.booths) ? a.booths : [];
-          const boothText = booths.length ? ('Booths: '+booths.slice(0,10).map(b=> (typeof b==='string'?b:(b.name||b.booth||'Booth'))).join(', ')+(booths.length>10?'? ('+booths.length+' total)':'')) : 'Booth names not included in this dataset yet.';
-          return '<li class="nbmc-ac-item" data-ac-index="'+i+'"><button type="button" class="nbmc-ac-btn" data-ac-index="'+i+'"><span class="nbmc-ac-name">'+(a.name||'Constituency')+'</span><span class="nbmc-ac-meta">'+(a.type||'Assembly constituency')+(a.number?(' ? AC '+a.number):'')+(booths.length?(' ? '+booths.length+' booths'):'')+'</span></button><div class="nbmc-ac-booths" id="nbmc-ac-booths-'+i+'" hidden><span class="nbmc-ac-meta">'+boothText+'</span></div></li>';
+          const meta = (a.type||'Assembly constituency')+(a.number?(' · AC '+a.number):'')+(booths.length?(' · '+booths.length+' booths'):'');
+          const name = '<span class="nbmc-ac-name">'+(a.name||'Constituency')+'</span><span class="nbmc-ac-meta">'+meta+'</span>';
+          if (!booths.length) return '<li class="nbmc-ac-item" data-ac-index="'+i+'">'+name+'</li>';
+          const boothText = 'Booths: '+booths.slice(0,10).map(b=> (typeof b==='string'?b:(b.name||b.booth||'Booth'))).join(', ')+(booths.length>10?'… ('+booths.length+' total)':'');
+          return '<li class="nbmc-ac-item" data-ac-index="'+i+'"><button type="button" class="nbmc-ac-btn" data-ac-index="'+i+'">'+name+'</button><div class="nbmc-ac-booths" id="nbmc-ac-booths-'+i+'" hidden><span class="nbmc-ac-meta">'+boothText+'</span></div></li>';
         }).join('') + '</ul>';
       } else {
-        html += '<div class="nbmc-data-badge">Assembly/booth data not loaded</div>' +
-          '<p class="nbmc-selection-sub" style="margin-top:10px;">Next drill-down: add <code>assets/ac-data/'+slug+'.json</code> with district AC boundaries + booth names.</p>';
+        html += '<p class="nbmc-selection-sub">Constituency boundaries are not available for this district yet.</p>';
       }
       html += '</div>';
       selectionBody.innerHTML = html;
@@ -1160,7 +1145,7 @@
       if (!stData || !stData.districts || !stData.districts.length) {
         const msg = (stData && stData.note) ? stData.note : "District boundary data is not available for this state/UT in the bundled dataset.";
         dSvg.setAttribute("viewBox", "0 0 1000 420");
-        dSvg.innerHTML = '<text x="500" y="190" text-anchor="middle" fill="#5f5b52" font-family="DM Sans, sans-serif" font-size="20">District boundary map not available in the bundled dataset.</text><text x="500" y="228" text-anchor="middle" fill="#7a756a" font-family="DM Sans, sans-serif" font-size="13">You can add an updated district GeoJSON for this state to show boundaries.</text>';
+        dSvg.innerHTML = '<text x="500" y="190" text-anchor="middle" fill="#5f5b52" font-family="Host Grotesk, sans-serif" font-size="20">District boundary map not available in the bundled dataset.</text><text x="500" y="228" text-anchor="middle" fill="#7a756a" font-family="Host Grotesk, sans-serif" font-size="13">You can add an updated district GeoJSON for this state to show boundaries.</text>';
         dList.innerHTML = '<li class="nbmc-district-empty">' + msg + '</li>';
         dNote.textContent = msg;
         dCount.textContent = "0 districts";
@@ -1188,20 +1173,21 @@
       const frag = document.createDocumentFragment();
       const labelsFrag = document.createDocumentFragment();
       const w = vb[2], h = vb[3];
-      const labelMin = Math.min(w,h) * 0.06;
-      districts.forEach((dist) => {
+      const labelMin = Math.min(w,h) * 0.045;
+      districts.forEach((dist, di) => {
         const p = document.createElementNS("http://www.w3.org/2000/svg","path");
         p.setAttribute("d", dist.d);
         p.setAttribute("class","nbmc-district-shape");
         p.setAttribute("tabindex","0");
         p.setAttribute("data-name", dist.n);
         p.setAttribute("role","button");
+        p.style.setProperty("--d", String(di));
         p.innerHTML = "<title>" + dist.n + "</title>";
         p.addEventListener("click", () => renderSelection(dist, slug));
         p.addEventListener("keydown", (e) => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); renderSelection(dist, slug); } });
         frag.appendChild(p);
       });
-      const labelFont = Math.max(3, Math.min(9, w * 0.012));
+      const labelFont = Math.max(4, Math.min(10, w * 0.012));
       const labelBoxes = [];
       const labelCandidates = [];
       districts.forEach((dist) => {
@@ -1249,8 +1235,7 @@
       };
 
       dCount.textContent = districts.length + " districts";
-      const meta = (districtsData && districtsData.meta) || {};
-      dNote.textContent = (meta.note ? meta.note + " " : "") + (meta.source ? ("Source: " + meta.source + ".") : "");
+      dNote.textContent = "District boundaries from India_Hex (india-hex). Click a district to inspect it.";
       fullStateViewBox = dSvg.getAttribute('viewBox');
       return districts;
     }
@@ -1261,9 +1246,11 @@
       await ensureData();
       const name = getStateName(slug);
       titleEl.textContent = name;
-      renderAbout(slug);
+      subEl.textContent = "Click a district to explore its assembly constituencies and booth-level details (when available).";
       renderDetails(slug);
       renderDistricts(slug);
+      const detailCol = document.getElementById("nbmcStateDetail");
+      if (detailCol) detailCol.scrollTop = 0;
       focus.classList.add("is-open");
       focus.setAttribute("aria-hidden","false");
       backdrop.hidden = false;
@@ -1277,7 +1264,7 @@
       focus.setAttribute("aria-hidden","true");
       backdrop.classList.remove("is-on");
       mapCard.classList.remove("state-focus-open");
-      setTimeout(()=>{ if(!focus.classList.contains("is-open")) backdrop.hidden = true; }, 280);
+      setTimeout(()=>{ if(!focus.classList.contains("is-open")) backdrop.hidden = true; }, 380);
       activeSlug = null;
       if (dTip) dTip.hidden = true;
       if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus({preventScroll:true});

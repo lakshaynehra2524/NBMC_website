@@ -531,7 +531,7 @@
                 <p class="nbmc-pc-caption" id="nbmcPcCaption" hidden></p>
 
                 <!-- State focus view (shown after selecting a state) -->
-                <div class="nbmc-state-focus" id="nbmcStateFocus" aria-hidden="true">
+                <div class="nbmc-state-focus" id="nbmcStateFocus" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="nbmcStateFocusTitle">
                   <div class="nbmc-state-focus-bar">
                     <button type="button" class="nbmc-state-back" id="nbmcStateBack" aria-label="Back to India map">
                       <span aria-hidden="true">&#8592;</span> India map
@@ -544,16 +544,6 @@
                     <button type="button" class="nbmc-state-close" id="nbmcStateClose" aria-label="Close state view">&#10005;</button>
                   </div>
                   <div class="nbmc-state-focus-body">
-                    <aside class="nbmc-state-about" aria-label="State description">
-                      <p class="nbmc-panel-label">About this state</p>
-                      <p class="nbmc-state-about-text" id="nbmcStateAboutText">Select a state to view its overview.</p>
-                      <div class="nbmc-state-about-meta" id="nbmcStateAboutMeta"></div>
-                      <div class="nbmc-drill-hint">
-                        <p class="nbmc-drill-hint-title">Drill down</p>
-                        <p class="nbmc-drill-hint-text">State &rarr; District &rarr; Assembly constituencies &amp; booths. Click a district on the map to inspect it.</p>
-                      </div>
-                    </aside>
-
                     <div class="nbmc-state-mapwrap">
                       <div class="nbmc-state-maphead">
                         <div>
@@ -570,8 +560,7 @@
                       <p class="nbmc-district-note" id="nbmcDistrictNote"></p>
                     </div>
 
-                    <div class="nbmc-state-detail" id="nbmcStateDetail">
-                      <p class="nbmc-panel-label">Key figures</p>
+                    <aside class="nbmc-state-detail" id="nbmcStateDetail" aria-label="State and district details">
                       <div class="nbmc-state-stats" id="nbmcStateStats">
                         <div class="nbmc-state-stat"><span class="nbmc-stat-icon" aria-hidden="true">D</span><div class="nbmc-stat-main"><b id="nbmcStatDistricts">—</b><span>Districts</span></div></div>
                         <div class="nbmc-state-stat"><span class="nbmc-stat-icon" aria-hidden="true">W</span><div class="nbmc-stat-main"><b id="nbmcStatWards">—</b><span>Wards</span></div></div>
@@ -600,7 +589,7 @@
                           <p class="nbmc-selection-empty">Click a district to see assembly constituencies and booth details (when data is available).</p>
                         </div>
                       </div>
-                    </div>
+                    </aside>
                   </div>
                 </div>
               </div>

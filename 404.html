@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(sessionStorage.getItem("nbmc-pt")==="1"){document.documentElement.classList.add("pt-enter");sessionStorage.removeItem("nbmc-pt");}}catch(e){}</script>
+  <meta name="theme-color" content="#F6EFD2">
+  <meta name="description" content="Page not found - NBMC Analytics.">
+  <meta name="robots" content="noindex">
+  <title>Page not found | NBMC</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet">
+
+  <!-- Root-absolute paths: this page is served for unknown URLs at any depth -->
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/typography.css">
+
+  <style>
+    /* ------------------------------------------------ 404 stage */
+    .page-error { background: var(--cream, #F6EFD2); }
+
+    .err-main {
+      position: relative;
+      min-height: calc(100svh - 82px);
+      display: grid;
+      place-items: center;
+      padding: clamp(48px, 9vw, 120px) 6vw;
+      overflow: clip;
+      background:
+        radial-gradient(52% 44% at 64% 28%, rgba(228, 54, 54, .08), transparent 70%),
+        radial-gradient(46% 40% at 28% 84%, rgba(11, 63, 120, .05), transparent 70%);
+    }
+
+    .err-main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(23, 23, 23, .1) 1px, transparent 1.3px);
+      background-size: 30px 30px;
+      -webkit-mask-image: radial-gradient(56% 52% at 50% 50%, #000 30%, transparent 78%);
+      mask-image: radial-gradient(56% 52% at 50% 50%, #000 30%, transparent 78%);
+      opacity: .45;
+    }
+
+    .err-card {
+      position: relative;
+      width: min(760px, 100%);
+      text-align: center;
+      animation: err-rise .8s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .err-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 26px;
+      font-family: 'Host Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #6b6457;
+    }
+
+    .err-kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .err-code {
+      margin: 0 0 8px;
+      font-family: 'Host Grotesk', sans-serif;
+      font-size: clamp(76px, 15vw, 168px);
+      font-weight: 700;
+      line-height: .82;
+      letter-spacing: -.06em;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(228, 54, 54, .5);
+      user-select: none;
+    }
+
+    .err-title {
+      margin: 0;
+      font-family: 'Host Grotesk', sans-serif;
+      font-size: clamp(2rem, 4.6vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      color: var(--black);
+    }
+
+    .err-title em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -.01em;
+      color: var(--red);
+    }
+
+    .err-copy {
+      margin: 18px auto 0;
+      max-width: 46ch;
+      font-family: 'Host Grotesk', sans-serif;
+      font-size: clamp(15px, 1.2vw, 17px);
+      line-height: 1.65;
+      color: #5f5b52;
+    }
+
+    .err-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .err-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(9, 9, 9, .16);
+      background: rgba(255, 253, 247, .62);
+      color: var(--black);
+      font-family: 'Host Grotesk', sans-serif;
+      font-size: 13px;
+      letter-spacing: .02em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease, border-color .25s ease, transform .2s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .err-btn:hover, .err-btn:focus-visible {
+      background: #1a1a1a;
+      color: var(--cream, #F6EFD2);
+      border-color: #1a1a1a;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .err-btn--primary {
+      background: var(--black);
+      color: var(--cream, #F6EFD2);
+      border-color: var(--black);
+    }
+
+    .err-btn--primary:hover, .err-btn--primary:focus-visible {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .err-meta {
+      margin: 34px 0 0;
+      font-family: 'Host Grotesk', monospace;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #8a8273;
+    }
+
+    .err-meta b { color: var(--red); font-weight: 600; }
+
+    /* ------------------------------------------------ slim footer */
+    .err-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+      padding: 22px 6vw;
+      border-top: 1px solid rgba(9, 9, 9, .1);
+      font-family: 'Host Grotesk', sans-serif;
+      font-size: 12px;
+      color: #6b6457;
+    }
+
+    .err-footer p { margin: 0; }
+    .err-footer a { color: inherit; text-decoration: none; }
+    .err-footer a:hover { color: var(--black); text-decoration: underline; }
+
+    @keyframes err-rise {
+      from { opacity: 0; transform: translateY(22px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .err-card { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="page-error">
+
+  <header class="site-header">
+    <a class="brand" href="/index.html" aria-label="NBMC home">
+      <img src="/assets/nbmc-logo.png" alt="NBMC Analytics"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="brand-fallback">NBMC</span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-link" href="/analytics.html">Home</a>
+      <a class="nav-link" href="/careers.html">Careers</a>
+      <a class="nav-link" href="/contact.html">Contact</a>
+      <a class="nav-cta" href="/contact.html" data-magnetic="0.25">Let's talk <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="err-main">
+    <section class="err-card" aria-labelledby="errTitle">
+      <p class="err-kicker">Error · Page not found</p>
+      <p class="err-code" aria-hidden="true">404</p>
+      <h1 class="err-title" id="errTitle">This page <em>doesn't exist.</em></h1>
+      <p class="err-copy">
+        It may have been moved, removed, or never existed. Check the address,
+        or head back to familiar ground.
+      </p>
+      <div class="err-actions">
+        <button type="button" class="err-btn err-btn--primary" id="errBack">Go back</button>
+        <a class="err-btn" href="/index.html">Back to home</a>
+      </div>
+      <p class="err-meta"><b>404</b> NOT_FOUND · NBMC ANALYTICS</p>
+    </section>
+  </main>
+
+  <footer class="err-footer">
+    <p>© <span id="year"></span> NBMC Analytics. All rights reserved.</p>
+    <p>India · <a href="mailto:info@nbmcanalytics.com">info@nbmcanalytics.com</a></p>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    (() => {
+      const y = document.getElementById("year");
+      if (y) y.textContent = new Date().getFullYear();
+      const back = document.getElementById("errBack");
+      if (back) back.addEventListener("click", () => {
+        if (history.length > 1) history.back();
+        else window.location.href = "/index.html";
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
